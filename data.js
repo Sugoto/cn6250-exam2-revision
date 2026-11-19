@@ -1,1128 +1,520 @@
 window.MODULES = [
  {
-  "n": 1,
-  "title": "Introduction, History, and Internet Architecture",
+  "n": 7,
+  "label": "7–8",
+  "title": "Software Defined Networking (SDN)",
   "questions": [
    {
-    "id": "m1q1",
+    "id": "m7q1",
     "n": 1,
     "type": "MCQ",
-    "section": "Layering & Architecture",
-    "stem": "A company replaces the Ethernet links in its office network with Wi-Fi. The hosts run the same applications and the same TCP/IP software as before. The applications keep working after the change. Which property of layering explains why the applications keep working?",
+    "section": "What Led Us to SDN?",
+    "stem": "An enterprise network does not use SDN. It carries a wide range of equipment: routers, switches and many middleboxes, such as firewalls, network address translators (NATs) and load balancers. Its operators find the network hard to manage, even when every device works as designed.\nWhich property of this network makes it hard to manage?",
     "figures": [],
     "options": [
      {
       "key": "A",
-      "text": "A layer's design can change, as long as the layer still offers the same service to the layer above."
+      "text": "Operators configure the devices from one central console, so one mistake spreads across the network."
      },
      {
       "key": "B",
-      "text": "Each layer reads the headers of the layers below it, so the applications adjust to the new link."
+      "text": "Vendors share one configuration language, but each device interprets its commands in its own way."
      },
      {
       "key": "C",
-      "text": "Each layer serves the layer below it, so the new Wi-Fi link adapts itself to the applications above."
+      "text": "Each device runs closed vendor software with its own interface, so operators configure each one alone."
      },
      {
       "key": "D",
-      "text": "The transport layer rewrites each frame for the new link, so the application data stays the same."
+      "text": "Each router computes its routes alone, and without a network-wide view the chosen paths are often wrong."
      }
     ],
-    "answer": "A",
-    "why": "The move from Ethernet to Wi-Fi changes only the link layer. The link layer still offers IP the same service, so every layer above it runs unchanged. Each layer serves the layer above it and reads only its own header. Frames are built by the data link layer, and the transport layer never handles them."
+    "answer": "C",
+    "why": "Each device runs closed vendor software with its own interface, so every policy is configured device by device. No central console configures the devices, and vendors have no shared configuration language."
    },
    {
-    "id": "m1q2",
+    "id": "m7q2",
     "n": 2,
-    "type": "TF",
-    "section": "Layering & Architecture",
-    "stem": "Two ISPs use different link technologies. One ISP uses fiber, and the other ISP uses a cellular network. Neither ISP changes its link technology to match the other ISP. The customers of the two ISPs exchange IP traffic with each other.\nThe customers can exchange IP traffic because each link technology below IP provides the service that IP expects.",
-    "figures": [],
-    "options": [
-     {
-      "key": "True",
-      "text": "True"
-     },
-     {
-      "key": "False",
-      "text": "False"
-     }
-    ],
-    "answer": "True",
-    "why": "IP runs on every host and router, and it works over any link technology that provides the service IP expects. Fiber and cellular both provide that service, so traffic crosses from one ISP to the other with no change to either link. A lower layer can differ, or change, as long as it still provides the same service upward."
-   },
-   {
-    "id": "m1q3",
-    "n": 3,
-    "type": "TF",
-    "section": "Per-Layer Roles",
-    "stem": "A developer writes an application that sends data over TCP.\nThe application passes its data to the transport layer by writing the data into the payload of an IP datagram.",
-    "figures": [],
-    "options": [
-     {
-      "key": "True",
-      "text": "True"
-     },
-     {
-      "key": "False",
-      "text": "False"
-     }
-    ],
-    "answer": "False",
-    "why": "The application hands its data to the transport layer through the socket interface. The transport layer puts the data in a segment, and the network layer builds the IP datagram around that segment."
-   },
-   {
-    "id": "m1q4",
-    "n": 4,
     "type": "MCQ",
-    "section": "Per-Layer Roles",
-    "stem": "A web browser process on host A sends data to a web server process on host B. The data crosses several routers between the two hosts.\nWhich layer of the Internet protocol stack delivers the data to the web server process on host B?",
+    "section": "Why Separate the Data Plane from the Control Plane?",
+    "stem": "An enterprise network uses SDN, and its controller maintains a current view of the whole network. A core link in the network is congested, and the network's operator wants to reroute web traffic around it. The change affects 40 of the network's 200 switches.\nHow does the controller's network-wide view help with this change?",
     "figures": [],
     "options": [
      {
       "key": "A",
-      "text": "Application layer"
+      "text": "It turns the change into one script that the operator runs on each of the 40 switches."
      },
      {
       "key": "B",
-      "text": "Data link layer"
+      "text": "It sends the new paths to the hosts, which put the path into each packet's header."
      },
      {
       "key": "C",
-      "text": "Network layer"
+      "text": "It computes new rules for all 40 switches at once and installs them on each switch."
      },
      {
       "key": "D",
-      "text": "Transport layer"
-     }
-    ],
-    "answer": "D",
-    "why": "The transport layer delivers data from process to process. It adds port numbers, so the data reaches the right process on host B, here the web server. The network layer carries the packet only as far as host B, and the data link layer carries a frame across one link at a time. The application creates the data and relies on the transport layer to deliver it."
-   },
-   {
-    "id": "m1q5",
-    "n": 5,
-    "type": "MCQ",
-    "section": "Per-Layer Roles",
-    "stem": "A developer must choose between TCP and UDP as the transport protocol for a new application. Which statement correctly compares the services that TCP and UDP provide to the application?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "TCP provides reliable, in-order delivery and congestion control; UDP provides best-effort delivery."
-     },
-     {
-      "key": "B",
-      "text": "TCP provides reliable, in-order delivery and congestion control; UDP provides the same reliability."
-     },
-     {
-      "key": "C",
-      "text": "TCP provides reliable delivery but no congestion control; UDP provides congestion control but no reliability."
-     },
-     {
-      "key": "D",
-      "text": "TCP is connectionless but provides reliable delivery; UDP is connection-oriented but offers best-effort delivery."
-     }
-    ],
-    "answer": "A",
-    "why": "TCP is connection-oriented. It delivers data reliably and in order, and it runs flow control and congestion control. UDP is connectionless and best-effort: it sends each datagram once and leaves reliability and rate control to the application."
-   },
-   {
-    "id": "m1q6",
-    "n": 6,
-    "type": "TF",
-    "section": "Per-Layer Roles",
-    "stem": "At a source host, the transport layer passes a segment down to the network layer. The network layer creates a datagram from the segment.\nThe datagram is routed across multiple networks based on the destination IP address.",
-    "figures": [],
-    "options": [
-     {
-      "key": "True",
-      "text": "True"
-     },
-     {
-      "key": "False",
-      "text": "False"
-     }
-    ],
-    "answer": "True",
-    "why": "The network layer adds its header to each segment to form a datagram. That header carries the source and destination IP addresses. Each router forwards the datagram hop-by-hop using the destination IP address, and no fixed end-to-end path is set up beforehand."
-   },
-   {
-    "id": "m1q7",
-    "n": 7,
-    "type": "MCQ",
-    "section": "Per-Layer Roles",
-    "stem": "A datagram travels from a source host to a destination host through three routers. At each hop, the network layer passes the datagram down to the data link layer.\nWhat does the data link layer do with the datagram at each hop?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "It provides end-to-end reliability between the application processes on the two hosts."
-     },
-     {
-      "key": "B",
-      "text": "It moves the datagram wrapped inside a frame across one link to the next node on the path."
-     },
-     {
-      "key": "C",
-      "text": "It chooses the route toward the destination network using the datagram's IP address."
-     },
-     {
-      "key": "D",
-      "text": "It signals each raw bit over the copper, fiber or radio medium of the link."
-     }
-    ],
-    "answer": "B",
-    "why": "The data link layer carries a frame across one link, from one node to the next. Choosing the route belongs to the network layer, signaling bits to the physical layer, and end-to-end reliability to the transport layer."
-   },
-   {
-    "id": "m1q8",
-    "n": 8,
-    "type": "TF",
-    "section": "Per-Layer Roles",
-    "stem": "A source host sends a datagram to a destination host. The datagram crosses three networks on the way. The data link layer is responsible for moving the datagram from the source host all the way to the destination host.",
-    "figures": [],
-    "options": [
-     {
-      "key": "True",
-      "text": "True"
-     },
-     {
-      "key": "False",
-      "text": "False"
-     }
-    ],
-    "answer": "False",
-    "why": "The data link layer moves a frame across one link. The network layer moves the datagram across all the links between the hosts."
-   },
-   {
-    "id": "m1q9",
-    "n": 9,
-    "type": "TF",
-    "section": "Encapsulation",
-    "stem": "A host sends a message to a server in another network. At the host, the transport layer, the network layer and the data link layer each add a header.\nAt the server, the data link layer removes its header first, and the transport layer removes its header last.",
-    "figures": [
-     {
-      "src": "img/dd8171077ef4.png",
-      "caption": "Layered encapsulation across the protocol stack"
-     }
-    ],
-    "options": [
-     {
-      "key": "True",
-      "text": "True"
-     },
-     {
-      "key": "False",
-      "text": "False"
-     }
-    ],
-    "answer": "True",
-    "why": "The receiver undoes encapsulation in reverse order. The data link layer removes the link-layer header first. The network layer then removes the network-layer header. The transport layer removes the transport-layer header last and passes the message up to the application."
-   },
-   {
-    "id": "m1q10",
-    "n": 10,
-    "type": "MCQ",
-    "section": "Encapsulation",
-    "stem": "An application passes its data to the transport layer at the sending host. The data moves down the Internet protocol stack. The transport layer, the network layer and the data link layer each add a header. The unit of data has a different name at each layer.\nWhat is the unit of data called at the network layer?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "Segment"
-     },
-     {
-      "key": "B",
-      "text": "Frame"
-     },
-     {
-      "key": "C",
-      "text": "Datagram"
-     },
-     {
-      "key": "D",
-      "text": "Message"
+      "text": "It reroutes only new web flows, and existing flows stay on the congested link."
      }
     ],
     "answer": "C",
-    "why": "Each layer has its own name for the unit it sends: a message at the application layer, a segment at the transport layer, a datagram at the network layer, a frame at the data link layer, and bits at the physical layer."
+    "why": "The controller sees the whole network, so it computes new rules for every switch on the new paths and installs them itself, all at once."
    },
    {
-    "id": "m1q11",
-    "n": 11,
-    "type": "MCQ",
-    "section": "Encapsulation",
-    "stem": "A host sends a packet to a server in a different network. A router between the host and the server forwards the packet toward the server.\nWhich layers of the protocol stack does the router implement to forward the packet?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "Network and transport layers, reading IP addresses and ports."
-     },
-     {
-      "key": "B",
-      "text": "Physical and data link layers, reading MAC addresses."
-     },
-     {
-      "key": "C",
-      "text": "All five layers, the same stack the two end hosts run."
-     },
-     {
-      "key": "D",
-      "text": "Physical, data link and network layers, reading IP addresses."
-     }
-    ],
-    "answer": "D",
-    "why": "A router receives bits, reads the frame on each link, and forwards on the IP address, so it implements the physical, data link and network layers. Ports belong to the transport layer, which only the end hosts run, along with the application layer. A switch stops at the data link layer."
-   },
-   {
-    "id": "m1q12",
-    "n": 12,
-    "type": "MCQ",
-    "section": "End-to-End Principle",
-    "stem": "Saltzer, Reed, and Clark asked where a network should place functions such as reliable delivery. Their answer is the end-to-end principle.\nWhich statement describes the core claim of the end-to-end principle?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "Functions like reliable delivery work correctly only with help from the endpoints, so the core stays simple."
-     },
-     {
-      "key": "B",
-      "text": "Each function belongs in the lowest layer that can do it, so the endpoints have less work left to do."
-     },
-     {
-      "key": "C",
-      "text": "The core should provide reliable delivery, and the endpoints should add the functions the core lacks."
-     },
-     {
-      "key": "D",
-      "text": "Endpoints should keep their connection state in the routers, so a host crash does not end the connection."
-     }
-    ],
-    "answer": "A",
-    "why": "Some functions, such as reliable delivery, work correctly only with help from the endpoints. Even if the core delivered reliably, the endpoints would still have to check that the data arrived intact. The principle therefore keeps the core simple and moves such functions up to the endpoints, the opposite of placing each one in the lowest layer that can do it. Fate-sharing keeps connection state in the hosts, where it is lost only when a host fails."
-   },
-   {
-    "id": "m1q13",
-    "n": 13,
-    "type": "TF",
-    "section": "End-to-End Principle",
-    "stem": "A file transfer application needs every byte to arrive, in order. A video call application needs low delay and tolerates some loss.\nAccording to the end-to-end principle, the network core should give both applications the same reliable, in-order delivery.",
-    "figures": [],
-    "options": [
-     {
-      "key": "True",
-      "text": "True"
-     },
-     {
-      "key": "False",
-      "text": "False"
-     }
-    ],
-    "answer": "False",
-    "why": "A simple core lets each application build the service it needs at the edges: the file transfer adds reliability and ordering, and the video call leaves them out to keep delay low. One universal behavior in the core would limit what applications could do."
-   },
-   {
-    "id": "m1q14",
-    "n": 14,
-    "type": "MCQ",
-    "section": "Violations of End-to-End: NAT and Firewalls",
-    "stem": "A NAT-enabled home router translates between a private home network and the public Internet. A device inside the home network sends a packet to a server on the Internet.\nWhich fields of the packet does the NAT typically rewrite?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "The destination IP address, and usually the destination port number too."
-     },
-     {
-      "key": "B",
-      "text": "The source IP address, and usually the source port number too."
-     },
-     {
-      "key": "C",
-      "text": "The source and destination IP addresses, and usually both port numbers too."
-     },
-     {
-      "key": "D",
-      "text": "The source port number, while the private source IP address stays as it is."
-     }
-    ],
-    "answer": "B",
-    "why": "On the way out, the NAT replaces the private source address with its public address, and often the source port as well. The destination stays as the host wrote it. Keeping the private address would make the reply unroutable."
-   },
-   {
-    "id": "m1q15",
-    "n": 15,
-    "type": "TF",
-    "section": "Violations of End-to-End: NAT and Firewalls",
-    "stem": "A laptop connects to the Internet through a home NAT. The laptop has the private IP address 10.0.0.4. No port forwarding is configured on the NAT. The translation table of the NAT holds no entry for the laptop. A server on the public Internet tries to open a connection to the laptop.\nThe connection attempt from the server fails.",
-    "figures": [],
-    "options": [
-     {
-      "key": "True",
-      "text": "True"
-     },
-     {
-      "key": "False",
-      "text": "False"
-     }
-    ],
-    "answer": "True",
-    "why": "The server can reach only the NAT's public address. With no mapping, the NAT has no inside host to deliver to. Applications that need inbound connections use workarounds such as STUN or UDP hole punching."
-   },
-   {
-    "id": "m1q16",
-    "n": 16,
-    "type": "MCQ",
-    "section": "Violations of End-to-End: NAT and Firewalls",
-    "stem": "A campus network has a firewall at its border. A home router runs NAT for a private home network. Why are both the firewall and the NAT considered violations of the end-to-end principle?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "Both read the headers of the packets in transit before they forward the packets toward the destination."
-     },
-     {
-      "key": "B",
-      "text": "Both exist to save public IPv4 addresses, and the end-to-end principle forbids sharing an address."
-     },
-     {
-      "key": "C",
-      "text": "Both sit between the endpoints and change the communication, filtering traffic or rewriting addresses."
-     },
-     {
-      "key": "D",
-      "text": "Both drop packets when their buffers fill up, so delivery between the two endpoints is not guaranteed."
-     }
-    ],
-    "answer": "C",
-    "why": "A firewall decides which traffic may pass, and a NAT rewrites addresses and ports. Both sit in the path between the endpoints and interfere with the communication. Routers also read headers, and they drop packets when their buffers are full, yet routers do not violate the principle. NAT exists to save IPv4 addresses; firewalls exist for security."
-   },
-   {
-    "id": "m1q17",
-    "n": 17,
-    "type": "MCQ",
-    "section": "Violations of End-to-End: NAT and Fate-Sharing",
-    "stem": "A laptop connects to the Internet through a home NAT router. The laptop is downloading a large file from a server over a TCP connection. The router reboots and is back up 30 seconds later, with an empty translation table. The laptop and the server keep running the whole time.\nWhat happens to the download?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "It resumes, because TCP retransmits lost segments and both endpoints still hold their connection state."
-     },
-     {
-      "key": "B",
-      "text": "It fails, because the mapping that sent the server's packets to the laptop was lost with the router."
-     },
-     {
-      "key": "C",
-      "text": "It continues, because the server still sends to the router's public address, which did not change."
-     },
-     {
-      "key": "D",
-      "text": "It fails, because the router held the connection's sequence and acknowledgment counts, now gone."
-     }
-    ],
-    "answer": "B",
-    "why": "The server's packets arrive at the router's public address and port, and the router needs its translation table to rewrite them toward the laptop's private address. The reboot erased that table, so the packets have nowhere to go and the connection breaks, although neither endpoint failed. The public address alone cannot identify the inside host. TCP retransmission recovers from the reboot of an ordinary router, which holds no connection state. The sequence and acknowledgment counts live in the endpoints; a NAT breaks fate-sharing because it also holds state the conversation depends on."
-   },
-   {
-    "id": "m1q18",
-    "n": 18,
-    "type": "MCQ",
-    "section": "Violations of End-to-End: NAT and Fate-Sharing",
-    "stem": "An engineer designs NAT-2, a NAT with a main box and a standby box. The main box copies every entry of its translation table to the standby box. If the main box fails, the standby box takes over with the same mappings. The designers of the Internet wanted the state of a conversation to be lost only when an endpoint that holds the state is lost.\nWhich statement correctly evaluates NAT-2 against this design goal?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "It meets the goal, because the state now survives unless both boxes fail."
-     },
-     {
-      "key": "B",
-      "text": "It falls short only because the copies to the standby box can lag."
-     },
-     {
-      "key": "C",
-      "text": "It falls short, because the state still sits in the middle of the network."
-     },
-     {
-      "key": "D",
-      "text": "It meets the goal, because the extra box makes the connection more reliable."
-     }
-    ],
-    "answer": "C",
-    "why": "The goal ties the conversation's state to the endpoints: the state may be lost only when an endpoint is lost. NAT-2 still keeps the state in the middle of the network, now in two boxes. If both boxes fail, the connection ends while both endpoints are healthy. Extra reliability and faster copying change how often the state is lost, but the goal concerns where the state lives."
-   },
-   {
-    "id": "m1q19",
-    "n": 19,
-    "type": "MCQ",
-    "section": "Hourglass & Ossification",
-    "stem": "The Internet protocol stack has an hourglass shape. There are many link technologies at the bottom and many applications at the top. A small set of core protocols sits in the middle, which is the waist of the hourglass.\nWhich statement describes how quickly each part of the stack has changed?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "The waist changes often, while the link technologies and the applications change slowly."
-     },
-     {
-      "key": "B",
-      "text": "The applications change often, while the link technologies and the waist change slowly."
-     },
-     {
-      "key": "C",
-      "text": "The link technologies and the waist change often, while the applications change slowly."
-     },
-     {
-      "key": "D",
-      "text": "The link technologies and the applications change often, while the waist changes slowly."
-     }
-    ],
-    "answer": "D",
-    "why": "Ethernet, Wi-Fi, fiber and cellular all appeared and spread, and new applications keep arriving. IPv4, TCP and UDP have been far more stable, because so much depends on them. Applications change fast because they need no change in the waist."
-   },
-   {
-    "id": "m1q20",
-    "n": 20,
-    "type": "TF",
-    "section": "Hourglass & Ossification",
-    "stem": "The hourglass shape of the Internet protocol stack has a cost called ossification.\nOssification means that new application-layer technologies struggle to spread.",
-    "figures": [],
-    "options": [
-     {
-      "key": "True",
-      "text": "True"
-     },
-     {
-      "key": "False",
-      "text": "False"
-     }
-    ],
-    "answer": "False",
-    "why": "Ossification means the core protocols resist change even when better ones exist. Applications above the waist still change quickly, and application-layer experimentation remains fast."
-   },
-   {
-    "id": "m1q21",
-    "n": 21,
-    "type": "MCQ",
-    "section": "Evolutionary Architecture Model (EvoArch)",
-    "stem": "EvoArch models a protocol stack as a layered graph. Each node is a protocol. An edge joins two protocols in adjacent layers when the higher protocol uses the lower one. For example, TCP runs over IPv4, and HTTP runs over TCP.\nWhich statement defines the substrates and the products of a protocol?",
-    "figures": [
-     {
-      "src": "img/26c93d6e5f72.jpeg",
-      "caption": "EvoArch layered protocol dependency graph"
-     }
-    ],
-    "options": [
-     {
-      "key": "A",
-      "text": "A protocol's substrates are the lower-layer protocols it uses; its products are the higher-layer protocols that use it."
-     },
-     {
-      "key": "B",
-      "text": "A protocol's substrates are the higher-layer protocols that use it; its products are the lower-layer protocols it uses."
-     },
-     {
-      "key": "C",
-      "text": "Substrates and products both name the horizontal competitors that operate at the very same layer of the stack."
-     },
-     {
-      "key": "D",
-      "text": "A protocol's substrates are the older protocols it was built to replace; its products are the newer ones replacing it."
-     }
-    ],
-    "answer": "A",
-    "why": "A protocol's substrates are the protocols one layer below that it uses, and its products are the protocols one layer above that use it. Both terms describe how protocols in adjacent layers depend on each other, whatever their age. Protocols at the same layer can compete, and they are neither substrates nor products of each other."
-   },
-   {
-    "id": "m1q22",
-    "n": 22,
-    "type": "TF",
-    "section": "Evolutionary Architecture Model (EvoArch)",
-    "stem": "In EvoArch, every protocol has an evolutionary value. TCP runs over IPv4, and many applications run over TCP.\nThe evolutionary value of TCP is the sum of the values of its substrates, the protocols beneath TCP.",
-    "figures": [],
-    "options": [
-     {
-      "key": "True",
-      "text": "True"
-     },
-     {
-      "key": "False",
-      "text": "False"
-     }
-    ],
-    "answer": "False",
-    "why": "EvoArch sums the values of a protocol's products, the protocols that use it. The protocols beneath TCP add nothing to its value. TCP's value is high because many applications depend on it."
-   },
-   {
-    "id": "m1q23",
-    "n": 23,
-    "type": "MCQ",
-    "section": "Evolutionary Architecture Model (EvoArch)",
-    "stem": "In an EvoArch run, protocols u and w are at the same layer. Each of the two protocols uses some protocols in the layer below and is used by some protocols in the layer above.\nAccording to EvoArch, when does w compete with u?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "When one protocol is defined as the successor to the other in a later revision of the same standard."
-     },
-     {
-      "key": "B",
-      "text": "When they share enough of the same products, the higher-layer protocols that use both of them."
-     },
-     {
-      "key": "C",
-      "text": "When they share enough of the same substrates, the lower-layer protocols that both of them run over."
-     },
-     {
-      "key": "D",
-      "text": "When one offers a higher-quality service than the other, so that users would move to the better one."
-     }
-    ],
-    "answer": "B",
-    "why": "Two protocols compete when they share enough of the same products, the higher-layer protocols that use them. EvoArch decides competition from shared products alone, so shared substrates, better quality or a successor standard never make two protocols rivals."
-   },
-   {
-    "id": "m1q24",
-    "n": 24,
-    "type": "MCQ",
-    "section": "Evolutionary Architecture Model (EvoArch)",
-    "stem": "A research group designs NextTransport, a new transport protocol. In every workload that the group measured, NextTransport is faster and more efficient than TCP.\nAccording to EvoArch, why might NextTransport still fail to gain wide adoption on the Internet?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "Because NextTransport would share no products with TCP, and protocols without shared products are the first to die."
-     },
-     {
-      "key": "B",
-      "text": "Because the services already built on TCP give it high evolutionary value, and that incumbency protects it."
-     },
-     {
-      "key": "C",
-      "text": "Because TCP has more substrates beneath it, and a protocol's value comes from the protocols it runs over."
-     },
-     {
-      "key": "D",
-      "text": "Because a better protocol spreads only after a standards body retires the older one, as none has for TCP."
-     }
-    ],
-    "answer": "B",
-    "why": "A protocol's value is the sum of its products' values. The many services built on TCP give it high value, while NextTransport starts with little and loses when it competes for those products. A protocol that shared no products with TCP would not compete with it at all, and could coexist. Substrates add no value, and EvoArch leaves standards bodies out of the model."
-   },
-   {
-    "id": "m1q25",
-    "n": 25,
-    "type": "MCQ",
-    "section": "Evolutionary Architecture Model (EvoArch)",
-    "stem": "EvoArch gives each layer l a parameter s(l). A new protocol at layer l+1 selects each protocol at layer l as a substrate with probability s(l).\nWhat does the parameter s(l) capture?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "It is measured at runtime from traffic volume, so a layer carrying more bytes is assigned a higher value."
-     },
-     {
-      "key": "B",
-      "text": "It is a policy that standards bodies apply to keep the number of protocols at each layer roughly in balance."
-     },
-     {
-      "key": "C",
-      "text": "It describes how general a layer's service is, higher at the lower layers that serve many products."
-     },
-     {
-      "key": "D",
-      "text": "It describes how reliable a layer's protocols are, higher at the layers whose protocols rarely fail."
-     }
-    ],
-    "answer": "C",
-    "why": "The parameter s(l) describes how general the service of layer l is. Lower layers are more general, because more kinds of protocols above can use them: a layer-1 protocol moves bits between two connected points, while SMTP serves only email applications. s(l) is fixed before a run, independent of traffic, reliability or any standards body."
-   },
-   {
-    "id": "m1q26",
-    "n": 26,
-    "type": "MCQ",
-    "section": "Evolutionary Architecture Model (EvoArch)",
-    "stem": "A team designs NetX, a new network-layer protocol. IPv4 is the evolutionary kernel at the network layer. The team wants NetX to survive.\nAccording to EvoArch, which launch plan gives NetX the best chance of surviving?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "Offer services that IPv4 lacks, and move TCP and UDP onto NetX so that it takes IPv4's place."
-     },
-     {
-      "key": "B",
-      "text": "Offer the same services as IPv4 with a faster design, so that its higher quality raises it above IPv4."
-     },
-     {
-      "key": "C",
-      "text": "Offer the same services as IPv4 over more link types, so it gains more substrates than IPv4 has."
-     },
-     {
-      "key": "D",
-      "text": "Offer services that IPv4 lacks, and deploy NetX only for the applications that need those services."
-     }
-    ],
-    "answer": "D",
-    "why": "Protocols compete when they share products. A protocol that offers services IPv4 lacks gains products of its own, so it can grow without competing with IPv4. Moving TCP and UDP onto NetX would make it share IPv4's products while its value is still lower, and IPv4 would win, as it did against IPv6. A faster version of the same service is still a direct competitor, and more substrates add no value, because value comes from products."
-   },
-   {
-    "id": "m1q27",
-    "n": 27,
-    "type": "MCQ",
-    "section": "Evolutionary Architecture Model (EvoArch)",
-    "stem": "An EvoArch run has many layers. Layer X, near the bottom, has a generality probability of 0.9. Layer Y, in the middle, has a generality probability of 0.5. Layer Z, near the top, has a generality probability of 0.1. New protocols are born evenly across the layers.\nIn which layer does EvoArch predict that protocols are most likely to die?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "Layer Y, because products per node vary most there, so a few nodes far outweigh their rivals."
-     },
-     {
-      "key": "B",
-      "text": "Layer X, because nodes there have the most competitors, so each faces the fiercest competition."
-     },
-     {
-      "key": "C",
-      "text": "Layer Z, because nodes there have the fewest products, so each has low value and loses to rivals."
-     },
-     {
-      "key": "D",
-      "text": "No single layer, because births are spread evenly, so deaths are spread evenly as well."
-     }
-    ],
-    "answer": "A",
-    "why": "The number of products a node receives is a binomial draw with probability s(l), and its spread is widest near 0.5. At layer Y a few nodes collect far more products, and far more value, than their neighbors; they compete with most of their layer and win, so death peaks there. At layer X nodes share nearly the same products, so their values are similar and death is rare. At layer Z nodes have so few products that they rarely share enough to compete. Deaths follow competition, which differs by layer, so even births do not give even deaths."
-   },
-   {
-    "id": "m1q28",
-    "n": 28,
-    "type": "MCQ",
-    "section": "Evolutionary Architecture Model (EvoArch)",
-    "stem": "In EvoArch, IPv4 is the evolutionary kernel at the network layer. EvoArch describes TCP and UDP as an evolutionary shield for IPv4.\nWhy do TCP and UDP protect IPv4 from being replaced?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "IPv4 survives because it runs over increasingly diverse link-layer technologies, which add to its value."
-     },
-     {
-      "key": "B",
-      "text": "IPv4 survives because the steady stream of new applications keeps adding value to TCP and UDP, and so to IPv4."
-     },
-     {
-      "key": "C",
-      "text": "IPv4 keeps its value and survives, since few new transport protocols last long enough to pick a rival network layer."
-     },
-     {
-      "key": "D",
-      "text": "IPv4 gains value and survives as its features grow, since EvoArch adds value to a protocol for its capabilities."
-     }
-    ],
-    "answer": "C",
-    "why": "A kernel is threatened by new protocols in the layer above it. For IPv4 that layer is the transport layer, where new protocols rarely survive competition with TCP and UDP, so the rivals that could weaken IPv4 never last. New applications barely change the value of TCP and UDP, because the two already have so many products. A protocol's value comes from the protocols that use it, so the link technologies below IPv4 and IPv4's own features add nothing."
-   },
-   {
-    "id": "m1q29",
-    "n": 29,
-    "type": "MCQ",
-    "section": "Interconnecting Hosts and Networks",
-    "stem": "A small network has one hub and one Layer-2 switch. Hosts P and Q are connected to the hub. A third port on the hub is connected to the switch. Hosts R and S are connected to the switch. The forwarding table of the switch already maps every host to the correct port. Host P sends a frame addressed to host R. Which hosts, other than host P, receive a copy of the frame?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "R alone, because the hub reads the destination and repeats the bits only toward the switch."
-     },
-     {
-      "key": "B",
-      "text": "Q and R, because the hub repeats the bits to every other port and the switch sends only toward R."
-     },
-     {
-      "key": "C",
-      "text": "Q, R and S, because the hub and the switch each send the frame out of all their other ports."
-     },
-     {
-      "key": "D",
-      "text": "Q alone, because the switch sees the frame came in from a hub port and keeps it on that side."
-     }
-    ],
-    "answer": "B",
-    "why": "A hub repeats the bits that arrive on one port out of all its other ports, so Q receives the frame, and P and Q share one collision domain. The switch reads the destination MAC address, finds R in its table, and sends the frame out of R's port only, so S does not receive it. Choosing one output port by destination is a switch's job, and a hub reads no addresses. A switch forwards by destination address, whichever port the frame came in on."
-   },
-   {
-    "id": "m1q30",
-    "n": 30,
-    "type": "MCQ",
-    "section": "Interconnecting Hosts and Networks",
-    "stem": "An office network connects 20 hosts to one hub. When only a few hosts send traffic, the network performs well. When more hosts send traffic at the same time, throughput falls and delays grow. The office then replaces the hub with a Layer-2 switch. The hosts and their traffic stay the same, and performance recovers.\nWhich statement explains the difference in performance between the hub and the switch?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "The hub drops frames whenever its buffer fills, while a switch stores them until the busy link is free."
-     },
-     {
-      "key": "B",
-      "text": "The hosts on the hub share one collision domain; a switch sends each frame only toward its destination."
-     },
-     {
-      "key": "C",
-      "text": "The hub reads IP addresses, which is slow, while a switch reads MAC addresses, which is faster."
-     },
-     {
-      "key": "D",
-      "text": "The hub's host table overflows as more hosts send, so it falls back to sending each frame to all ports."
-     }
-    ],
-    "answer": "B",
-    "why": "A hub repeats every bit out of all its other ports, so all 20 hosts compete for one shared medium, and collisions grow with traffic. A switch forwards each frame only toward the port that leads to its destination MAC address, so the hosts stop competing for one medium. A hub reads no addresses and keeps no table or buffer. Buffering belongs to the switch, which stores frames while an output link is busy."
-   },
-   {
-    "id": "m1q31",
-    "n": 31,
-    "type": "MCQ",
-    "section": "Learning Bridges",
-    "stem": "A learning bridge maintains a forwarding table that maps MAC addresses to ports. A frame arrives at the bridge. The destination MAC address of the frame is already in the forwarding table.\nWhat does the bridge do with the frame?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "It forwards the frame on the port recorded for the frame's source address, where that host was last seen."
-     },
-     {
-      "key": "B",
-      "text": "It floods the frame on every port except the one it arrived on, to cover a possibly stale table entry."
-     },
-     {
-      "key": "C",
-      "text": "It forwards the frame only on the port that the table associates with that destination address."
-     },
-     {
-      "key": "D",
-      "text": "It rewrites the destination MAC to the port's own address before forwarding the frame onward."
-     }
-    ],
-    "answer": "C",
-    "why": "A known destination means the bridge forwards the frame only on the learned port, which saves bandwidth on the other segments. The bridge floods only frames whose destination is not in its table. The source address tells the bridge where the sender is, and the frame leaves with its MAC addresses unchanged."
-   },
-   {
-    "id": "m1q32",
-    "n": 32,
-    "type": "MCQ",
-    "section": "Learning Bridges",
-    "stem": "A learning bridge is redesigned so that it drops any frame whose destination MAC address is not in its forwarding table, instead of flooding the frame. The forwarding table starts empty. Host A sends a frame to host B. Host B has not sent any frame yet.\nWhat happens to the frame from host A when the frame arrives at the bridge?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "It is dropped, because the bridge has no table entry for host B's address."
-     },
-     {
-      "key": "B",
-      "text": "It is forwarded, because the bridge records host B's address from the frame."
-     },
-     {
-      "key": "C",
-      "text": "It is held until host B sends a frame, and then it is forwarded to host B."
-     },
-     {
-      "key": "D",
-      "text": "It is forwarded, because the bridge now finds host A's entry in its table."
-     }
-    ],
-    "answer": "A",
-    "why": "The bridge looks up the destination, host B. Host B has not sent a frame, so the table has no entry for it, and this redesigned bridge drops the frame. A bridge learns only from source addresses: it records host A from this frame, and that entry serves later frames addressed to host A. A bridge forwards, floods or drops each frame as it arrives, and it holds no frame waiting for another host to send."
-   },
-   {
-    "id": "m1q33",
-    "n": 33,
-    "type": "MCQ",
-    "section": "Learning Bridges",
-    "stem": "A learning bridge connects three hosts. Host A is on port 1, host B is on port 2 and host C is on port 3. The forwarding table starts empty. Three frames cross the bridge in this order: host A sends a frame to host B, host B sends a frame to host A, and then host C sends a frame to host B.\nWhich hosts receive a copy of the third frame, from host C to host B?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "Hosts A and B, because host C is new to the bridge, so the bridge floods the frame."
-     },
-     {
-      "key": "B",
-      "text": "Hosts A and B, because the bridge learns only from frames it floods, so it knows only host A."
-     },
-     {
-      "key": "C",
-      "text": "Host B only, because the bridge learned host B's port when host B sent the second frame."
-     },
-     {
-      "key": "D",
-      "text": "Host B only, because the bridge learned host B's port from the destination of the first frame."
-     }
-    ],
-    "answer": "C",
-    "why": "The bridge learns from the source address and arrival port of every frame. The first frame teaches it that host A is on port 1; host B is still unknown, so that frame is flooded to ports 2 and 3. The second frame teaches it that host B is on port 2. When host C's frame arrives, host B is in the table, so the bridge sends it only on port 2. The bridge also records host C on port 3, and a new source never causes a flood; only an unknown destination does. The bridge learns where hosts are from source addresses only."
-   },
-   {
-    "id": "m1q34",
-    "n": 34,
-    "type": "TF",
-    "section": "Spanning Tree",
-    "stem": "Network designers add redundant links between bridges to improve reliability. The redundant links create a loop in the Layer-2 topology. The bridges run no loop-prevention protocol.\nA single broadcast frame keeps circulating around the loop indefinitely.",
-    "figures": [],
-    "options": [
-     {
-      "key": "True",
-      "text": "True"
-     },
-     {
-      "key": "False",
-      "text": "False"
-     }
-    ],
-    "answer": "True",
-    "why": "Layer-2 frames carry no hop limit like the TTL field of IP packets, so nothing removes a frame that goes around a loop. The bridges keep forwarding the same broadcast frame again and again, and the network becomes congested."
-   },
-   {
-    "id": "m1q35",
-    "n": 35,
-    "type": "MCQ",
-    "section": "Spanning Tree",
-    "stem": "A campus network connects its bridges with redundant links. The redundant links create loops in the Layer-2 topology. The bridges run the Spanning Tree Algorithm.\nWhat does the Spanning Tree Algorithm do in this network?",
-    "figures": [
-     {
-      "src": "img/e7e1ad9ee81a.png",
-      "caption": "Resulting spanning tree"
-     }
-    ],
-    "options": [
-     {
-      "key": "A",
-      "text": "It raises link capacity by combining the redundant links into a single high-bandwidth virtual link."
-     },
-     {
-      "key": "B",
-      "text": "It picks a root bridge that relays the traffic between the other bridges, so that no frame takes a long path."
-     },
-     {
-      "key": "C",
-      "text": "It deletes the redundant links from the topology, so that the remaining links form a tree with no loops."
-     },
-     {
-      "key": "D",
-      "text": "It blocks forwarding on some ports so frames cannot loop, while every physical link stays in place."
-     }
-    ],
-    "answer": "D",
-    "why": "The algorithm blocks forwarding on some ports, so the active topology has no loops. The blocked links stay connected and can carry traffic again if a link fails. The root bridge is the reference point from which the tree is built, and frames between any two bridges travel along the tree. Combining links to raise capacity is a different technique."
-   }
-  ]
- },
- {
-  "n": 2,
-  "title": "Transport and Application Layers",
-  "questions": [
-   {
-    "id": "m2q1",
-    "n": 1,
-    "type": "MCQ",
-    "section": "Introduction to the Transport Layer",
-    "stem": "Hosts A and B run the same application. The two hosts are in different networks, connected by multiple links and routers. IP is responsible for carrying the packets from host A to host B. The intermediate routers operate only on the IP headers of the packets.\nWhat does the transport layer add that the network layer does not provide?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "Delivery to the right process, and reliable delivery, since IP reaches only the host and may lose data."
-     },
-     {
-      "key": "B",
-      "text": "Delay bounds, so that a real-time application gets each packet within a fixed time across the network."
-     },
-     {
-      "key": "C",
-      "text": "Delivery to the right host, since an IP address names the network and the transport layer names the host."
-     },
-     {
-      "key": "D",
-      "text": "Route selection, since the transport layer picks a less congested path through the routers for each packet."
-     }
-    ],
-    "answer": "A",
-    "why": "IP delivers each packet to a host, on a best-effort basis, with no promise of delivery or integrity. The transport layer adds port numbers, so the data reaches the right process on that host, and TCP adds reliable delivery. The transport layer runs only in the end systems. It cannot choose the path through the routers, and it cannot bound delay, because the packets still have to cross the network."
-   },
-   {
-    "id": "m2q2",
-    "n": 2,
-    "type": "TF",
-    "section": "Multiplexing: Why Do We Need It?",
-    "stem": "Host H runs two applications at the same time, a web browser and a music player. A packet addressed to one of these applications arrives at host H.\nThe destination IP address of the packet is sufficient for host H to deliver the packet to the correct application.",
-    "figures": [],
-    "options": [
-     {
-      "key": "True",
-      "text": "True"
-     },
-     {
-      "key": "False",
-      "text": "False"
-     }
-    ],
-    "answer": "False",
-    "why": "An IP address identifies a host. The browser and the music player share H's address, so the address cannot tell them apart. The transport layer adds port numbers, and each application claims a port by opening a socket."
-   },
-   {
-    "id": "m2q3",
+    "id": "m7q3",
     "n": 3,
     "type": "MCQ",
-    "section": "Connection Oriented and Connectionless Multiplexing and Demultiplexing",
-    "stem": "Host B runs several applications that use UDP, and each application has its own socket. Host A sends a UDP segment to host B.\nWhich header fields does the transport layer at host B use to deliver the segment to the correct socket?",
+    "section": "Why Separate the Data Plane from the Control Plane?",
+    "stem": "Consider an SDN network of 300 routers from three vendors. A remote controller computes the forwarding table of each router and sends it to that router. The network's operator makes two changes. The first change introduces a new routing algorithm. The second change replaces the routers of one vendor with routers from a fourth vendor. The new routers forward packets faster. They also take their forwarding tables from the controller.\nWhich devices need new software or new hardware for each change?",
     "figures": [],
     "options": [
      {
       "key": "A",
-      "text": "The source IP address and source port, which tell host B which remote application sent the segment."
+      "text": "The controller and the routers for the first, and for the second as well"
      },
      {
       "key": "B",
-      "text": "The destination IP address and destination port, which are the same for every sender to that socket."
+      "text": "The routers alone for the first, and the routers alone for the second"
      },
      {
       "key": "C",
-      "text": "The source and destination IP addresses and ports, the four fields identifying the socket."
+      "text": "The controller alone for the first, and the controller and routers for the second"
      },
      {
       "key": "D",
-      "text": "The destination port and the source IP address, so that each sending host reaches its own socket."
-     }
-    ],
-    "answer": "B",
-    "why": "A UDP socket is identified by a two-tuple, the destination IP address and destination port. One UDP socket serves every sender, so segments from different hosts reach the same socket, and the socket is chosen from the destination fields alone. The source fields serve as the return address for a reply. The four-tuple identifies a TCP socket, which belongs to one connection."
-   },
-   {
-    "id": "m2q4",
-    "n": 4,
-    "type": "MCQ",
-    "section": "Connection Oriented and Connectionless Multiplexing and Demultiplexing",
-    "stem": "A web server listens for TCP connections on port 80. Many clients are connected to the server at the same time. Every segment that these clients send to the server carries destination port 80.\nHow does the server deliver each arriving segment to the correct socket?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "It matches the source port alone, since each client's operating system picks a port no other client uses."
-     },
-     {
-      "key": "B",
-      "text": "It matches the source IP address alone, since each client host has an address that no other host uses."
-     },
-     {
-      "key": "C",
-      "text": "It matches the source and destination IP addresses and ports, since each connection has its own socket."
-     },
-     {
-      "key": "D",
-      "text": "It matches the sequence number, since each connection starts from its own random initial number."
-     }
-    ],
-    "answer": "C",
-    "why": "A TCP socket is identified by the four-tuple. Every client sends to the same destination IP address and port 80, so the source IP address and source port together separate the connections. Clients pick source ports independently, so two clients can pick the same port, and two connections from one client host share a source IP; either field alone can leave two connections looking alike. Sequence numbers order bytes within a connection, after the socket has been chosen."
-   },
-   {
-    "id": "m2q5",
-    "n": 5,
-    "type": "MCQ",
-    "section": "Connection Oriented and Connectionless Multiplexing and Demultiplexing",
-    "stem": "The figure shows three connections to web server B, which listens on port 80. Host C opens two of them, from source ports 7532 and 26145. Host A opens the third, from source port 26145. Suppose server B chose the socket from the source port, the destination IP address and the destination port, and ignored the source IP address.\nWhich of the three connections would reach the same socket?",
-    "figures": [
-     {
-      "src": "img/4fed1549553f.jpeg",
-      "caption": "Multiple HTTP sessions to one web server"
-     }
-    ],
-    "options": [
-     {
-      "key": "A",
-      "text": "All three, since all three connections are sent to the same destination port, 80, on B."
-     },
-     {
-      "key": "B",
-      "text": "The two from host C, since they come from the same host and B sees them as one sender."
-     },
-     {
-      "key": "C",
-      "text": "None of them, since each connection is served by its own HTTP process on server B."
-     },
-     {
-      "key": "D",
-      "text": "The two with source port 26145, from hosts A and C; host C's 7532 connection stays apart."
+      "text": "The controller alone for the first, and the routers alone for the second"
      }
     ],
     "answer": "D",
-    "why": "TCP identifies a socket by four fields. Without the source IP address, the connections from hosts A and C look the same: both carry source port 26145, destination IP address B and destination port 80, so their segments would reach one socket. Host C's two connections use different source ports, 7532 and 26145, so they stay apart, and that difference also keeps all three from merging. The HTTP processes read from sockets, so they cannot separate segments that have already reached one socket."
+    "why": "A new routing algorithm is controller software. Faster routers are data plane hardware that the vendor-neutral interface already supports."
    },
    {
-    "id": "m2q6",
-    "n": 6,
-    "type": "MCQ",
-    "section": "Connection Oriented and Connectionless Multiplexing and Demultiplexing",
-    "stem": "A UDP server has a single socket, bound to IP address 192.0.2.7 and port 5060. Two datagrams addressed to this IP address and port arrive at the server. The first datagram comes from IP address 203.0.113.4, source port 41000. Shortly after, the second datagram comes from IP address 203.0.113.9, also from source port 41000.\nWhat happens to the two datagrams at the server?",
+    "id": "m7q4",
+    "n": 4,
+    "type": "MULTI",
+    "section": "Why Separate the Data Plane from the Control Plane?",
+    "stem": "A campus network is a traditional network, in which each router runs its own control plane. The campus operator plans to replace it with an SDN network, and their planning document lists seven claimed advantages of the move.\nWhich claims are true advantages of the SDN network over the traditional one? Select all that apply.",
     "figures": [],
     "options": [
      {
       "key": "A",
-      "text": "Both datagrams reach the same socket, since UDP picks the socket from the destination IP and port."
+      "text": "A new routing algorithm can be deployed by updating the controller, with no change to the switches."
      },
      {
       "key": "B",
-      "text": "The second datagram is rejected, since UDP senders on two different hosts may not share a source port."
+      "text": "Each switch forwards packets faster, because SDN switches use faster hardware than routers."
      },
      {
       "key": "C",
-      "text": "The kernel creates a second UDP socket for the new sender, since each sender needs its own UDP socket."
+      "text": "Switches and control software can come from different vendors, since an open interface connects them."
      },
      {
       "key": "D",
-      "text": "The second datagram is on hold until the application has finished its exchange with the first sender."
+      "text": "Routing and firewall applications work from one shared network view, not a separate view on each device."
+     },
+     {
+      "key": "E",
+      "text": "Hosts need no IP addresses, since the controller identifies each flow by its switch port instead."
+     },
+     {
+      "key": "F",
+      "text": "Control capacity and forwarding capacity can grow separately, by adding servers or adding switches."
+     },
+     {
+      "key": "G",
+      "text": "Logical centralization runs the controller on one physical server, with no state replicas to manage."
+     }
+    ],
+    "answer": [
+     "A",
+     "C",
+     "D",
+     "F"
+    ],
+    "why": "New algorithms are controller software, each plane can come from a different vendor, applications share one network view, and the two planes scale separately. A logically centralized controller can run on several servers, and hosts still use IP addresses."
+   },
+   {
+    "id": "m7q5",
+    "n": 5,
+    "type": "MCQ",
+    "section": "Control Plane and Data Plane Separation",
+    "stem": "Forwarding and routing are the two functions of the network layer. A traditional router performs both of them inside one box. SDN splits them between the switches and a logically centralized controller.\nWhich statement describes where each function runs in an SDN network?",
+    "figures": [],
+    "options": [
+     {
+      "key": "A",
+      "text": "Forwarding runs on the controller, network-wide; routing runs on each switch, locally."
+     },
+     {
+      "key": "B",
+      "text": "Forwarding runs on each switch, locally; routing runs on the controller, network-wide."
+     },
+     {
+      "key": "C",
+      "text": "Both run on each switch, locally, using rules and routes that the controller sends to it."
+     },
+     {
+      "key": "D",
+      "text": "Both run on the controller, network-wide, and each switch relays packets to the controller."
+     }
+    ],
+    "answer": "B",
+    "why": "Forwarding is a per-packet decision made locally in switch hardware. Routing computes paths across the whole network, and SDN moves it into software on the controller."
+   },
+   {
+    "id": "m7q6",
+    "n": 6,
+    "type": "MULTI",
+    "section": "Control Plane and Data Plane Separation",
+    "stem": "Consider a router in an ISP network. It runs OSPF inside the ISP and BGP with neighboring ISPs. The eight operations below take place on this router.\nWhich operations belong to the data plane? Select all that apply.",
+    "figures": [],
+    "options": [
+     {
+      "key": "A",
+      "text": "Running Dijkstra on the OSPF link-state database to compute shortest paths"
+     },
+     {
+      "key": "B",
+      "text": "Decrementing the TTL of a packet and updating its header checksum"
+     },
+     {
+      "key": "C",
+      "text": "Announcing a new prefix to a neighboring ISP in a BGP update message"
+     },
+     {
+      "key": "D",
+      "text": "Finding the longest prefix that matches a packet's destination address"
+     },
+     {
+      "key": "E",
+      "text": "Copying one incoming multicast packet to each of three output ports"
+     },
+     {
+      "key": "F",
+      "text": "Recomputing routes after an OSPF update reports that a link failed"
+     },
+     {
+      "key": "G",
+      "text": "Holding a packet in an output queue until its output link is free"
+     },
+     {
+      "key": "H",
+      "text": "Building the forwarding table from the routes that OSPF and BGP chose"
+     }
+    ],
+    "answer": [
+     "B",
+     "D",
+     "E",
+     "G"
+    ],
+    "why": "Lookup, TTL rewriting, replication and queueing act on each packet locally, in hardware. Running Dijkstra, announcing prefixes, recomputing routes and building the forwarding table decide what the table contains."
+   },
+   {
+    "id": "m7q7",
+    "n": 7,
+    "type": "MCQ",
+    "section": "Control Plane and Data Plane Separation",
+    "stem": "Router R sits inside an ISP network. Its route processor runs OSPF and BGP and computes R's routes. Its forwarding hardware forwards each packet using the forwarding table. At 10:00, the route processor crashes, and it stays down until 10:02. The forwarding hardware keeps running and maintains the forwarding table as it was at 10:00. At 10:01, the link between two other routers in the ISP, X and Y, fails. Some paths in R's forwarding table cross that link.\nWhich statement describes router R between 10:01 and 10:02?",
+    "figures": [],
+    "options": [
+     {
+      "key": "A",
+      "text": "R keeps forwarding with its 10:00 table, and paths across the failed link are not rerouted."
+     },
+     {
+      "key": "B",
+      "text": "R stops forwarding all packets, since each table lookup needs the route processor."
+     },
+     {
+      "key": "C",
+      "text": "R keeps forwarding and reroutes around the failed link, since its hardware computes paths."
+     },
+     {
+      "key": "D",
+      "text": "R keeps forwarding but stops decrementing TTLs, since the route processor rewrites headers."
      }
     ],
     "answer": "A",
-    "why": "A UDP socket is identified by the destination IP address and port alone. Datagrams with the same destination port reach the same socket even when they come from different hosts, so one socket serves both senders at once. Source ports are chosen by each sending host and need not differ across hosts. UDP creates no per-sender socket and keeps no per-sender state."
+    "why": "Lookup, TTL rewriting and forwarding run in the forwarding hardware with the 10:00 table, so they continue. Rerouting needs the route processor, so paths across the failed link stay stale until 10:02."
    },
    {
-    "id": "m2q7",
-    "n": 7,
-    "type": "MCQ",
-    "section": "Connection Oriented and Connectionless Multiplexing and Demultiplexing",
-    "stem": "A browser on a laptop opens six parallel TCP connections to one CDN server. All six connections go to the same server IP address and the same destination port, 443.\nWhat allows the server to keep the six connections apart?",
+    "id": "m7q8",
+    "n": 8,
+    "type": "MULTI",
+    "section": "Control Plane and Data Plane Separation",
+    "stem": "Consider an SDN network with a controller and OpenFlow switches S1 to S8. Each switch maintains a pipeline of flow tables, numbered from table 0. The five operations below take place in this network.\nWhich operations belong to the control plane? Select all that apply.",
     "figures": [],
     "options": [
      {
       "key": "A",
-      "text": "The server keeps one socket for the laptop and separates the six streams by sequence number."
+      "text": "Matching a packet from 10.0.0.5 to TCP port 80 against the rules in table 0"
      },
      {
       "key": "B",
-      "text": "The laptop sends each connection from its own IP address, so the six source IPs differ."
+      "text": "Computing a path from host H1 to host H2 across the current topology"
      },
      {
       "key": "C",
-      "text": "Each connection has its own source port, so the six four-tuples differ in that field."
+      "text": "Sending a packet out of port 3, as the action of its matching rule instructs"
      },
      {
       "key": "D",
-      "text": "The browser labels each HTTP request with a connection number, and the server reads it."
+      "text": "Recomputing paths after S1 reports that its link to S2 is down"
+     },
+     {
+      "key": "E",
+      "text": "Discarding a packet from 10.0.0.9 because its matching rule's action is drop"
      }
     ],
-    "answer": "C",
-    "why": "Each TCP connection has its own socket, identified by the four-tuple. The six connections share the source IP address, the destination IP address and port 443, and the operating system gives each one its own source port, so the server holds six sockets. Sequence numbers order the bytes within one connection. Demultiplexing happens in the transport layer, before any HTTP request is read."
+    "answer": [
+     "B",
+     "D"
+    ],
+    "why": "Computing and recomputing paths are control plane work: network-wide decisions made in software on the controller. Matching, forwarding and discarding act on each packet with the rules already in the table, which is data plane work."
    },
    {
-    "id": "m2q8",
-    "n": 8,
+    "id": "m7q9",
+    "n": 9,
+    "type": "MCQ",
+    "section": "Control Plane and Data Plane Separation",
+    "stem": "A firewall sits between an enterprise network and the Internet. The split between the data plane and the control plane applies to this middlebox as it does to routers and switches. The firewall maintains a table of rules, and each rule has a pattern, an action and a counter. The firewall performs four operations:\n1. It matches the five-tuple of each arriving packet against the rules. It then drops or forwards the packet as the action of the matching rule specifies.\n2. It adds one to the counter of the rule that each packet matches.\n3. It installs the rules of a new security policy that the firewall's administrator sends.\n4. It deletes the rules of an old policy that the administrator withdraws.\nWhich operations belong to the firewall's data plane?",
+    "figures": [],
+    "options": [
+     {
+      "key": "A",
+      "text": "Operation 1 only"
+     },
+     {
+      "key": "B",
+      "text": "Operations 1 and 2"
+     },
+     {
+      "key": "C",
+      "text": "Operations 1, 2 and 4"
+     },
+     {
+      "key": "D",
+      "text": "Operations 1 and 3"
+     }
+    ],
+    "answer": "B",
+    "why": "Matching, dropping or forwarding, and counting act on each packet with the rules already in the table, so they are data plane work. Installing and deleting rules changes the table itself, so it is not data plane work."
+   },
+   {
+    "id": "m7q10",
+    "n": 10,
+    "type": "MCQ",
+    "section": "Control Plane and Data Plane Separation",
+    "stem": "Consider a server load balancer in front of a pool of web servers. Clients send their requests to the load balancer's public address, and the load balancer maintains a server table that lists the servers in the pool. Besides rewriting the headers of the packets it handles, the load balancer also sends packets of its own. It performs four operations:\n1. It hashes the five-tuple of each arriving client packet to pick a server from the table. It then rewrites the packet's destination address to that server's address.\n2. It rewrites the source address of each server reply to the public address.\n3. Every few seconds, it sends a test request to each server, and it removes from the table any server that does not reply.\n4. It adds a new server to the table when the load balancer's administrator adds that server to the pool.\nWhich operations belong to the load balancer's data plane?",
+    "figures": [],
+    "options": [
+     {
+      "key": "A",
+      "text": "Operation 2 only"
+     },
+     {
+      "key": "B",
+      "text": "Operations 1 and 3"
+     },
+     {
+      "key": "C",
+      "text": "Operations 1, 2 and 3"
+     },
+     {
+      "key": "D",
+      "text": "Operations 1 and 2"
+     }
+    ],
+    "answer": "D",
+    "why": "Rewriting client packets and server replies acts on each packet with the existing table, so it is data plane work. Health checks send packets, but they decide which servers the table lists, so they are not data plane work."
+   },
+   {
+    "id": "m7q11",
+    "n": 11,
+    "type": "MCQ",
+    "section": "Control Plane and Data Plane Separation",
+    "stem": "Consider an SDN network of 40 routers and one remote controller. The controller computes the forwarding table of each router and sends it to that router. The routers maintain no backup paths. A router that loses contact with the controller continues to use the table it maintains, and its entries do not expire. Some traffic crosses the link between routers R1 and R2. The controller then goes down, and it stays down for ten minutes. During those ten minutes, the link between R1 and R2 fails.\nWhile the controller is down, what happens to the traffic whose path uses the link between R1 and R2?",
+    "figures": [
+     {
+      "src": "img/3c3f26e7174d.jpeg",
+      "caption": "Controller outage and link failure in an SDN network"
+     }
+    ],
+    "options": [
+     {
+      "key": "A",
+      "text": "R1 and R2 compute a new path around the failed link and use it at once."
+     },
+     {
+      "key": "B",
+      "text": "It is dropped at R1 or R2 until the controller returns and sends new tables."
+     },
+     {
+      "key": "C",
+      "text": "Its packets loop among other routers until their TTL expires, as the tables are stale."
+     },
+     {
+      "key": "D",
+      "text": "It still gets through, since the table entries that use the link do not expire."
+     }
+    ],
+    "answer": "B",
+    "why": "Routers maintain only the tables they were given and cannot compute around the failure, so the traffic is dropped until the controller returns."
+   },
+   {
+    "id": "m7q12",
+    "n": 12,
+    "type": "MCQ",
+    "section": "Control Plane and Data Plane Separation",
+    "stem": "Consider an enterprise network that uses SDN. Its functions are divided into a management plane, a control plane and a data plane. The enterprise's operator wants to stop guest devices from reaching the payroll servers. The following four actions take place:\n1. The enterprise's security team defines the policy \"guest devices may not reach the payroll servers\" in a policy application.\n2. The controller turns the policy into drop rules and installs them on the edge switches.\n3. An edge switch drops a packet that a guest laptop sends to a payroll server.\n4. A monitoring service polls the controller every minute for its load and for the number of rules it maintains. Which actions is the management plane responsible for?",
+    "figures": [],
+    "options": [
+     {
+      "key": "A",
+      "text": "Action 1 only"
+     },
+     {
+      "key": "B",
+      "text": "Actions 1 and 2"
+     },
+     {
+      "key": "C",
+      "text": "Actions 2 and 4"
+     },
+     {
+      "key": "D",
+      "text": "Actions 1 and 4"
+     }
+    ],
+    "answer": "D",
+    "why": "Defining the policy and monitoring the controller are management plane work. Installing rules is control plane work, and dropping packets is data plane work."
+   },
+   {
+    "id": "m7q13",
+    "n": 13,
+    "type": "MCQ",
+    "section": "The SDN Architecture",
+    "stem": "Consider an SDN network with three layers: network-control applications at the top, an SDN controller in the middle, and SDN-controlled switches at the bottom. The switches form the infrastructure layer.\nWhat is the infrastructure layer responsible for?",
+    "figures": [
+     {
+      "src": "img/4e30a90be3ad.jpeg",
+      "caption": "Components of the SDN architecture"
+     }
+    ],
+    "options": [
+     {
+      "key": "A",
+      "text": "Forwarding packets based only on their destination IP address, by longest prefix match"
+     },
+     {
+      "key": "B",
+      "text": "Computing its own forwarding rules from operator policy, on each switch's processor"
+     },
+     {
+      "key": "C",
+      "text": "Maintaining the network state, including copies of the flow tables, for the controller"
+     },
+     {
+      "key": "D",
+      "text": "Forwarding packets according to rules that the control plane computes and installs"
+     }
+    ],
+    "answer": "D",
+    "why": "The infrastructure layer forwards packets according to rules the control plane computes and installs. It computes no rules, and the controller, not the switches, maintains the network state. Its rules can match many header fields."
+   },
+   {
+    "id": "m7q14",
+    "n": 14,
+    "type": "MCQ",
+    "section": "The SDN Controller Architecture",
+    "stem": "In a company's SDN network, a traffic-engineering application runs on SDN controller X. The application calls a REST API that controller X offers to applications. The company then replaces controller X with controller Y. Controller Y is developed by a different software project. Controller Y also offers a REST API to applications. After the change, the company's network operator observes three things.\n1. The switches communicate with controller Y and provide it with events and flow statistics.\n2. Controller Y installs rules on the switches for its own routing application.\n3. Every call that the traffic-engineering application makes to controller Y fails.\nWhich cause explains all three observations?",
+    "figures": [
+     {
+      "src": "img/2d3853323d8c.jpeg",
+      "caption": "Three observations after controller Y replaces controller X"
+     }
+    ],
+    "options": [
+     {
+      "key": "A",
+      "text": "Controller Y sets its own API for applications, and that API differs from the API of X."
+     },
+     {
+      "key": "B",
+      "text": "The standard REST interface for SDN applications changed between controllers X and Y."
+     },
+     {
+      "key": "C",
+      "text": "The switches run a different OpenFlow version from controller Y and reject its rules."
+     },
+     {
+      "key": "D",
+      "text": "Controller Y has not yet learned the network state, so it refuses the application's calls."
+     }
+    ],
+    "answer": "A",
+    "why": "The northbound interface, the API a controller offers to applications, has no standard, so an application written for X's API fails on Y's. The southbound side, between switches and controller, still works."
+   },
+   {
+    "id": "m7q15",
+    "n": 15,
+    "type": "MCQ",
+    "section": "SDN Controllers: Centralized vs Distributed",
+    "stem": "In an SDN network, the controller runs on a single server. To remove this single point of failure, the network's operator moves the controller to a cluster of three servers. Applications still see one logically centralized controller, and the controller is built to tolerate crash failures.\nWhich statement describes what the cluster gains and what it costs?",
+    "figures": [],
+    "options": [
+     {
+      "key": "A",
+      "text": "The control plane stays available when one server crashes, but the servers must keep the network state consistent."
+     },
+     {
+      "key": "B",
+      "text": "The control plane stays available when a server installs wrong rules, but each application must pick one server."
+     },
+     {
+      "key": "C",
+      "text": "The control plane stays available when one server crashes, but each switch must now maintain three copies of its flow table."
+     },
+     {
+      "key": "D",
+      "text": "The control plane stays available when one server crashes, but the switches stop forwarding packets while the servers recover."
+     }
+    ],
+    "answer": "A",
+    "why": "A cluster survives a server crash, at the cost of keeping the network state consistent across servers."
+   },
+   {
+    "id": "m7q16",
+    "n": 16,
     "type": "TF",
-    "section": "Connection Oriented and Connectionless Multiplexing and Demultiplexing",
-    "stem": "Two UDP segments arrive at host B. Both segments carry the same destination IP address and the same destination port. The two segments come from two different source hosts.\nThe transport layer at host B delivers the two segments to two different sockets, one for each source host.",
+    "section": "SDN Controllers: Centralized vs Distributed",
+    "stem": "Consider a distributed SDN controller of four nodes, N1 to N4. Each node controls its own group of switches. The controller is built to tolerate crash failures only. Node N2 stops and does not restart. Node N3 keeps running, but a software fault makes it install wrong rules on its switches.\nAfter these two faults, a neighboring node controls the switches of N2, and N3 still sends instructions to its own switches.",
+    "figures": [
+     {
+      "src": "img/2a9668afb3c7.jpeg",
+      "caption": "Four nodes of a distributed SDN controller and their switches"
+     }
+    ],
+    "options": [
+     {
+      "key": "True",
+      "text": "True"
+     },
+     {
+      "key": "False",
+      "text": "False"
+     }
+    ],
+    "answer": "True",
+    "why": "A crashed node is replaced by a neighbor. A node with an arbitrary failure keeps control of its switches, because the controller tolerates only crash failures."
+   },
+   {
+    "id": "m7q17",
+    "n": 17,
+    "type": "TF",
+    "section": "SDN Controllers: Centralized vs Distributed",
+    "stem": "Consider an SDN network of 200 bare-metal switches. The controller runs on three servers. The switches forward the packets of known flows without delay. A known flow is one that the switches have already seen. The first packet of each new flow now waits several seconds at the controller.\nAdding bare-metal switches provides this network with the capacity that it lacks.",
     "figures": [],
     "options": [
      {
@@ -1135,278 +527,34 @@ window.MODULES = [
      }
     ],
     "answer": "False",
-    "why": "A UDP socket is identified by the destination IP address and destination port only. Segments with the same destination port reach the same socket even when they come from different source hosts. One UDP socket serves every sender at once; a TCP socket, by contrast, belongs to one connection."
+    "why": "Packets of known flows are forwarded without delay. The slow part is the controller setting up new flows, so the network lacks control plane capacity."
    },
    {
-    "id": "m2q9",
-    "n": 9,
-    "type": "MCQ",
-    "section": "Connection Oriented and Connectionless Multiplexing and Demultiplexing",
-    "stem": "A web server listens for TCP connections on port 80. Many clients are connected to the server at the same time. Suppose that the server identified its TCP sockets the way UDP identifies sockets, by the destination IP address and the destination port only.\nWhat would go wrong?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "Segments from every connected client would reach one socket, so the connections could not be kept apart."
-     },
-     {
-      "key": "B",
-      "text": "New clients could not reach the listening socket, since their requests would match no socket on the server."
-     },
-     {
-      "key": "C",
-      "text": "Two clients that picked the same source port would be merged, while clients with distinct ports stayed apart."
-     },
-     {
-      "key": "D",
-      "text": "Segments would reach the right socket once the server had compared the sequence numbers they each carry."
-     }
-    ],
-    "answer": "A",
-    "why": "A TCP socket belongs to one connection. All clients of the web server send to the same destination IP address and port 80, so the two-tuple is identical across their connections, and every segment would land in one socket with no way to tell one client's byte stream from another's. New requests would still arrive, since they carry the server's address and port 80; the failure comes when the connections must be kept apart. A rule that reads only destination fields merges clients whatever their source ports, and sequence numbers order bytes within one connection only."
-   },
-   {
-    "id": "m2q10",
-    "n": 10,
-    "type": "MCQ",
-    "section": "Connection Oriented and Connectionless Multiplexing and Demultiplexing",
-    "stem": "A busy web server receives TCP connections from thousands of clients. Each page on the server holds dozens of small objects. The clients switch from persistent HTTP to non-persistent HTTP. Why can this change overload the server?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "Each object now travels over UDP instead of TCP, so the server detects and resends lost objects on its own."
-     },
-     {
-      "key": "B",
-      "text": "Each object now needs a new destination port on the server, so the server can run out of port numbers."
-     },
-     {
-      "key": "C",
-      "text": "Each object now costs a new connection, socket and server state, and that work can rival serving the object."
-     },
-     {
-      "key": "D",
-      "text": "Each object now shares one socket with the other clients, so the server must sort out the mixed streams."
-     }
-    ],
-    "answer": "C",
-    "why": "With non-persistent HTTP, every request and response gets a new TCP connection, with its own socket and state, which is then closed. Every object therefore costs a connection setup, and on a busy server that overhead can rival the work of serving the content. The connections still use TCP and still arrive on port 80, where the server separates them by source IP address and source port. Each object gets a socket of its own, the opposite of sharing one socket among clients."
-   },
-   {
-    "id": "m2q11",
-    "n": 11,
-    "type": "MCQ",
-    "section": "A Word About the UDP Protocol",
-    "stem": "A video-call application sends its audio over UDP rather than TCP. Delay-sensitive applications such as this one choose UDP for several reasons.\nWhich of the following is NOT one of those reasons?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "UDP sends the first datagram at once, with no handshake, so no round trip is spent on setup."
-     },
-     {
-      "key": "B",
-      "text": "UDP applies no congestion control, so the sender does not slow down when the network is busy."
-     },
-     {
-      "key": "C",
-      "text": "UDP passes the data to the network layer as soon as the application hands it over to UDP."
-     },
-     {
-      "key": "D",
-      "text": "UDP delivers each datagram within a fixed delay, so the audio arrives in time to be played."
-     }
-    ],
-    "answer": "D",
-    "why": "UDP gives no delay guarantee, because the packets still have to cross the network and no protocol at the endpoints can bound that delay. UDP's real advantages for a call are that it sends with no connection setup, has no congestion control to slow the sender, and hands data to the network layer as soon as the application passes it down."
-   },
-   {
-    "id": "m2q12",
-    "n": 12,
-    "type": "TF",
-    "section": "A Word About the UDP Protocol",
-    "stem": "A host builds a UDP segment that carries 100 bytes of application data.\nThe UDP header of the segment is 64 bits long and holds four fields: the source port, the destination port, the length and the checksum.",
-    "figures": [],
-    "options": [
-     {
-      "key": "True",
-      "text": "True"
-     },
-     {
-      "key": "False",
-      "text": "False"
-     }
-    ],
-    "answer": "True",
-    "why": "The UDP header has four 16-bit fields: source port, destination port, length and checksum. Four fields of 16 bits make 64 bits, or 8 bytes, against TCP's 20."
-   },
-   {
-    "id": "m2q13",
-    "n": 13,
-    "type": "MCQ",
-    "section": "A Word About the UDP Protocol",
-    "stem": "A local DNS server sends queries to other DNS servers on behalf of its clients. Each query and each answer is short. Most of these queries are carried over UDP rather than TCP.\nWhat is the main reason DNS uses UDP for these queries?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "UDP sends the query at once with no handshake, so each lookup saves a full round trip."
-     },
-     {
-      "key": "B",
-      "text": "UDP retransmits a lost query sooner than TCP would, so a lookup recovers from loss faster."
-     },
-     {
-      "key": "C",
-      "text": "UDP's checksum repairs a damaged answer, so the resolver does not have to ask a second time."
-     },
-     {
-      "key": "D",
-      "text": "UDP applies congestion control to each query, which keeps a busy resolver from overload."
-     }
-    ],
-    "answer": "A",
-    "why": "TCP needs a three-way handshake before any data moves, which costs a round trip, while UDP sends the query at once. That saving is the main reason DNS usually runs over UDP. UDP is minimal: it retransmits nothing, its checksum only detects errors, and it applies no congestion control, so a lost query is resent by the application."
-   },
-   {
-    "id": "m2q14",
-    "n": 14,
-    "type": "MCQ",
-    "section": "A Word About the UDP Protocol",
-    "stem": "An online multiplayer game is fast-paced. The game sends position updates 60 times per second. Each update replaces the one before it. These updates travel over UDP rather than TCP.\nWhy is UDP the more natural choice of transport protocol for these position updates?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "UDP applies a lighter congestion control than TCP, so the updates are slowed down less often."
-     },
-     {
-      "key": "B",
-      "text": "TCP would run a three-way handshake before each update, so each update would wait one round trip."
-     },
-     {
-      "key": "C",
-      "text": "The game accepts some lost updates, and TCP's resends of lost updates would add delay."
-     },
-     {
-      "key": "D",
-      "text": "UDP resends a lost update sooner than TCP would, so a lost position reaches the players faster."
-     }
-    ],
-    "answer": "C",
-    "why": "The game sends a new position 60 times per second, so it can accept a lost update and carry on with the next one. TCP retransmits unacknowledged packets and applies congestion control, and both add delay. UDP leaves out retransmission and congestion control entirely, so a lost update stays lost. TCP's three-way handshake runs once per connection, when the connection opens."
-   },
-   {
-    "id": "m2q15",
-    "n": 15,
-    "type": "MCQ",
-    "section": "A Word About the UDP Protocol",
-    "stem": "A VoIP application carries a voice call between two hosts. The sender sends a small audio packet every 20 milliseconds. The receiver must play each audio packet at a fixed moment, soon after the packet is due to arrive. The application runs over TCP instead of UDP.\nWhich property of TCP hurts the call?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "A three-way handshake runs before each audio packet, adding one round trip to each sample."
-     },
-     {
-      "key": "B",
-      "text": "Its congestion control discards audio packets when the path is busy, so the call loses words."
-     },
-     {
-      "key": "C",
-      "text": "A lost segment is resent, and the resent audio arrives after the moment it had to be played."
-     },
-     {
-      "key": "D",
-      "text": "Its 20-byte header is too large to carry the small audio payloads that voice codecs produce."
-     }
-    ],
-    "answer": "C",
-    "why": "TCP retransmits lost segments and delivers data in order. A resent audio packet arrives after its playing time has passed, and the packets behind it wait too. The handshake happens once, when the connection opens, and congestion control slows the sender without discarding any data. TCP's 20-byte header is larger than UDP's 8 bytes, but it carries small payloads as well as large ones."
-   },
-   {
-    "id": "m2q16",
-    "n": 16,
-    "type": "MCQ",
-    "section": "A Word About the UDP Protocol",
-    "stem": "A user uploads a 4 GB ZIP archive over the Internet to a cloud storage service. The upload runs over TCP rather than UDP.\nWhy is TCP the more natural choice of transport protocol for this upload?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "A missing piece corrupts the archive, and TCP resends lost segments and keeps the bytes in order."
-     },
-     {
-      "key": "B",
-      "text": "UDP carries no checksum, so a segment damaged on the way would reach the server unnoticed."
-     },
-     {
-      "key": "C",
-      "text": "TCP's handshake reserves bandwidth along the path, so the upload keeps a steady rate throughout."
-     },
-     {
-      "key": "D",
-      "text": "TCP's per-connection state lets the server handle more uploads at once than it could handle over UDP."
-     }
-    ],
-    "answer": "A",
-    "why": "A file with missing pieces is corrupted. TCP resends lost segments and delivers the data in order, so the application does not have to build that itself. UDP also carries a checksum, which detects a damaged segment without repairing it. TCP runs only in the end systems, so it cannot reserve bandwidth or guarantee a rate across the network, and its per-connection state is a cost: a server supports far more active clients over UDP than over TCP."
-   },
-   {
-    "id": "m2q17",
-    "n": 17,
-    "type": "TF",
-    "section": "The TCP Three-Way Handshake",
-    "stem": "A client opens a TCP connection to a server with the three-way handshake. The client has sent its SYN segment. The client has then received the server's SYNACK segment.\nThe next segment that the client sends to the server has its SYN bit set to 0.",
-    "figures": [],
-    "options": [
-     {
-      "key": "True",
-      "text": "True"
-     },
-     {
-      "key": "False",
-      "text": "False"
-     }
-    ],
-    "answer": "True",
-    "why": "In the third step the client acknowledges the SYNACK. The SYN bit is set only in the first two segments, the client's request and the server's reply, so the third carries SYN set to 0."
-   },
-   {
-    "id": "m2q18",
+    "id": "m7q18",
     "n": 18,
-    "type": "MCQ",
-    "section": "The TCP Three-Way Handshake",
-    "stem": "A client opens a TCP connection to a server. The client sends a SYN segment with its initial sequence number, client_isn. The server answers with a SYNACK segment.\nWhat value does the server put in the acknowledgment number field of the SYNACK segment?",
+    "type": "TF",
+    "section": "SDN Controllers: Centralized vs Distributed",
+    "stem": "An SDN network has 200 switches and a controller cluster of three servers. The switches forward the packets of known flows without delay. A known flow is one that the switches have already seen. The first packet of each new flow waits several seconds at the controller.\nAdding servers to the controller cluster addresses this delay.",
     "figures": [],
     "options": [
      {
-      "key": "A",
-      "text": "server_isn, the random initial sequence number the server picked for its own direction."
+      "key": "True",
+      "text": "True"
      },
      {
-      "key": "B",
-      "text": "client_isn + 1, one more than the initial sequence number the client sent in its SYN."
-     },
-     {
-      "key": "C",
-      "text": "Zero, since the server has not yet received any application data from the client."
-     },
-     {
-      "key": "D",
-      "text": "client_isn, the same number the client sent, so that both sides confirm the same value."
+      "key": "False",
+      "text": "False"
      }
     ],
-    "answer": "B",
-    "why": "The SYNACK acknowledges the client's SYN by setting the acknowledgment field to client_isn + 1, the next number the server expects. server_isn goes in the SYNACK's sequence number field. The acknowledgment is sent even though no application data has arrived, since the SYN itself is being acknowledged."
+    "answer": "True",
+    "why": "The delay comes from the controller setting up new flows, which is control plane work. Adding servers adds control plane capacity, and the two planes scale separately."
    },
    {
-    "id": "m2q19",
+    "id": "m7q19",
     "n": 19,
     "type": "TF",
-    "section": "The TCP Three-Way Handshake",
-    "stem": "Two hosts close a TCP connection. Soon after, the two hosts open a new TCP connection between the same two port numbers. A delayed segment from the old connection is still in the network. Each side of the new connection picks its initial sequence number at random.\nThe random choice makes it unlikely that the delayed segment is accepted as data of the new connection.",
+    "section": "SDN Infrastructure Layer",
+    "stem": "An OpenFlow switch has two rules in its flow table:\n1. A rule for flow F forwards the packets of flow F out of port 2. This rule never expires.\n2. A default rule sends every packet that matches no other rule to the controller.\nThe switch loses its connection to the controller, but it retains both rules. A packet of flow F then arrives.\nThe switch forwards this packet out of port 2 without contacting the controller.",
     "figures": [],
     "options": [
      {
@@ -1419,215 +567,222 @@ window.MODULES = [
      }
     ],
     "answer": "True",
-    "why": "Old segments can outlive the connection that created them. If both sides started from zero, a straggler from the earlier connection could carry sequence numbers that the new connection would accept. Random starting points make that very unlikely."
+    "why": "The packet matches an installed rule, so the switch forwards it on its own. Forwarding with installed rules needs no controller, and only packets that reach the default rule depend on it."
    },
    {
-    "id": "m2q20",
+    "id": "m7q20",
     "n": 20,
-    "type": "MCQ",
-    "section": "Reliable Transmission",
-    "stem": "A sender and a receiver use the Go-back-N protocol. The sender transmits a window of packets. One packet in the middle of the window is lost in the network. The packets that follow the lost packet reach the receiver.\nWhich statement describes how Go-back-N recovers from this loss?",
+    "type": "TF",
+    "section": "SDN Infrastructure Layer",
+    "stem": "An OpenFlow switch has two rules in its flow table:\n1. A high-priority rule matches destination address 192.0.2.8 and TCP destination port 22. Its action drops the packet.\n2. A low-priority rule matches destination prefix 192.0.2.0/24. Its action forwards the packet out of port 5.\nTwo packets arrive for 192.0.2.8: one for TCP port 22 and one for TCP port 80.\nThe switch handles the two packets differently, even though they have the same destination address.",
     "figures": [],
     "options": [
      {
-      "key": "A",
-      "text": "The receiver acknowledges each packet that arrives, and the sender resends only the lost packet."
+      "key": "True",
+      "text": "True"
      },
      {
-      "key": "B",
-      "text": "The receiver discards the later packets, and the sender resends only the packet that was lost."
-     },
-     {
-      "key": "C",
-      "text": "The receiver acknowledges the last in-order packet, and the sender resends from the lost one on."
-     },
-     {
-      "key": "D",
-      "text": "The receiver buffers the later packets, and the sender resends from the lost packet onward."
+      "key": "False",
+      "text": "False"
      }
     ],
-    "answer": "C",
-    "why": "A Go-back-N receiver keeps no out-of-order packets. It acknowledges the last packet it received in order, and the sender resends every packet from the lost one onward, including those that had arrived. Acknowledging each packet, buffering later packets and resending only the lost one are features of Selective Repeat."
+    "answer": "True",
+    "why": "OpenFlow rules can match transport-layer fields as well as addresses. The port 22 packet matches the drop rule, and the port 80 packet matches only the prefix rule, so it leaves through port 5."
    },
    {
-    "id": "m2q21",
+    "id": "m7q21",
     "n": 21,
     "type": "MCQ",
-    "section": "Reliable Transmission",
-    "stem": "A TCP sender has several segments in flight to a receiver. One segment is lost in the network. The segments that follow the lost segment reach the receiver. For each of these later segments, the receiver sends a duplicate ACK.\nHow many duplicate ACKs must the sender receive before it retransmits the lost segment without waiting for its retransmission timer to expire?",
+    "section": "SDN Infrastructure Layer",
+    "stem": "An OpenFlow 1.3 switch has no default rule installed. A packet arrives that matches no rule in any of the switch's flow tables.\nWhat does the switch do with the packet?",
     "figures": [],
     "options": [
      {
       "key": "A",
-      "text": "One duplicate ACK."
+      "text": "The switch applies the rule whose match comes closest to the packet."
      },
      {
       "key": "B",
-      "text": "Two duplicate ACKs."
+      "text": "The switch floods the packet on all of its other ports."
      },
      {
       "key": "C",
-      "text": "Three duplicate ACKs."
+      "text": "The switch discards the packet at the end of the lookup."
      },
      {
       "key": "D",
-      "text": "Four duplicate ACKs."
+      "text": "The switch holds the packet until a matching rule is added."
      }
     ],
     "answer": "C",
-    "why": "On three duplicate ACKs the sender concludes the segment is lost and retransmits it at once. This is fast retransmit. The threshold is three rather than one because reordering in the network can produce a duplicate ACK or two with nothing lost."
+    "why": "In OpenFlow 1.3, a packet that matches no rule follows the default rule, and with no default rule the switch discards it. That is why operators install a default rule that sends such packets to the controller."
    },
    {
-    "id": "m2q22",
+    "id": "m7q22",
     "n": 22,
     "type": "MCQ",
-    "section": "Reliable Transmission",
-    "stem": "A sender and a receiver use the Go-back-N protocol. The sender transmits packets 1 to 10. Packets 1 to 6 arrive at the receiver in order. Packet 7 is lost in the network. Packets 8, 9 and 10 then arrive at the receiver.\nWhat does the receiver send back to the sender each time one of packets 8, 9 and 10 arrives?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "An ACK for packet 6, the last packet it received in order."
-     },
-     {
-      "key": "B",
-      "text": "A negative ACK for packet 7, asking for that one packet only."
-     },
-     {
-      "key": "C",
-      "text": "One cumulative ACK for packet 10, since 8 to 10 arrived intact."
-     },
-     {
-      "key": "D",
-      "text": "A separate ACK for packet 8, then for 9, then for 10, as each arrives."
-     }
-    ],
-    "answer": "A",
-    "why": "A Go-back-N receiver acknowledges only the most recent packet it received in order. That packet is 6, so each arrival of 8, 9 and 10 brings another ACK for 6. Go-back-N has no negative ACK, and a separate ACK for each packet is what Selective Repeat sends. A cumulative ACK for 10 would claim that packet 7 had arrived."
-   },
-   {
-    "id": "m2q23",
-    "n": 23,
-    "type": "MCQ",
-    "section": "Reliable Transmission",
-    "stem": "A sender and a receiver use the Go-back-N protocol. The sender transmits packets 1 to 10. Packets 1 to 6 arrive at the receiver in order. Packet 7 is lost in the network. Packets 8, 9 and 10 then arrive at the receiver.\nWhat does the receiver do with packets 8, 9 and 10?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "It keeps them in its buffer until packet 7 arrives, then delivers 7 to 10 in order."
-     },
-     {
-      "key": "B",
-      "text": "It discards them, because they arrived out of order, after the gap at packet 7."
-     },
-     {
-      "key": "C",
-      "text": "It passes them to the application at once, and passes on packet 7 when it arrives."
-     },
-     {
-      "key": "D",
-      "text": "It keeps packet 10, the most recent packet, and discards packets 8 and 9."
-     }
-    ],
-    "answer": "B",
-    "why": "A Go-back-N receiver discards any packet that arrives out of order. Packets 8, 9 and 10 arrive after the gap at packet 7, so the receiver drops them, and the sender later resends everything from packet 7 onward. Buffering them until packet 7 arrives is Selective Repeat's behavior, and passing them up at once would deliver data out of order. What the receiver tracks is the last packet received in order, packet 6."
-   },
-   {
-    "id": "m2q24",
-    "n": 24,
-    "type": "MCQ",
-    "section": "Reliable Transmission",
-    "stem": "In the figure, a TCP sender transmits packets to a receiver, and packet 7 is lost. Packets 8, 9 and 10 reach the receiver. For each of these three packets, the receiver sends a duplicate ACK carrying 7, the number of the packet it still expects.\nWhat does the sender do when the third of these duplicate ACKs arrives?",
+    "section": "SDN Infrastructure Layer",
+    "stem": "Consider an OpenFlow switch with two flow tables in its pipeline. A TCP packet arrives with source address 10.0.0.5, destination address 10.0.1.9 and destination port 80.\nTable 1 contains two rules. The rule in row 1 matches source addresses in 10.0.0.0/24, and its action sends the packet to the next flow table. The rule in row 2 matches TCP destination port 80, and its action forwards the packet out of port 4.\nTable 2 contains two rules. The rule in row 1 matches every packet, and its action sends the packet to the controller. The rule in row 2 matches destination address 10.0.1.9, and its action forwards the packet out of port 7.\nIn each flow table, the rule in row 1 has the higher priority.\nWhat happens to the packet?",
     "figures": [
      {
-      "src": "img/6229bcb95ea4.png",
-      "caption": "Packet 7 lost, followed by three duplicate ACKs"
+      "src": "img/0dfa54f5e335.jpeg",
+      "caption": "Flow tables 1 and 2 of an OpenFlow switch"
      }
     ],
     "options": [
      {
       "key": "A",
-      "text": "It waits for its retransmission timer to expire, and only then resends packet 7."
+      "text": "The packet leaves through port 4 only."
      },
      {
       "key": "B",
-      "text": "It resends packet 7 at once, without waiting for its retransmission timer to expire."
+      "text": "The packet leaves through port 7 only."
      },
      {
       "key": "C",
-      "text": "It resends packets 7, 8, 9 and 10, since the receiver has discarded everything after 6."
+      "text": "The packet goes to the controller only."
      },
      {
       "key": "D",
-      "text": "It sends new data after packet 10, since the ACKs show the later packets have arrived."
+      "text": "The packet goes to the controller and to port 7."
+     }
+    ],
+    "answer": "C",
+    "why": "In each table, the rule in row 1 has the higher priority. Table 1 sends the packet to table 2, and table 2 sends it to the controller."
+   },
+   {
+    "id": "m7q23",
+    "n": 23,
+    "type": "MCQ",
+    "section": "SDN Infrastructure Layer",
+    "stem": "Consider an enterprise network that replaces its border router and its firewall with one OpenFlow switch. The switch maintains one table of rules, and each rule has a priority. Telnet traffic uses TCP destination port 23. The enterprise's operator wants to block all Telnet traffic into the network, except the Telnet sessions of one administrator's host, 198.51.100.7. The administrator's Telnet sessions are meant to pass through a logging host on switch port 3. The operator installs the following three rules:\n1. A high-priority rule matches TCP destination port 23. Its action drops the packet.\n2. A medium-priority rule matches source address 198.51.100.7 and TCP destination port 23. Its action forwards the packet out of switch port 3.\n3. A low-priority rule matches destination prefix 203.0.113.0/24. Its action forwards the packet out of switch port 2.\nThe administrator's host opens a Telnet session to server 203.0.113.20.\nWhat happens to the first packet of this session?",
+    "figures": [
+     {
+      "src": "img/9f5f326a80e7.jpeg",
+      "caption": "Rules of the border OpenFlow switch"
+     }
+    ],
+    "options": [
+     {
+      "key": "A",
+      "text": "The packet leaves through switch port 3."
+     },
+     {
+      "key": "B",
+      "text": "The packet is dropped at the switch."
+     },
+     {
+      "key": "C",
+      "text": "The packet leaves through switch port 2."
+     },
+     {
+      "key": "D",
+      "text": "The packet goes to the controller."
      }
     ],
     "answer": "B",
-    "why": "Three duplicate ACKs tell the sender that packet 7 is lost while later packets still arrive. The sender retransmits packet 7 at once, without waiting for its timer; this is fast retransmit. TCP resends only the missing segment, whereas Go-back-N would resend everything after it as well. The duplicate ACKs all carry 7, which tells the sender that the receiver is still missing packet 7."
+    "why": "The packet matches all three rules, and the highest-priority rule, the drop rule, is the one applied."
    },
    {
-    "id": "m2q25",
+    "id": "m7q24",
+    "n": 24,
+    "type": "MCQ",
+    "section": "SDN Southbound Interfaces",
+    "stem": "An OpenFlow switch communicates with the controller and provides it with information through three mechanisms: packet-in messages, event-based messages and flow statistics.\nSituation 1: A packet arrives from a new flow that the switch has no rule for, so the default rule sends it to the controller.\nSituation 2: A QoS application needs the traffic volume of each flow on a link, once a minute.\nIn each situation, which mechanism does the switch use to communicate with the controller and provide it with information?",
+    "figures": [],
+    "options": [
+     {
+      "key": "A",
+      "text": "A packet-in for situation 1, and flow statistics for situation 2"
+     },
+     {
+      "key": "B",
+      "text": "An event-based message for situation 1, and flow statistics for situation 2"
+     },
+     {
+      "key": "C",
+      "text": "A packet-in for situation 1, and one packet-in per packet for situation 2"
+     },
+     {
+      "key": "D",
+      "text": "Flow statistics for situation 1, and event-based messages for situation 2"
+     }
+    ],
+    "answer": "A",
+    "why": "A packet whose matching rule sends it to the controller travels as a packet-in. Per-flow volumes come from flow entry counters, reported as flow statistics. Event-based messages report port changes."
+   },
+   {
+    "id": "m7q25",
     "n": 25,
     "type": "MCQ",
-    "section": "Transmission Control",
-    "stem": "Three hosts each run an application that sends a large file across the same bottleneck link. All three hosts use TCP, and the three connections have the same RTT. The hosts do not know the capacity of the link, and they do not know how many other senders share it. Over time, each host still ends up with roughly an equal share of the link.\nHow do the hosts arrive at a fair share of the link?",
-    "figures": [],
+    "section": "An Example Controller: ONOS",
+    "stem": "Consider an Open Network Operating System (ONOS) cluster of three instances that controls five switches. Each instance is the master for a group of the switches. The network then grows to fifty switches, and the control load exceeds what three instances can handle.\nHow does ONOS handle the higher load?",
+    "figures": [
+     {
+      "src": "img/693f832bc168.jpeg",
+      "caption": "An ONOS cluster and its switches"
+     }
+    ],
     "options": [
      {
       "key": "A",
-      "text": "The hosts exchange control messages with one another and agree on how to divide the link's capacity."
+      "text": "The busiest switches get a second master, and the two masters split their work."
      },
      {
       "key": "B",
-      "text": "Each application measures the link by itself and picks its own sending rate, with no help from TCP."
+      "text": "ONOS adds instances to the cluster and spreads the switches over more masters."
      },
      {
       "key": "C",
-      "text": "TCP at each host adds to its window steadily and halves it on loss; that rule evens out the shares."
+      "text": "Each instance moves to a larger server and retains the same group of switches."
      },
      {
       "key": "D",
-      "text": "Signals from the application, transport and network layers are combined to give each host its share."
+      "text": "ZooKeeper takes over some of the switches and writes their rules on their behalf."
      }
     ],
-    "answer": "C",
-    "why": "TCP's AIMD rule produces the fair share. Additive increase raises every connection's window by the same amount, and multiplicative decrease cuts the larger window by more, so each round of losses shrinks the gap. Each host works alone, inferring congestion from its own lost packets, with no messages from the other hosts, the network or the application. Rate control lives in the transport layer because an application acting alone cannot reason about fairness."
+    "answer": "B",
+    "why": "ONOS scales out: new instances join the cluster, and the switches are spread over more masters, with one master per switch. ZooKeeper tracks which instance is the master of each switch, and it writes no rules."
    },
    {
-    "id": "m2q26",
+    "id": "m7q26",
     "n": 26,
     "type": "MCQ",
-    "section": "Flow Control",
-    "stem": "Host A sends a file to host B over a TCP connection. Host B sends acknowledgments back to host A. Each acknowledgment carries a value called the receive window, rwnd.\nWhat does rwnd measure?",
-    "figures": [],
+    "section": "An Example Controller: ONOS",
+    "stem": "Consider an Open Network Operating System (ONOS) cluster of three instances that controls five switches. Each switch is connected to all three instances, and one of them is its master. One instance fails. It was the master for two of the switches.\nWhat happens to those two switches?",
+    "figures": [
+     {
+      "src": "img/dd54d8b3f289.jpeg",
+      "caption": "An ONOS cluster and its switches (Module 8). For simplicity, only one link is drawn for each switch"
+     }
+    ],
     "options": [
      {
       "key": "A",
-      "text": "The rate the network path can carry without loss, as the sender measures it in slow start."
+      "text": "The switches run their own control logic until an operator restarts the instance."
      },
      {
       "key": "B",
-      "text": "The bytes the sender has sent but not yet seen acknowledged, the data still in flight."
+      "text": "The switches wait without a master until the failed instance is restarted."
      },
      {
       "key": "C",
-      "text": "The free space in host B's buffer, which is how much more data host B can accept now."
+      "text": "For each switch, a consensus election picks a new master from the running instances."
      },
      {
       "key": "D",
-      "text": "The data sitting in host B's buffer that the application at host B has not yet read."
+      "text": "Each switch then accepts rules from both running instances, and no new master is chosen."
      }
     ],
     "answer": "C",
-    "why": "rwnd is the space remaining in the receive buffer: the buffer size minus the data received but not yet read. It tells the sender how much the receiver can accept now. The data waiting to be read fills the rest of the buffer. The sender keeps its data in flight, LastByteSent minus LastByteAcked, within rwnd, and the path's capacity is what the congestion window probes."
+    "why": "A consensus election picks a new master for each orphaned switch from the running instances it is already connected to."
    },
    {
-    "id": "m2q27",
+    "id": "m7q27",
     "n": 27,
     "type": "TF",
-    "section": "Flow Control",
-    "stem": "Host A sends a file to host B over a TCP connection. The receive buffer at host B fills up, and host B advertises a receive window of zero, rwnd = 0. Host A stops sending. Host B has no data of its own to send to host A.\nWhile rwnd is zero, host A keeps sending one-byte segments to host B, so that host A learns when buffer space becomes free.",
+    "section": "An Example Controller: ONOS",
+    "stem": "Consider an Open Network Operating System (ONOS) cluster that controls a network of switches. An application needs a connection between host A and host B. The application requests this connection through the ONOS intent framework.\nThe application computes the path from host A to host B and provides ONOS with the forwarding rules for each switch on that path.",
     "figures": [],
     "options": [
      {
@@ -1639,436 +794,377 @@ window.MODULES = [
       "text": "False"
      }
     ],
-    "answer": "True",
-    "why": "With rwnd at zero the sender stops, and if the receiver has nothing to send, no segment would carry news that space has reopened. TCP avoids this by having the sender keep sending one-byte segments. The receiver acknowledges each, and every acknowledgment carries the current window, so the sender learns when space reopens."
+    "answer": "False",
+    "why": "Under the intent framework, the application states what it wants, and ONOS chooses the path and the rules."
    },
    {
-    "id": "m2q28",
+    "id": "m7q28",
     "n": 28,
     "type": "MCQ",
-    "section": "Flow Control",
-    "stem": "Host A sends a file to host B over a TCP connection. The receive buffer at host B fills up. Host B advertises a receive window of zero, and host A stops sending. Host B has no data of its own to send to host A. Later, the application at host B reads all the data in the receive buffer.\nIf TCP had no extra mechanism for this case, why would host A never resume sending?",
+    "section": "Programming the Data Plane: The Motivation",
+    "stem": "OpenFlow 1.0 matched packets on 12 header fields. Less than four years later, OpenFlow 1.4 matched on 41 header fields.\nWhich problem with the growing number of header fields led to P4?",
     "figures": [],
     "options": [
      {
       "key": "A",
-      "text": "Host B reports its window only on segments it sends, and it now has no segment to send."
+      "text": "Each added field slows the lookup, so the switches can no longer forward at line rate."
      },
      {
       "key": "B",
-      "text": "Host A resumes when a timeout expires, and its timer is stopped while the window is zero."
+      "text": "Each vendor added its own fields, so the interface stopped being vendor-agnostic."
      },
      {
       "key": "C",
-      "text": "Host B keeps reporting the old window, since rwnd is fixed when the connection is set up."
+      "text": "Each version dropped older fields, so rules written for earlier versions broke."
      },
      {
       "key": "D",
-      "text": "Host B's window grows only when new data arrives from host A, and host A has stopped sending."
-     }
-    ],
-    "answer": "A",
-    "why": "The receiver advertises rwnd only in the segments and acknowledgments it sends. Once host B has drained its buffer the window has reopened, but host B has nothing to send, so no segment carries the new value to host A, and host A waits. The window changes throughout the connection, growing as host B's application reads and shrinking as data arrives. The stall comes from the missing advertisement rather than from any timer; TCP breaks it by having the sender keep sending one-byte segments, each of which host B acknowledges with the current window."
-   },
-   {
-    "id": "m2q29",
-    "n": 29,
-    "type": "MCQ",
-    "section": "Congestion Control Introduction",
-    "stem": "A packet travels from a source host to a destination host through several routers. The packet passes through the first four routers. The buffer at the fifth router is full, and this router drops the packet. The source host later retransmits the packet.\nWhy does a drop at the fifth router cost the network more than a drop at the first router would?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "The links the packet already crossed spent capacity on it, and that work now produces nothing."
-     },
-     {
-      "key": "B",
-      "text": "The sender must send the packet again, so some capacity carries the same data a second time."
-     },
-     {
-      "key": "C",
-      "text": "The fifth router's queue grows by that packet, so the packets behind it wait longer to leave."
-     },
-     {
-      "key": "D",
-      "text": "The fifth router reports the loss back up the path, so control messages add to the path's load."
-     }
-    ],
-    "answer": "A",
-    "why": "A packet dropped late has already used capacity on every link it crossed, and that capacity could have carried useful data. This is the most serious cost of congestion; taken far enough it becomes congestion collapse, where every link is busy and almost nothing useful gets through. A retransmission follows a drop at any router, the first one included, so it cannot explain why a late drop costs more. A dropped packet never joins the queue, and routers leave loss detection to the sender."
-   },
-   {
-    "id": "m2q30",
-    "n": 30,
-    "type": "TF",
-    "section": "What are the goals of congestion control?",
-    "stem": "On a network, most flows are short and finish within a few round trips. A few flows are long. A congestion control algorithm on this network brings a flow to its fair share only after the flow has run for many round trips.\nThis algorithm is unfair to most of the flows that use the network.",
-    "figures": [],
-    "options": [
-     {
-      "key": "True",
-      "text": "True"
-     },
-     {
-      "key": "False",
-      "text": "False"
-     }
-    ],
-    "answer": "True",
-    "why": "A short flow that converges slowly finishes before it ever reaches its fair share. Since most flows are short, an algorithm that is fair only in the long run treats most flows unfairly. This is why fast convergence is one of the four goals of congestion control."
-   },
-   {
-    "id": "m2q31",
-    "n": 31,
-    "type": "MCQ",
-    "section": "Congestion control flavors: E2E vs Network-assisted",
-    "stem": "Congestion control can follow one of two approaches: end-to-end, or network-assisted. A TCP sender has to reduce its sending rate when the network becomes congested. The routers on the path can observe their own queues filling up. The sender cannot observe these queues.\nWhich statement about the two approaches is correct?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "End-to-end control relies on routers, which send explicit feedback such as ICMP source quench."
-     },
-     {
-      "key": "B",
-      "text": "Classic TCP uses network-assisted control, and ICMP source quench is how routers signal it."
-     },
-     {
-      "key": "C",
-      "text": "ECN is an end-to-end method, because the router's mark reaches the sender via the receiver."
-     },
-     {
-      "key": "D",
-      "text": "Classic TCP uses end-to-end control, and the hosts infer congestion from the loss of packets."
+      "text": "Each new encapsulation needs more fields, so each one forces a new version."
      }
     ],
     "answer": "D",
-    "why": "In end-to-end control the network says nothing, and the hosts infer congestion from what they observe; the earliest TCP used packet loss. In network-assisted control routers tell the sender. ICMP source quench was the historical example and is no longer used. ECN is explicit feedback from a router, even though the mark reaches the sender through the receiver."
+    "why": "Each new encapsulation needed new header fields and a new OpenFlow version. P4 replaces this cycle of new versions with programmable parsing and matching."
    },
    {
-    "id": "m2q32",
-    "n": 32,
-    "type": "TF",
-    "section": "Congestion control flavors: E2E vs Network-assisted",
-    "stem": "A router on the path of a TCP connection supports ECN, and so do the two hosts of the connection. The queue at the router starts to fill.\nThe router marks a passing packet instead of dropping it, so the TCP sender learns of congestion before any packet is lost.",
-    "figures": [],
-    "options": [
-     {
-      "key": "True",
-      "text": "True"
-     },
-     {
-      "key": "False",
-      "text": "False"
-     }
-    ],
-    "answer": "True",
-    "why": "With ECN a congested router marks a bit in the IP header instead of dropping the packet. The receiver echoes the mark back to the sender in an acknowledgment, and the sender reduces its window as it would for a loss. Congestion is signaled before any packet is lost."
-   },
-   {
-    "id": "m2q33",
-    "n": 33,
+    "id": "m7q29",
+    "n": 29,
     "type": "MCQ",
-    "section": "How a host infers congestion? Signs of congestion",
-    "stem": "A TCP sender cannot see packets being dropped inside the network. Instead, it infers loss from two signals: a retransmission timeout, and the arrival of three duplicate ACKs.\nWhich statement about these two signals is correct?",
+    "section": "Programming the Data Plane: The Motivation",
+    "stem": "In an SDN network, P4 and OpenFlow are both used between the controller and the switches.\nHow are the two related?",
     "figures": [],
     "options": [
      {
       "key": "A",
-      "text": "A router sends the duplicate ACKs when it drops a segment, so three of them confirm the drop."
+      "text": "P4 configures the parser and tables; OpenFlow-style APIs populate them with rules."
      },
      {
       "key": "B",
-      "text": "A timeout confirms the segment was dropped, because a delayed segment would be ACKed before the timer expires."
+      "text": "P4 replaces OpenFlow as the southbound API, since a P4 program also contains the rules."
      },
      {
       "key": "C",
-      "text": "Both are indirect signals: a segment may be delayed or reordered, or its ACK may be lost, so the sender cannot be certain it was dropped."
+      "text": "P4 is a routing protocol, like BGP, that runs in the control plane above OpenFlow."
      },
      {
       "key": "D",
-      "text": "The sender waits until both signals occur for the same segment before it concludes that the segment was lost."
+      "text": "OpenFlow configures the parser and tables; P4 populates them with rules."
      }
     ],
-    "answer": "C",
-    "why": "Both signals are inferences. A timeout fires when no ACK arrives in time, but the segment may only be delayed, or it may have arrived and its ACK been lost; TCP calls these spurious timeouts. Duplicate ACKs mean the receiver got later segments but not the expected one, which usually means a loss but can also come from reordering. The receiver sends the duplicate ACKs, and either signal alone triggers a retransmission."
+    "answer": "A",
+    "why": "P4 configures the parser and tables. APIs such as OpenFlow then populate those tables with rules."
    },
    {
-    "id": "m2q34",
-    "n": 34,
-    "type": "TF",
-    "section": "How Does a TCP Sender Limit the Sending Rate?",
-    "stem": "A TCP sender has a congestion window of cwnd = 40 segments. The receiver advertises a receive window of rwnd = 25 segments.\nThe sender can have at most 25 unacknowledged segments outstanding.",
-    "figures": [],
-    "options": [
-     {
-      "key": "True",
-      "text": "True"
-     },
-     {
-      "key": "False",
-      "text": "False"
-     }
-    ],
-    "answer": "True",
-    "why": "The sender must respect both windows, one protecting the network and one protecting the receiver, so its unacknowledged data is bounded by the smaller. Here that is rwnd, 25 segments."
-   },
-   {
-    "id": "m2q35",
-    "n": 35,
+    "id": "m7q30",
+    "n": 30,
     "type": "MCQ",
-    "section": "Congestion Control at TCP - AIMD",
-    "stem": "A TCP sender can detect a loss in two ways: by receiving three duplicate ACKs, or by a retransmission timeout. TCP treats three duplicate ACKs as the milder of these two loss events.\nWhy does TCP treat three duplicate ACKs as the milder loss event?",
+    "section": "Programming the Data Plane: The Motivation",
+    "stem": "A P4 program for an SDN network runs correctly on a software switch in a test lab. The network's operator then wants to run the same program, without rewriting it, on hardware switches from two different vendors. Which property of P4 allows this, and how?",
     "figures": [],
     "options": [
      {
       "key": "A",
-      "text": "Duplicate ACKs arrive sooner than a timeout fires, so the loss is caught while cwnd is small."
+      "text": "Protocol independence: the program defines its own parser, so it fits any switch."
      },
      {
       "key": "B",
-      "text": "Duplicate ACKs show later segments still reach the receiver; a timeout shows no ACK came back."
+      "text": "Target independence: a compiler maps the program onto each vendor's switch."
      },
      {
       "key": "C",
-      "text": "A timeout comes from flow control at the receiver, while duplicate ACKs come from the routers."
+      "text": "Reconfigurability: the controller changes how each switch parses packets."
      },
      {
       "key": "D",
-      "text": "Duplicate ACKs show the loss was at the receiver, whose buffer clears faster than a router's."
+      "text": "Disaggregation: an open interface lets each vendor supply its own controller."
      }
     ],
     "answer": "B",
-    "why": "The receiver sends a duplicate ACK only when a later segment reaches it, so duplicate ACKs show that packets are still getting through. A timeout means no acknowledgment arrived at all, so the path may be broken. Duplicate ACKs come from the receiver and report only a gap in the sequence. The severity of a signal depends on what it shows about the path, whichever signal arrives first."
+    "why": "Target independence: a compiler maps one P4 program onto each device. Protocol independence concerns which headers the program defines."
    },
    {
-    "id": "m2q36",
+    "id": "m7q31",
+    "n": 31,
+    "type": "TF",
+    "section": "Programming the Data Plane: P4's Forwarding Model",
+    "stem": "The switches of an SDN network must handle a new tunnel header and forward packets based on the tunnel ID inside it. The network's operator writes one P4 program for this.\nThis one program defines both the parser that extracts the tunnel ID and the match+action table that forwards on it.",
+    "figures": [],
+    "options": [
+     {
+      "key": "True",
+      "text": "True"
+     },
+     {
+      "key": "False",
+      "text": "False"
+     }
+    ],
+    "answer": "True",
+    "why": "A P4 program defines the parser, which extracts header fields, and the match+action tables that act on them. Populate operations then fill the table with entries."
+   },
+   {
+    "id": "m7q32",
+    "n": 32,
+    "type": "MCQ",
+    "section": "Programming the Data Plane: P4's Forwarding Model",
+    "stem": "Consider a network of P4 switches controlled by an SDN controller. The network's operator wants the switches to forward packets according to a field in a new protocol header. The switches do not support this protocol yet. Which sequence of operations lets the switches forward packets based on that field?",
+    "figures": [],
+    "options": [
+     {
+      "key": "A",
+      "text": "Populate operations only, which add entries to the tables already set up"
+     },
+     {
+      "key": "B",
+      "text": "A configure operation first, then populate operations that add entries"
+     },
+     {
+      "key": "C",
+      "text": "A configure operation only, since the parser decides each packet's output port"
+     },
+     {
+      "key": "D",
+      "text": "Populate operations first, then a configure operation for the parser"
+     }
+    ],
+    "answer": "B",
+    "why": "A configure operation must first set up the parser and a stage for the new field. Populate operations then add the entries that match on it."
+   },
+   {
+    "id": "m7q33",
+    "n": 33,
+    "type": "TF",
+    "section": "Programming the Data Plane: P4's Forwarding Model",
+    "stem": "A network replaces its P4 switches with OpenFlow switches. On each P4 switch, two match+action tables run in parallel. One table matches the source IP address, and the other matches the TCP destination port. Neither table depends on the result of the other. OpenFlow supports both match fields, and the controller installs both tables on each OpenFlow switch.\nThe OpenFlow switches still apply the two tables in parallel.",
+    "figures": [],
+    "options": [
+     {
+      "key": "True",
+      "text": "True"
+     },
+     {
+      "key": "False",
+      "text": "False"
+     }
+    ],
+    "answer": "False",
+    "why": "OpenFlow chains tables only in series, so the lookups run one after the other."
+   },
+   {
+    "id": "m7q34",
+    "n": 34,
+    "type": "MCQ",
+    "section": "SDN Applications: Overview",
+    "stem": "A routing application on an SDN controller computes a path from host A to host B.\nHow does the application get the path installed on the switches?",
+    "figures": [],
+    "options": [
+     {
+      "key": "A",
+      "text": "It instructs the controller, which installs the rules on the switches along the path."
+     },
+     {
+      "key": "B",
+      "text": "It connects to each switch on the path and writes the forwarding rules itself."
+     },
+     {
+      "key": "C",
+      "text": "It is compiled into the switches' hardware, where it computes the path per packet."
+     },
+     {
+      "key": "D",
+      "text": "It sends a packet along the path, and each switch learns the route from that packet."
+     }
+    ],
+    "answer": "A",
+    "why": "Applications do not talk to switches. The application instructs the controller, which installs the rules."
+   },
+   {
+    "id": "m7q35",
+    "n": 35,
+    "type": "MCQ",
+    "section": "SDN Application Example: A Software Defined Internet Exchange",
+    "stem": "Consider a Software Defined Internet Exchange Point (SDX) at which three ASes, AS A, AS B and AS C, exchange traffic. The SDX provides each participant AS with its own virtual SDN switch. The virtual switch connects the border router of the AS to every other participant.\nWhy is this abstraction useful?",
+    "figures": [
+     {
+      "src": "img/81b70d2b7eef.jpeg",
+      "caption": "SDX with virtual switches"
+     }
+    ],
+    "options": [
+     {
+      "key": "A",
+      "text": "Each AS runs its own controller, which installs the AS's rules on the fabric directly."
+     },
+     {
+      "key": "B",
+      "text": "Each AS writes its own policies as if it were alone, and the SDX combines them."
+     },
+     {
+      "key": "C",
+      "text": "Each AS gets a fixed share of the fabric's capacity, which protects it from congestion."
+     },
+     {
+      "key": "D",
+      "text": "Each AS can change how the other participants forward traffic on their own switches."
+     }
+    ],
+    "answer": "B",
+    "why": "Each AS writes policies as if it were the only participant, and the SDX combines them into one switch policy."
+   },
+   {
+    "id": "m7q36",
     "n": 36,
     "type": "MCQ",
-    "section": "Congestion Control at TCP - AIMD",
-    "stem": "A TCP sender has a congestion window, cwnd, of 16 packets. The sender then receives three duplicate ACKs.\nWhat is the value of cwnd immediately after the three duplicate acknowledgments are received?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "1 packet"
-     },
-     {
-      "key": "B",
-      "text": "8 packets"
-     },
-     {
-      "key": "C",
-      "text": "15 packets"
-     },
-     {
-      "key": "D",
-      "text": "17 packets"
-     }
-    ],
-    "answer": "B",
-    "why": "Three duplicate ACKs are TCP's mild loss event, and it halves cwnd: 16 becomes 8. A reset to one packet is TCP's response to a timeout. The decrease is multiplicative, not a step of one packet, and cwnd does not keep growing once loss is detected."
-   },
-   {
-    "id": "m2q37",
-    "n": 37,
-    "type": "MCQ",
-    "section": "Congestion Control at TCP - AIMD",
-    "stem": "A TCP sender can detect a loss in two ways: by receiving three duplicate ACKs, or by a retransmission timeout.\nHow does the sender change its congestion window, cwnd, in each of these two cases?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "Three duplicate ACKs halve cwnd; a timeout resets cwnd to the initial window."
-     },
-     {
-      "key": "B",
-      "text": "Three duplicate ACKs halve cwnd; a timeout doubles cwnd to probe for capacity."
-     },
-     {
-      "key": "C",
-      "text": "Three duplicate ACKs leave cwnd unchanged; a timeout halves cwnd to ease the congestion."
-     },
-     {
-      "key": "D",
-      "text": "Three duplicate ACKs reset cwnd to the initial window; a timeout halves cwnd."
-     }
-    ],
-    "answer": "A",
-    "why": "TCP treats three duplicate ACKs as mild congestion and halves the window. It treats a timeout as severe and resets the window to its initial size. What doubles on a timeout is the timeout interval. Three duplicate ACKs signal a loss, and TCP reduces cwnd on every loss event."
-   },
-   {
-    "id": "m2q38",
-    "n": 38,
-    "type": "MCQ",
-    "section": "Congestion Control at TCP - AIMD",
-    "stem": "The figure shows the congestion window, cwnd, of a TCP sender over time. At one point, cwnd grows to 100 and then drops to 50 in one step.\nWhich event explains this drop?",
+    "section": "SDN Application Example: A Software Defined Internet Exchange",
+    "stem": "Consider a Software Defined Internet Exchange Point (SDX) at which AS A, AS B and AS C exchange traffic. AS A writes this outbound policy in Pyretic:\n(match(dstport = 80) >> fwd(B)) + (match(dstport = 443) >> fwd(C))\nA packet from AS A has destination port 22. Consider this policy on its own. Ignore the SDX default that sends unmatched traffic along the BGP-selected route.\nWhat does the policy do with this packet?",
     "figures": [
      {
-      "src": "img/0d2433eb2740.jpeg",
-      "caption": "TCP cwnd over time"
+      "src": "img/8dfe6ad0a6f8.jpeg",
+      "caption": "SDX outbound policy of AS A"
      }
     ],
     "options": [
      {
       "key": "A",
-      "text": "A retransmission timeout, since a timeout is the loss event TCP answers by halving cwnd."
+      "text": "It forwards the packet to B, since the sub-policy for B comes first."
      },
      {
       "key": "B",
-      "text": "A new rwnd of 50 from the receiver, which caps cwnd at the receiver's free buffer space."
+      "text": "It sends one copy to B and one to C, since + sends it to both."
      },
      {
       "key": "C",
-      "text": "Three duplicate ACKs, since that is the loss event TCP answers by halving cwnd."
+      "text": "It drops the packet, since neither sub-policy matches port 22."
      },
      {
       "key": "D",
-      "text": "The end of slow start, since cwnd falls back to ssthresh the first time it crosses it."
+      "text": "It sends the packet to the controller as a packet-in for a decision."
      }
     ],
     "answer": "C",
-    "why": "A drop from 100 to 50 is a halving, TCP's response to three duplicate ACKs. A timeout would reset cwnd to the initial window. The receive window caps how much the sender may have in flight, and cwnd changes only with ACKs and loss events. Slow start ends by switching to additive increase, with no drop."
+    "why": "The + operator returns only what each sub-policy matches. Neither matches port 22, so the output is empty and the packet is dropped."
    },
    {
-    "id": "m2q39",
-    "n": 39,
+    "id": "m7q37",
+    "n": 37,
     "type": "MCQ",
-    "section": "Congestion Control at TCP - AIMD",
-    "stem": "The figure shows the congestion window, cwnd, of a TCP sender over time. In the third climb of the plot, the window reaches about 100. The window then drops in one step to the bottom of the scale, far below 50.\nWhich event explains this drop?",
-    "figures": [
-     {
-      "src": "img/0d2433eb2740.jpeg",
-      "caption": "TCP cwnd over time"
-     }
-    ],
+    "section": "SDN Application Example: A Software Defined Internet Exchange",
+    "stem": "At a Software Defined Internet Exchange Point (SDX), AS A writes an outbound policy that sends its port 80 traffic to AS B. AS D writes an outbound policy that sends its port 80 traffic to AS E.\nHow does the SDX handle the two policies?",
+    "figures": [],
     "options": [
      {
       "key": "A",
-      "text": "The end of congestion avoidance, since TCP restarts slow start after each peak it reaches."
+      "text": "It drops the port 80 traffic of A and D until the two ASes resolve the conflict through BGP."
      },
      {
       "key": "B",
-      "text": "Three duplicate ACKs, which TCP treats as the severe signal and answers with a reset."
+      "text": "It installs whichever policy arrived first and rejects the other as a conflict."
      },
      {
       "key": "C",
-      "text": "A new rwnd of 1 from the receiver, which caps the sender at one segment in flight."
+      "text": "It hands the port 80 traffic of A and D to the route server, which picks a path."
      },
      {
       "key": "D",
-      "text": "A retransmission timeout, on which TCP resets cwnd to the initial window size."
+      "text": "It combines the two into one switch policy, and each covers only the traffic of its AS."
      }
     ],
     "answer": "D",
-    "why": "A drop to the bottom in one step is a reset, TCP's response to a timeout, when no acknowledgment arrives at all. Three duplicate ACKs are the mild signal, and TCP halves the window for them. Slow start restarts only after a timeout, and a small rwnd would limit sending while leaving cwnd where it was."
+    "why": "An outbound policy covers only its own AS's traffic, so the two never conflict and the SDX combines them."
    },
    {
-    "id": "m2q40",
+    "id": "m7q38",
+    "n": 38,
+    "type": "TF",
+    "section": "SDN Application Example: A Software Defined Internet Exchange",
+    "stem": "Consider a Software Defined Internet Exchange Point (SDX). At the SDX, a participant's policy can send traffic to a neighbor AS that never advertised a route for that traffic.",
+    "figures": [],
+    "options": [
+     {
+      "key": "True",
+      "text": "True"
+     },
+     {
+      "key": "False",
+      "text": "False"
+     }
+    ],
+    "answer": "False",
+    "why": "The SDX applies a policy only to traffic for which the chosen next-hop AS has advertised a route."
+   },
+   {
+    "id": "m7q39",
+    "n": 39,
+    "type": "TF",
+    "section": "SDN Application Example: A Software Defined Internet Exchange",
+    "stem": "Consider a Software Defined Internet Exchange Point (SDX) at which AS A, AS B and AS C exchange traffic. The following facts hold:\n1. AS C has advertised a BGP route for the prefix 10.1.0.0/16.\n2. AS A writes an outbound policy at the SDX: send its traffic for TCP port 443 to AS C.\n3. A host in AS A sends traffic to TCP port 443 on a server at 10.1.2.3, an address inside 10.1.0.0/16.\nThe SDX forwards this traffic to AS C.",
+    "figures": [],
+    "options": [
+     {
+      "key": "True",
+      "text": "True"
+     },
+     {
+      "key": "False",
+      "text": "False"
+     }
+    ],
+    "answer": "True",
+    "why": "An SDX applies a policy only to traffic for which the chosen next-hop AS has advertised a route. AS C advertised 10.1.0.0/16, so the policy applies and the traffic goes to AS C."
+   },
+   {
+    "id": "m7q40",
     "n": 40,
     "type": "MCQ",
-    "section": "Congestion Control at TCP - AIMD",
-    "stem": "The figure shows the congestion window, cwnd, of a TCP sender over time. Three duplicate ACKs cut cwnd from 100 to 50 segments.\nWhat value does TCP give the slow start threshold, ssthresh, at this cut?",
-    "figures": [
-     {
-      "src": "img/0d2433eb2740.jpeg",
-      "caption": "TCP cwnd over time"
-     }
-    ],
+    "section": "SDN Applications: Wide Area Traffic Delivery",
+    "stem": "A large ISP wants its web traffic to pass through a firewall and then a load balancer. Today the ISP steers traffic to a fixed set of middleboxes by manipulating internal BGP. The ISP also connects to a Software Defined Internet Exchange Point (SDX).\nWhat does the SDX offer instead?",
+    "figures": [],
     "options": [
      {
       "key": "A",
-      "text": "50 segments, half the window at the loss, so cwnd goes on in congestion avoidance."
+      "text": "It matches exactly the desired traffic and sends it through the chosen middleboxes in order."
      },
      {
       "key": "B",
-      "text": "100 segments, the window at the loss, so slow start can bring cwnd back up to it."
+      "text": "It adds middleboxes at each of the ISP's edge sites, so traffic is not redirected."
      },
      {
       "key": "C",
-      "text": "It keeps its value from the start, since only a timeout changes the threshold."
+      "text": "It sends web traffic through both middleboxes in parallel, so their order no longer matters."
      },
      {
       "key": "D",
-      "text": "1 segment, since each loss event sets the threshold back to the initial window."
+      "text": "It redirects the traffic of whole destination prefixes through the chosen middleboxes."
      }
     ],
     "answer": "A",
-    "why": "At every loss event, three duplicate ACKs or a timeout, TCP sets ssthresh to half the window at the loss, here 50 segments. After three duplicate ACKs cwnd is halved to the same value, so cwnd sits at the threshold and grows by additive increase. A timeout resets cwnd to the initial window, while ssthresh still takes half the old window."
+    "why": "An SDX matches exactly the traffic wanted and steers it through a chosen sequence of middleboxes. Internal BGP moves whole prefixes."
    },
    {
-    "id": "m2q41",
+    "id": "m7q41",
     "n": 41,
-    "type": "MCQ",
-    "section": "Congestion Control at TCP - AIMD",
-    "stem": "The figure shows the congestion window, cwnd, of a TCP sender over time. A timeout occurs near the right edge of the plot.\nWhich rule decides when TCP uses slow start and when it uses congestion avoidance?",
-    "figures": [
-     {
-      "src": "img/0d2433eb2740.jpeg",
-      "caption": "TCP cwnd over time"
-     }
-    ],
+    "type": "TF",
+    "section": "SDN Applications: Wide Area Traffic Delivery",
+    "stem": "A web service runs on servers at several locations. Client traffic for the service enters through a Software Defined Internet Exchange Point (SDX). The service wants the SDX to balance the load across its servers.\nTo do this, the SDX relies on the service's DNS server to return a different server address to each client.",
+    "figures": [],
     "options": [
      {
-      "key": "A",
-      "text": "Slow start below the old peak of the window, and congestion avoidance above that peak."
+      "key": "True",
+      "text": "True"
      },
      {
-      "key": "B",
-      "text": "Slow start while cwnd is below ssthresh, and congestion avoidance once cwnd reaches it."
-     },
-     {
-      "key": "C",
-      "text": "Slow start only when the connection opens; after a timeout TCP uses congestion avoidance."
-     },
-     {
-      "key": "D",
-      "text": "Slow start right after each loss event, and congestion avoidance between loss events."
+      "key": "False",
+      "text": "False"
      }
     ],
-    "answer": "B",
-    "why": "Slow start doubles cwnd each round trip until it reaches the slow start threshold, and TCP then switches to additive increase. The threshold is half the window at the last loss. Slow start also runs after a timeout, which is the second exponential curve in the figure. After three duplicate ACKs TCP halves the window and continues in congestion avoidance."
+    "answer": "False",
+    "why": "The SDX gives the service one anycast address and rewrites each packet's destination to the chosen server at the exchange. DNS caching therefore cannot leave clients on a stale or failed server."
    },
    {
-    "id": "m2q42",
+    "id": "m7q42",
     "n": 42,
-    "type": "MCQ",
-    "section": "Congestion Control at TCP - AIMD",
-    "stem": "The figure shows the congestion window, cwnd, of a TCP sender over time. Again and again, cwnd climbs to a peak, such as 100, and is then cut back.\nWhy does cwnd not keep growing?",
-    "figures": [
-     {
-      "src": "img/0d2433eb2740.jpeg",
-      "caption": "TCP cwnd over time"
-     }
-    ],
-    "options": [
-     {
-      "key": "A",
-      "text": "Because cwnd reaches rwnd, and the full receive buffer then stops the sender until it drains."
-     },
-     {
-      "key": "B",
-      "text": "Because each time cwnd crosses ssthresh, TCP halves it and starts the climb over again."
-     },
-     {
-      "key": "C",
-      "text": "Because cwnd grows until a queue overflows and a packet is lost, and the loss cuts cwnd."
-     },
-     {
-      "key": "D",
-      "text": "Because routers send ICMP source quench when they fill, and TCP cuts cwnd on each one."
-     }
-    ],
-    "answer": "C",
-    "why": "TCP probes by raising its window until congestion begins. When a router's buffer fills, it drops a packet; the sender detects the loss, through three duplicate ACKs or a timeout, cuts cwnd, and starts the climb again. Reaching rwnd caps sending without cutting cwnd, and crossing ssthresh only changes the growth rule. ICMP source quench is no longer used."
-   },
-   {
-    "id": "m2q43",
-    "n": 43,
     "type": "TF",
-    "section": "Slow start in TCP",
-    "stem": "A new TCP connection starts in slow start with a congestion window of cwnd = 1 segment. No loss occurs. The congestion window grows by one segment per RTT, so the window reaches 4 segments after three RTTs.",
+    "section": "SDN Applications: Wide Area Traffic Delivery",
+    "stem": "AS B connects to a Software Defined Internet Exchange Point (SDX) through two ports, B1 and B2. AS B wants to choose which port each flow of incoming traffic uses. It installs forwarding rules at the SDX to do this. These rules can match only the destination IP address of each packet, as BGP does.",
     "figures": [],
     "options": [
      {
@@ -2081,2393 +1177,105 @@ window.MODULES = [
      }
     ],
     "answer": "False",
-    "why": "Slow start doubles cwnd every round trip, 1, 2, 4, 8, so after three round trips cwnd is 8 segments. Growth of one segment per round trip is additive increase, used only above the slow start threshold. The name refers to the small starting window."
-   },
-   {
-    "id": "m2q44",
-    "n": 44,
-    "type": "MCQ",
-    "section": "Slow start in TCP",
-    "stem": "The figure shows a TCP sender in slow start. The sender sends 1 packet, then 2, then 4, so its congestion window, cwnd, doubles each round trip.\nWhat makes cwnd double each round trip?",
-    "figures": [
-     {
-      "src": "img/bc34025e0251.png",
-      "caption": "Slow start approach"
-     }
-    ],
-    "options": [
-     {
-      "key": "A",
-      "text": "The sender doubles cwnd once per round trip on a timer, whatever number of ACKs arrive."
-     },
-     {
-      "key": "B",
-      "text": "The RTT halves each round as queues drain, so twice as many packets fit in a round trip."
-     },
-     {
-      "key": "C",
-      "text": "The receiver doubles its rwnd each round trip, and the sender sets cwnd equal to rwnd."
-     },
-     {
-      "key": "D",
-      "text": "Each ACK adds one packet to cwnd, and each packet sent in a round trip returns one ACK."
-     }
-    ],
-    "answer": "D",
-    "why": "In slow start, each acknowledgment adds one packet to cwnd. A round trip returns one ACK for each packet sent, so a window of 2 packets earns 2 ACKs and grows to 4. The growth comes from counting ACKs, with the RTT unchanged and no doubling timer. rwnd reports the free space in the receiver's buffer and leaves cwnd to the sender."
-   },
-   {
-    "id": "m2q45",
-    "n": 45,
-    "type": "TF",
-    "section": "TCP Fairness",
-    "stem": "Two TCP connections share a bottleneck link of capacity R. The two connections have the same RTT. Both connections adjust their windows with AIMD.\nOver time, the throughput of each connection converges toward R/2.",
-    "figures": [],
-    "options": [
-     {
-      "key": "True",
-      "text": "True"
-     },
-     {
-      "key": "False",
-      "text": "False"
-     }
-    ],
-    "answer": "True",
-    "why": "With the same RTT, both connections grow their windows at the same rate. Multiplicative decrease takes more from the larger one at each loss, so the gap closes over repeated cycles. Each settles near an equal share, R/2 of the link."
-   },
-   {
-    "id": "m2q46",
-    "n": 46,
-    "type": "MCQ",
-    "section": "TCP Fairness",
-    "stem": "Two TCP connections share a link of capacity R. The two connections have the same RTT. The figure plots the throughput of connection 2 against the throughput of connection 1. Under AIMD, the operating point of the two connections moves toward the intersection of the equal bandwidth share line and the full bandwidth utilization line.\nWhy does AIMD move the operating point toward this intersection?",
-    "figures": [
-     {
-      "src": "img/2d2589b8fa71.jpeg",
-      "caption": "AIMD convergence to fairness; points A to D are successive operating points"
-     }
-    ],
-    "options": [
-     {
-      "key": "A",
-      "text": "Additive increase keeps the gap between the two; multiplicative decrease shrinks it each time."
-     },
-     {
-      "key": "B",
-      "text": "Additive increase adds more to the smaller connection; multiplicative decrease keeps the gap."
-     },
-     {
-      "key": "C",
-      "text": "Routers tell each sender how far to slow down, and that feedback brings both to an equal share."
-     },
-     {
-      "key": "D",
-      "text": "Additive increase shrinks the gap; multiplicative decrease cuts both by the same amount."
-     }
-    ],
-    "answer": "A",
-    "why": "Additive increase moves both connections by the same absolute amount, so the gap between them stays the same. Multiplicative decrease cuts each by half, which takes more from the larger one, so every decrease shrinks the gap. Repeated cycles walk the pair toward the equal share line, with no signal from the routers."
-   },
-   {
-    "id": "m2q47",
-    "n": 47,
-    "type": "MCQ",
-    "section": "Caution About Fairness",
-    "stem": "Several standard TCP connections share one bottleneck link. Each connection belongs to a different application. The connections do not all get an equal share of the link.\nWhich connections take more than their fair share?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "Connections that started first, since a later connection halves its window on each loss."
-     },
-     {
-      "key": "B",
-      "text": "Connections with a short RTT, since their ACKs return sooner and their windows grow faster."
-     },
-     {
-      "key": "C",
-      "text": "Connections that see more losses, since they retransmit more of their data than the others."
-     },
-     {
-      "key": "D",
-      "text": "Connections with a long RTT, since each ACK covers more of the data they have in flight."
-     }
-    ],
-    "answer": "B",
-    "why": "Standard TCP grows its window on each arriving ACK, and ACKs return sooner on a short path. Short-RTT connections therefore take more than their share, and long-RTT connections get less. Each loss cuts a connection's window, so more losses mean less throughput. Every standard TCP connection halves its window on loss, whenever it started."
-   },
-   {
-    "id": "m2q48",
-    "n": 48,
-    "type": "TF",
-    "section": "Caution About Fairness",
-    "stem": "A link carries several TCP flows and one UDP flow. The UDP flow sends at a fixed high rate. The link becomes congested.\nThe UDP flow slows down along with the TCP flows, so each flow keeps a similar share of the link.",
-    "figures": [],
-    "options": [
-     {
-      "key": "True",
-      "text": "True"
-     },
-     {
-      "key": "False",
-      "text": "False"
-     }
-    ],
-    "answer": "False",
-    "why": "UDP has no congestion control, so the UDP sender keeps its rate when the link congests. The TCP flows slow down, and the UDP traffic takes the capacity they give up. TCP's fairness holds only among senders that cooperate by slowing down."
-   },
-   {
-    "id": "m2q49",
-    "n": 49,
-    "type": "MCQ",
-    "section": "Congestion Control in Modern Network Environments: TCP CUBIC",
-    "stem": "TCP CUBIC sets its congestion window with the growth function W(t) = C(t - K)^3 + Wmax. What does the variable t represent in this function?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "The number of ACKs received since the last loss, as in standard TCP's window growth."
-     },
-     {
-      "key": "B",
-      "text": "The current RTT estimate, which TCP updates from the samples it measures."
-     },
-     {
-      "key": "C",
-      "text": "The time elapsed since the last loss event, as measured by the sender's clock."
-     },
-     {
-      "key": "D",
-      "text": "The time since the connection opened, so W(t) grows the longer a flow lasts."
-     }
-    ],
-    "answer": "C",
-    "why": "t is the time elapsed since the last loss event, measured by the sender's clock. The clock restarts at each loss, so the curve starts again from the reduced window after every loss, whatever the connection's age. Standard TCP grows per ACK; CUBIC's use of time is what lets flows with different RTTs grow alike."
-   },
-   {
-    "id": "m2q50",
-    "n": 50,
-    "type": "MCQ",
-    "section": "Congestion Control in Modern Network Environments: TCP CUBIC",
-    "stem": "The figure shows how TCP CUBIC grows its congestion window over time. Far below Wmax, the window grows quickly. Near Wmax, the window grows slowly.\nWhy does CUBIC grow its window quickly far below Wmax but slowly near Wmax?",
-    "figures": [
-     {
-      "src": "img/107dcfffe901.png",
-      "caption": "TCP CUBIC window growth function"
-     }
-    ],
-    "options": [
-     {
-      "key": "A",
-      "text": "Because the receiver advertises a smaller rwnd as cwnd nears Wmax, which slows the sender."
-     },
-     {
-      "key": "B",
-      "text": "Because CUBIC grows once per ACK, and fewer ACKs come back as queues build near Wmax."
-     },
-     {
-      "key": "C",
-      "text": "Because RTT samples become noisy near Wmax, so CUBIC pauses until its estimate settles."
-     },
-     {
-      "key": "D",
-      "text": "Because the last loss occurred at Wmax, which makes CUBIC cautious as it nears Wmax."
-     }
-    ],
-    "answer": "D",
-    "why": "Wmax is the window at which loss was detected. Far below it the connection ran before without trouble, so CUBIC grows quickly; near it, CUBIC grows cautiously. The curve is a function of the time since the last loss alone, so ACK arrivals, RTT samples and rwnd leave its shape unchanged."
-   },
-   {
-    "id": "m2q51",
-    "n": 51,
-    "type": "MCQ",
-    "section": "Congestion Control in Modern Network Environments: TCP CUBIC",
-    "stem": "The figure shows how TCP CUBIC grows its congestion window over time. Wmax is the window at which the last loss occurred. The window grows back to Wmax. No new loss occurs. The growth then speeds up again above Wmax.\nWhy does CUBIC speed up its growth above Wmax?",
-    "figures": [
-     {
-      "src": "img/107dcfffe901.png",
-      "caption": "TCP CUBIC window growth function"
-     }
-    ],
-    "options": [
-     {
-      "key": "A",
-      "text": "Above Wmax, CUBIC returns to slow start, since the window has passed its threshold."
-     },
-     {
-      "key": "B",
-      "text": "The old loss may have been transient, or a flow that left may have freed capacity."
-     },
-     {
-      "key": "C",
-      "text": "Queues drain above Wmax, so ACKs return sooner and each ACK adds more to the window."
-     },
-     {
-      "key": "D",
-      "text": "The receiver may raise rwnd above Wmax, and CUBIC grows to fill the larger receive window."
-     }
-    ],
-    "answer": "B",
-    "why": "Wmax is the window at which the last loss occurred. If the window passes it with no new loss, the earlier loss may have been transient, or a departing flow may have freed capacity, so CUBIC probes for more. The speed-up comes from the cubic growth function itself, which depends only on the time since the last loss; slow start, faster ACKs and a larger rwnd do not enter it."
-   },
-   {
-    "id": "m2q52",
-    "n": 52,
-    "type": "MCQ",
-    "section": "Congestion Control in Modern Network Environments: TCP CUBIC",
-    "stem": "TCP CUBIC sets its congestion window with the growth function W(t) = C(t - K)^3 + Wmax. CUBIC is RTT-fair, and standard TCP is not.\nWhich property of the growth function makes CUBIC RTT-fair?",
-    "figures": [
-     {
-      "src": "img/107dcfffe901.png",
-      "caption": "TCP CUBIC window growth function"
-     }
-    ],
-    "options": [
-     {
-      "key": "A",
-      "text": "W(t) grows once per ACK, and the flows' ACKs share the bottleneck's return path equally."
-     },
-     {
-      "key": "B",
-      "text": "CUBIC keeps 80 percent of its window on a loss, so no flow falls far behind the others."
-     },
-     {
-      "key": "C",
-      "text": "W(t) depends on clock time since the last loss, so flows grow alike whatever their RTTs."
-     },
-     {
-      "key": "D",
-      "text": "W(t) counts round trips since the last loss, so each flow climbs the same curve per RTT."
-     }
-    ],
-    "answer": "C",
-    "why": "t is clock time since the last loss, so two CUBIC flows compute their windows from the same clock and grow at the same rate regardless of RTT. Growth per ACK or per round trip would favor the flow whose ACKs return sooner, which is the unfairness of standard TCP. CUBIC's gentler 0.2 reduction serves a different purpose: it keeps utilization high."
-   },
-   {
-    "id": "m2q53",
-    "n": 53,
-    "type": "MCQ",
-    "section": "Congestion Control in Modern Network Environments: TCP CUBIC",
-    "stem": "TCP CUBIC grows its congestion window as a function of the time since the last window reduction, not of the number of RTTs. On a path with a short RTT, standard TCP would sometimes grow its window faster than CUBIC does. In that case, CUBIC switches to its TCP-friendly mode.\nHow does CUBIC operate in its TCP-friendly mode?",
-    "figures": [
-     {
-      "src": "img/107dcfffe901.png",
-      "caption": "TCP CUBIC window growth function"
-     }
-    ],
-    "options": [
-     {
-      "key": "A",
-      "text": "It switches to standard TCP's halving on loss, but keeps CUBIC's curve between losses."
-     },
-     {
-      "key": "B",
-      "text": "It pauses cwnd growth for one RTT so the standard TCP flows on the link can catch up."
-     },
-     {
-      "key": "C",
-      "text": "It caps CUBIC's window at standard TCP's, so CUBIC takes no more than standard TCP would."
-     },
-     {
-      "key": "D",
-      "text": "It tracks the window standard TCP would have, and uses that window when it is larger."
-     }
-    ],
-    "answer": "D",
-    "why": "On short-RTT paths, a window grown on a fixed clock could be slower than standard TCP. CUBIC therefore tracks the window standard TCP would have and uses it whenever it is larger; this is its TCP-friendly mode. The tracked window acts as a floor under CUBIC's window, so CUBIC keeps growing at least as fast as standard TCP, and its reduction on loss stays the same."
-   },
-   {
-    "id": "m2q54",
-    "n": 54,
-    "type": "TF",
-    "section": "The TCP Protocol: TCP Throughput",
-    "stem": "A simple model of TCP throughput is derived from the sawtooth pattern of the congestion window. The model rests on a short list of assumptions.\nOne of the assumptions of the model is that losses are detected by retransmission timeouts.",
-    "figures": [],
-    "options": [
-     {
-      "key": "True",
-      "text": "True"
-     },
-     {
-      "key": "False",
-      "text": "False"
-     }
-    ],
-    "answer": "False",
-    "why": "The model assumes losses are detected by triple duplicate ACKs, with no timeouts. A timeout would reset the window to its initial size. That would break the regular sawtooth the derivation measures, in which the window is halved at W and climbs back by one packet per RTT. The other assumptions are a single long-lived connection in steady state with no slow start, a constant RTT, a constant maximum window W, and exactly one loss per cycle, evenly spaced. In practice, timeouts are one of the factors that push the constant C below 1."
-   },
-   {
-    "id": "m2q55",
-    "n": 55,
-    "type": "TF",
-    "section": "The TCP Protocol: TCP Throughput",
-    "stem": "Two long-lived TCP connections have the same RTT and the same MSS. The loss probability on the path of the first connection is 100 times the loss probability on the path of the second connection. Under the TCP throughput model, the throughput of the first connection is one tenth of the throughput of the second connection.",
-    "figures": [],
-    "options": [
-     {
-      "key": "True",
-      "text": "True"
-     },
-     {
-      "key": "False",
-      "text": "False"
-     }
-    ],
-    "answer": "True",
-    "why": "In the model, throughput is proportional to MSS divided by RTT, times one over the square root of the loss probability. With MSS and RTT equal, a loss rate 100 times higher divides the throughput by the square root of 100, which is 10."
+    "why": "An SDX rule can also match the source IP address and source port, so AS B picks the entry port directly. BGP routes only on the destination address."
    }
   ]
  },
  {
-  "n": 3,
-  "title": "Intradomain Routing",
+  "n": 9,
+  "label": "9",
+  "title": "Internet Security",
   "questions": [
    {
-    "id": "m3q1",
+    "id": "m9q1",
     "n": 1,
     "type": "MCQ",
-    "section": "Routing Algorithms",
-    "stem": "A packet arrives at a router inside an ISP. The router looks up the destination address of the packet in a table. The router then sends the packet out on one outgoing link.\nHow do forwarding and routing relate?",
+    "section": "Properties of Secure Communication",
+    "stem": "A bank accepts encrypted money transfer requests and runs no integrity check. A customer sends such a request. An attacker on the path cannot decrypt the request. The attacker changes some bits of the encrypted request and forwards it. The bank decrypts the request and reads a different destination account number. Which statement describes the properties of secure communication in this attack?",
     "figures": [],
     "options": [
      {
       "key": "A",
-      "text": "Forwarding moves each packet from an input link to an output link; routing computes the table it uses."
+      "text": "Confidentiality fails, and integrity holds, since the request stayed encrypted throughout."
      },
      {
       "key": "B",
-      "text": "Forwarding runs in the control plane to build the table; routing runs in the data plane on each packet."
+      "text": "Integrity fails, and confidentiality holds, since the attacker never read the request."
      },
      {
       "key": "C",
-      "text": "Forwarding and routing are two names for one operation: looking up a packet's destination in the table."
+      "text": "Confidentiality and integrity both fail, since the attacker changed the request's bits."
      },
      {
       "key": "D",
-      "text": "Forwarding fills the table from the packets that arrive; routing then shares that table with other routers."
-     }
-    ],
-    "answer": "A",
-    "why": "Forwarding happens inside one router, on each packet: the router looks up the destination in its forwarding table and moves the packet to an output link, in nanoseconds, in the data plane. Routing is the network-wide computation, in the control plane and over seconds, that fills the forwarding table."
-   },
-   {
-    "id": "m3q2",
-    "n": 2,
-    "type": "TF",
-    "section": "Routing Algorithms",
-    "stem": "A network is modeled as a graph. Each router is a node. Each link between two routers is an edge, and each edge has a cost. The routers run OSPF, a link-state protocol, or RIP, a distance vector protocol. The routing algorithm sets the cost of each edge to reflect how congested the link is at the moment.",
-    "figures": [],
-    "options": [
-     {
-      "key": "True",
-      "text": "True"
-     },
-     {
-      "key": "False",
-      "text": "False"
-     }
-    ],
-    "answer": "False",
-    "why": "The routing algorithms take the edge costs as given. Under OSPF an operator chooses them, and they may reflect a link's length, speed or money cost. RIP counts every link as 1. RIP, OSPF and BGP are load-insensitive: a link's cost does not rise when the link is congested."
-   },
-   {
-    "id": "m3q3",
-    "n": 3,
-    "type": "MCQ",
-    "section": "Link-state Routing Algorithm",
-    "stem": "Every router in an AS runs the link-state routing algorithm. Router u is about to run Dijkstra's algorithm, with router u as the source node.\nWhat information must router u already have before the algorithm starts?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "A copy of every other router's forwarding table, received from each router whenever that table changes."
-     },
-     {
-      "key": "B",
-      "text": "The costs of its own attached links only, since Dijkstra learns each further link as it iterates."
-     },
-     {
-      "key": "C",
-      "text": "The cost of every link in the network, learned from the packet each node broadcasts about its links."
-     },
-     {
-      "key": "D",
-      "text": "The distance vector of each neighbor, as most recently received, holding its cost to every node."
-     }
-    ],
-    "answer": "C",
-    "why": "Link-state is the centralized algorithm: every node knows the whole topology and every link cost before it computes. Each node broadcasts a link-state packet describing its own attached links, and together these give every node the same complete map, on which Dijkstra then runs. Neighbors' distance vectors belong to the distance vector algorithm, and forwarding tables are the output each router computes."
-   },
-   {
-    "id": "m3q4",
-    "n": 4,
-    "type": "MCQ",
-    "section": "Link-state Routing Algorithm",
-    "stem": "Router u runs the link-state routing algorithm. Router u holds the complete map of the AS and runs Dijkstra's algorithm on this map, with router u as the source node. The algorithm has just terminated. What does router u know at this point?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "u knows the full topology, but the next hops need a second run of Dijkstra from each neighbor."
-     },
-     {
-      "key": "B",
-      "text": "u knows least-cost paths to its direct neighbors, and computes longer ones when a packet needs them."
-     },
-     {
-      "key": "C",
-      "text": "u knows the least cost to every other node, but not the next hop, since Dijkstra keeps no predecessor."
-     },
-     {
-      "key": "D",
-      "text": "u knows the least cost to every other node and, by chaining predecessors, the next hop toward each."
-     }
-    ],
-    "answer": "D",
-    "why": "Dijkstra returns the least cost from u to every other node. It also leaves a predecessor p(v) for each node. Chaining the predecessors back to u gives the whole path, and its first hop is the next hop stored in the forwarding table. This one run from u gives every next hop, so no run from a neighbor is needed. All paths are computed in the control plane before packets arrive, not when a packet needs one."
-   },
-   {
-    "id": "m3q5",
-    "n": 5,
-    "type": "TF",
-    "section": "Link-state Routing Algorithm",
-    "stem": "Router u runs Dijkstra's algorithm, with router u as the source node. Node v is another node in the network, and node v is not directly attached to router u. D(v) denotes the cost of the current least-cost path from u to v.\nIn the initialization step, the algorithm sets D(v) to infinity.",
-    "figures": [],
-    "options": [
-     {
-      "key": "True",
-      "text": "True"
-     },
-     {
-      "key": "False",
-      "text": "False"
-     }
-    ],
-    "answer": "True",
-    "why": "In the initialization step, each direct neighbor of u starts at the cost of its link from u. Every node not attached to u, such as v, starts at infinity, since no path to it is known yet. N' starts with u alone."
-   },
-   {
-    "id": "m3q6",
-    "n": 6,
-    "type": "MCQ",
-    "section": "Linkstate Routing Algorithm - Example",
-    "stem": "Consider a network of six routers, u, v, w, x, y and z. Router u runs Dijkstra's algorithm, with router u as the source node. After the initialization step, N' = {u}, D(v) = 2, D(w) = 5 and D(x) = 1. D(y) and D(z) are infinity. In iteration 1, the algorithm adds node x to N'.\nWhy does the algorithm add node x to N' in iteration 1?",
-    "figures": [
-     {
-      "src": "img/5c4e722a866c.jpeg",
-      "caption": "Link-state example topology (source = u)"
-     }
-    ],
-    "options": [
-     {
-      "key": "A",
-      "text": "Because x has the lowest current cost D of all the nodes not yet in N'."
-     },
-     {
-      "key": "B",
-      "text": "Because Dijkstra adds the direct neighbors of u first, in order of link cost."
-     },
-     {
-      "key": "C",
-      "text": "Because adding x first lets the algorithm finish in fewer iterations."
-     },
-     {
-      "key": "D",
-      "text": "Because x is the first neighbor of u to advertise its distance vector to u."
-     }
-    ],
-    "answer": "A",
-    "why": "Each iteration adds the node outside N' with the least current cost D. After initialization that is x, at 1. Neighbors of u get no priority: in this example y, which is not a neighbor of u, joins N' before w, which is. Each iteration adds exactly one node, so the order leaves the number of iterations unchanged. Router u holds the full map and computes D itself; advertised distance vectors belong to distance vector routing."
-   },
-   {
-    "id": "m3q7",
-    "n": 7,
-    "type": "MCQ",
-    "section": "Linkstate Routing Algorithm - Example",
-    "stem": "Consider a network of six routers, u, v, w, x, y and z. Each link has the same cost in both directions. Router u runs Dijkstra's algorithm, with router u as the source node. After the initialization step, N' = {u}, D(v) = 2, D(w) = 5 and D(x) = 1. In iteration 1, the algorithm adds node x to N'. p(w) denotes the previous node along the current least-cost path from u to w.\nWhat are the values of D(w) and p(w) at the end of iteration 1?",
-    "figures": [
-     {
-      "src": "img/5c4e722a866c.jpeg",
-      "caption": "Link-state example topology"
-     }
-    ],
-    "options": [
-     {
-      "key": "A",
-      "text": "D(w) = 5 and p(w) = u"
-     },
-     {
-      "key": "B",
-      "text": "D(w) = 4 and p(w) = x"
-     },
-     {
-      "key": "C",
-      "text": "D(w) = 3 and p(w) = y"
-     },
-     {
-      "key": "D",
-      "text": "D(w) = 4 and p(w) = u"
+      "text": "Authentication fails, since the changed request no longer comes from the customer."
      }
     ],
     "answer": "B",
-    "why": "Iteration 1 adds x, with D(x) = 1, and updates each neighbor of x. For w, the new cost is the smaller of the old D(w), 5, and D(x) + c(x,w) = 1 + 3 = 4. D(w) becomes 4, and p(w) becomes x, the last node before w on the new path; the cost and the predecessor change together. D(w) reaches 3 through y later, once y has joined N'."
+    "why": "The attacker could not read the request, so confidentiality held. Encryption hides content but does not detect changes, and with no integrity check the altered request went unnoticed, so integrity failed."
    },
    {
-    "id": "m3q8",
-    "n": 8,
-    "type": "MCQ",
-    "section": "Linkstate Routing Algorithm - Example",
-    "stem": "Consider a network of six routers, u, v, w, x, y and z. Router u runs Dijkstra's algorithm, with router u as the source node. Iteration 1 has added node x to N'. Nodes v and y are not in N'. D(v) = 2 and D(y) = 2. No other node outside N' has a lower cost. In iteration 2, the algorithm adds one node to N'. How does the algorithm choose between node v and node y?",
-    "figures": [
-     {
-      "src": "img/5c4e722a866c.jpeg",
-      "caption": "Link-state example topology"
-     }
-    ],
-    "options": [
-     {
-      "key": "A",
-      "text": "By the higher router ID: the tied node with the larger router identifier joins N' first."
-     },
-     {
-      "key": "B",
-      "text": "By the last update: the tied node whose cost D was changed most recently is added to N' first."
-     },
-     {
-      "key": "C",
-      "text": "By no fixed rule: the algorithm adds either one of the two tied nodes, v or y, to N' first."
-     },
-     {
-      "key": "D",
-      "text": "By the direct link from u: a tied node that is a direct neighbor of u is added to N' first."
-     }
-    ],
-    "answer": "C",
-    "why": "The algorithm breaks such a tie arbitrarily, and either choice produces correct least-cost paths. Router IDs play no part in the algorithm. The order in which the costs were last updated does not matter either. Nothing favors direct neighbors of u: the algorithm compares only the costs D, and v, a neighbor of u, and y, which is not, both have D = 2."
-   },
-   {
-    "id": "m3q9",
-    "n": 9,
-    "type": "MCQ",
-    "section": "Linkstate Routing Algorithm - Computational Complexity",
-    "stem": "A link-state router runs Dijkstra's algorithm on a network of n routers. The router keeps the nodes that are not yet in N' in an unsorted list. In each iteration, the router searches this list for the node with the least cost.\nWhat is the computational complexity of these searches, summed over all the iterations?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "O(n log n), because each of the n searches for the least-cost node takes logarithmic time."
-     },
-     {
-      "key": "B",
-      "text": "O(n), because the algorithm adds exactly one node to N' in each of its n iterations."
-     },
-     {
-      "key": "C",
-      "text": "O(n^2 log n), because each of the n searches sorts the list before it takes the least cost."
-     },
-     {
-      "key": "D",
-      "text": "O(n^2), because the searches cover n nodes, then n-1, and so on down to a single node."
-     }
-    ],
-    "answer": "D",
-    "why": "Each iteration searches the unsettled nodes for the least cost. The first search covers n nodes, the next n-1, and so on, n(n+1)/2 in total, which is O(n^2). A heap finds the minimum in logarithmic time, but this router searches an unsorted list. One pass through a list finds its least cost, so no search needs to sort the list. Counting only the iterations gives n and leaves out the search inside each."
-   },
-   {
-    "id": "m3q10",
-    "n": 10,
-    "type": "MCQ",
-    "section": "Distance Vector Routing",
-    "stem": "Node x runs the distance vector algorithm. For each neighbor v, node x knows the link cost c(x,v). Node x also stores the distance vector Dv that node x most recently received from each neighbor v. Dx(y) denotes the estimate of node x for the least cost from x to destination y.\nWhich equation does node x use to update Dx(y)?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "Dx(y) = min over neighbors v of { c(x,v) + Dv(y) }"
-     },
-     {
-      "key": "B",
-      "text": "Dx(y) = min over neighbors v of { Dv(y) }, plus c(x,v) for that v"
-     },
-     {
-      "key": "C",
-      "text": "Dx(y) = c(x,v) + Dv(y), for the neighbor v with the cheapest link"
-     },
-     {
-      "key": "D",
-      "text": "Dx(y) = min over all nodes v of { c(x,v) + Dv(y) }"
-     }
-    ],
-    "answer": "A",
-    "why": "The Bellman-Ford equation takes, for each neighbor v, the link cost to v plus v's advertised cost to y, and keeps the minimum. Picking the neighbor with the smallest Dv(y) first can miss a cheaper total through a neighbor with a cheaper link. Picking the cheapest link first makes the opposite mistake. A node hears only from its neighbors, so the minimum runs over its neighbors."
-   },
-   {
-    "id": "m3q11",
-    "n": 11,
-    "type": "MCQ",
-    "section": "Distance Vector Routing",
-    "stem": "In the distance vector algorithm, each node keeps its own distance vector. Each node sends its distance vector to other nodes.\nTo which nodes does a node send its distance vector?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "To every node in the AS, by flooding it the way link-state packets are sent."
-     },
-     {
-      "key": "B",
-      "text": "Only to its directly attached neighbors, over the links it shares with them."
-     },
-     {
-      "key": "C",
-      "text": "Only to one central node, which collects the vectors and computes the paths."
-     },
-     {
-      "key": "D",
-      "text": "Only to the neighbor it routes through, for each destination in the vector."
-     }
-    ],
-    "answer": "B",
-    "why": "A distance vector node sends its vector to its directly attached neighbors, and they use it to update their own. Flooding to every node is how link-state packets travel. No central node is involved; the computation is distributed. Poison reverse changes what a node tells the neighbor it routes through, not which neighbors receive the vector."
-   },
-   {
-    "id": "m3q12",
-    "n": 12,
-    "type": "TF",
-    "section": "Distance Vector Routing",
-    "stem": "In the distance vector algorithm, each node receives distance vectors from its directly attached neighbors. Each node uses the distance vectors it receives to update its own distance vector.\nEach node waits until every neighbor has sent a new distance vector, and only then recomputes its own distance vector.",
-    "figures": [],
-    "options": [
-     {
-      "key": "True",
-      "text": "True"
-     },
-     {
-      "key": "False",
-      "text": "False"
-     }
-    ],
-    "answer": "False",
-    "why": "The algorithm is asynchronous. It does not require the nodes to operate in lockstep, and a node recomputes whenever a neighbor's new vector arrives."
-   },
-   {
-    "id": "m3q13",
-    "n": 13,
-    "type": "MCQ",
-    "section": "Distance Vector Routing Example",
-    "stem": "Consider a network of three nodes, x, y and z. The nodes run the distance vector algorithm. The link costs are c(x,y) = 2, c(y,z) = 1 and c(x,z) = 7. In the second iteration, node x has received the first distance vectors of node y and node z. Node x applies the Bellman-Ford equation for destination z. What are the cost Dx(z) and the next hop from node x to destination z after this computation?",
-    "figures": [
-     {
-      "src": "img/f2e802e909b9.png",
-      "caption": "DV example, three-node topology x, y, z"
-     }
-    ],
-    "options": [
-     {
-      "key": "A",
-      "text": "Dx(z) = 3, with next hop z, since z is the destination."
-     },
-     {
-      "key": "B",
-      "text": "Dx(z) = 7, with next hop z, since direct links win early."
-     },
-     {
-      "key": "C",
-      "text": "Dx(z) = 3, with next hop y, from 2 + Dy(z) = 2 + 1."
-     },
-     {
-      "key": "D",
-      "text": "Dx(z) = 8, with next hop y, from c(x,z) + Dy(z) = 7 + 1."
-     }
-    ],
-    "answer": "C",
-    "why": "x compares its two neighbors. Through y the cost is c(x,y) + Dy(z) = 2 + 1 = 3; through z it is c(x,z) + Dz(z) = 7 + 0 = 7. The minimum is 3, and the neighbor that achieves it, y, is the next hop, not the destination z. A direct link wins only when it is cheapest. Adding c(x,z) to Dy(z) pairs the link to one neighbor with the estimate of another."
-   },
-   {
-    "id": "m3q14",
-    "n": 14,
-    "type": "MCQ",
-    "section": "Distance Vector Routing Example",
-    "stem": "Consider a network of three nodes, x, y and z. The nodes run the distance vector algorithm. In the first iteration, node x had the distance vector (0, 2, 7), node y had (2, 0, 1), and node z had (7, 1, 0). Each distance vector lists the costs to x, y and z, in that order. In the second iteration, each node received the distance vectors of its neighbors and recomputed its own distance vector.\nWhich nodes send their distance vectors in the third iteration?",
-    "figures": [
-     {
-      "src": "img/4ee09da9844a.jpeg",
-      "caption": "DV example, three-node topology"
-     }
-    ],
-    "options": [
-     {
-      "key": "A",
-      "text": "x and z send, because their vectors changed; y stays silent."
-     },
-     {
-      "key": "B",
-      "text": "x, y and z send, because each node sends once per iteration."
-     },
-     {
-      "key": "C",
-      "text": "Only x sends, because only x found a cheaper path to a destination."
-     },
-     {
-      "key": "D",
-      "text": "No node sends, because the nodes already hold their final least costs."
-     }
-    ],
-    "answer": "A",
-    "why": "A node sends an update only if its own distance vector changed. In the second iteration, x lowered its cost to z from 7 to 3, through y at 2 + 1. z lowered its cost to x from 7 to 3, through y at 1 + 2. y's own vector, (2, 0, 1), did not change, so y stays silent. z also found a cheaper path, so x is not alone. Each node's own costs are already final, but y still holds the old vectors of x and z, so the exchange is not over."
-   },
-   {
-    "id": "m3q15",
-    "n": 15,
-    "type": "TF",
-    "section": "Distance Vector Routing Example",
-    "stem": "Consider a network of three nodes, x, y and z. The nodes run the distance vector algorithm. The algorithm has converged. Every node has received the current distance vector of each neighbor. No link cost changes after this point.\nThe nodes send no further distance vectors to each other.",
-    "figures": [
-     {
-      "src": "img/4ee09da9844a.jpeg",
-      "caption": "DV example, three-node topology"
-     }
-    ],
-    "options": [
-     {
-      "key": "True",
-      "text": "True"
-     },
-     {
-      "key": "False",
-      "text": "False"
-     }
-    ],
-    "answer": "True",
-    "why": "A node sends its vector only when that vector changes. Once no vector changes, nothing is sent, and the nodes enter a quiescent state. They stay quiet until a link cost changes."
-   },
-   {
-    "id": "m3q16",
-    "n": 16,
-    "type": "MCQ",
-    "section": "Distance Vector Routing Example",
-    "stem": "Consider a network of three nodes, x, y and z. The nodes run the distance vector algorithm. The link costs are c(x,y) = 2, c(y,z) = 1 and c(x,z) = 7. The algorithm has converged. Then link x-z fails. Links x-y and y-z stay up.\nAfter the algorithm converges again, what are the cost Dx(z) and the next hop from node x to destination z?",
-    "figures": [
-     {
-      "src": "img/4ee09da9844a.jpeg",
-      "caption": "DV example, three-node topology"
-     }
-    ],
-    "options": [
-     {
-      "key": "A",
-      "text": "Dx(z) = 3, via y: c(x,y) = 2 plus Dy(z) = 1, from y's vector."
-     },
-     {
-      "key": "B",
-      "text": "Dx(z) = infinity: x's own route to z used the failed link."
-     },
-     {
-      "key": "C",
-      "text": "Dx(z) = 2, via y: the cost of the link to y, the next hop to z."
-     },
-     {
-      "key": "D",
-      "text": "Dx(z) = 1, via y: y's cost to z, copied into x's table."
-     }
-    ],
-    "answer": "A",
-    "why": "Before the failure, x already reached z through y, at 2 + 1 = 3, so the failed link was not on its path. Dx(z) stays 3, via y. y reaches z over its own direct link at cost 1, so y never used the x-z link either. x's estimate adds the link cost to the neighbor, c(x,y) = 2, to what that neighbor reports, Dy(z) = 1. Taking the link cost alone, or the neighbor's cost alone, leaves out one of the two terms."
-   },
-   {
-    "id": "m3q17",
-    "n": 17,
-    "type": "MCQ",
-    "section": "Link Cost Changes and Failures in DV - Count to Infinity Problem",
-    "stem": "Consider a network of three nodes, x, y and z. The nodes run the distance vector algorithm. The link costs are c(x,y) = 4, c(y,z) = 1 and c(x,z) = 50. The algorithm has converged. Then the cost of link x-y increases to 60. Node y detects the change and computes a new cost to x of 1 + 5 = 6.\nWhere does the value 5 in this computation come from?",
-    "figures": [
-     {
-      "src": "img/e706166fcb9a.jpeg",
-      "caption": "Count-to-infinity, link x-y rises to 60"
-     }
-    ],
-    "options": [
-     {
-      "key": "A",
-      "text": "From z's advertised cost to x, which y takes to be z's direct link to x."
-     },
-     {
-      "key": "B",
-      "text": "From z's advertised cost to x, a stale value that z computed through y itself."
-     },
-     {
-      "key": "C",
-      "text": "From x's advertised cost to z, 4 + 1, which x sent to y before the change."
-     },
-     {
-      "key": "D",
-      "text": "From z's new cost to x, since z learns of the change before y recomputes."
-     }
-    ],
-    "answer": "B",
-    "why": "y applies the Bellman-Ford equation. Through z its cost is c(y,z) + Dz(x) = 1 + 5 = 6, which beats the direct link at 60. The 5 is the cost z advertised before the change, which z computed through y, as 1 + 4, while z's direct link costs 50. y cannot tell that z's path runs back through itself, and z has not yet heard of the change. y's cost to x uses its neighbors' costs to x, so x's cost to z is outside the equation."
-   },
-   {
-    "id": "m3q18",
-    "n": 18,
-    "type": "MCQ",
-    "section": "Link Cost Changes and Failures in DV - Count to Infinity Problem",
-    "stem": "Consider a network of three nodes, x, y and z. The nodes run the distance vector algorithm. The algorithm has converged. Then the cost of link x-y increases from 4 to 60. Node y now routes to x through node z, and node z routes to x through node y. The cost estimates to x rise one unit at a time: node y computes 6, then node z computes 7, then node y computes 8. After 44 iterations, node z switches to the direct link x-z, at cost 50, and node y settles at a cost of 51.\nWhy does each new estimate exceed the previous one by exactly 1?",
-    "figures": [
-     {
-      "src": "img/e706166fcb9a.jpeg",
-      "caption": "Count-to-infinity, the slow climb"
-     }
-    ],
-    "options": [
-     {
-      "key": "A",
-      "text": "Each node raises its estimate by one hop per exchange, since distance vector counts hops as cost."
-     },
-     {
-      "key": "B",
-      "text": "Distance vector limits each update to a change of one cost unit, whatever the real change was."
-     },
-     {
-      "key": "C",
-      "text": "Each node adds the y-z link cost, 1, to the other's last estimate, which ran back through itself."
-     },
-     {
-      "key": "D",
-      "text": "The nodes detect the routing loop, and raise their costs in small steps to avoid oscillation."
-     }
-    ],
-    "answer": "C",
-    "why": "Each node applies the Bellman-Ford equation to the other's last advertised cost. y adds c(y,z) = 1 to z's estimate, and z adds 1 to y's, but each estimate was computed through the other node, so the estimate climbs by the y-z link cost, 1, per step. The metric is link cost, and nothing caps the size of an update. The algorithm never detects the loop; the climb continues until z's direct link at 50 is cheaper."
-   },
-   {
-    "id": "m3q19",
-    "n": 19,
-    "type": "TF",
-    "section": "Link Cost Changes and Failures in DV - Count to Infinity Problem",
-    "stem": "Consider a network of three nodes, x, y and z. The link costs are c(x,y) = 4, c(y,z) = 1 and c(x,z) = 50. The nodes run the distance vector algorithm. The algorithm has converged.\nThe distance vectors settle in fewer iterations after the cost of link x-y drops to 1 than after it rises to 60.",
-    "figures": [],
-    "options": [
-     {
-      "key": "True",
-      "text": "True"
-     },
-     {
-      "key": "False",
-      "text": "False"
-     }
-    ],
-    "answer": "True",
-    "why": "Good news travels fast, and bad news travels slowly. When the cost of link x-y drops to 1, the new cost beats the existing estimates at once, and the distance vectors settle in two iterations. When the cost rises to 60, y builds a new route to x on z's stale cost of 5, which runs back through y itself. The estimates then climb one unit per exchange, which is the count-to-infinity problem. z switches to its direct link, at cost 50, only after 44 iterations."
-   },
-   {
-    "id": "m3q20",
-    "n": 20,
-    "type": "MCQ",
-    "section": "Poison Reverse",
-    "stem": "Consider a network of three nodes, x, y and z, with a link between each pair of nodes. The nodes run the distance vector algorithm with poison reverse. The link costs are c(x,y) = 4, c(y,z) = 1 and c(x,z) = 50. Node z reaches node x through node y, at a cost of 5.\nWhat does node z advertise to node y about the cost from z to x?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "z advertises Dz(x) = infinity to y, so y never routes to x through z."
-     },
-     {
-      "key": "B",
-      "text": "z advertises its true cost, 5, and y discards it, since y sees z routes via y."
-     },
-     {
-      "key": "C",
-      "text": "z omits x from the vector it sends y, so y has no entry for x through z."
-     },
-     {
-      "key": "D",
-      "text": "z advertises infinity for x to all its neighbors, not only to y."
-     }
-    ],
-    "answer": "A",
-    "why": "Under poison reverse, z tells y that its distance to x is infinity, because z routes to x through y. y then never routes to x through z, and cannot reuse its own stale cost. y has no way to see that z's path runs back through y, so z must report infinity explicitly. The entry stays in the vector with the value infinity, and only y, the neighbor z routes through, receives it."
-   },
-   {
-    "id": "m3q21",
-    "n": 21,
-    "type": "MCQ",
-    "section": "Poison Reverse",
-    "stem": "Consider a network of three nodes, x, y and z. The nodes run the distance vector algorithm with poison reverse. The link costs are c(x,y) = 4, c(y,z) = 1 and c(x,z) = 50. Node z reaches node x through node y. Node z advertises to node y a cost to x of infinity. Then the cost of link x-y increases to 60. Node z now routes to x over the direct link x-z, at cost 50.\nWhat does node z now advertise to node y about the cost from z to x?",
-    "figures": [
-     {
-      "src": "img/4c4c0e02d5b2.jpeg",
-      "caption": "Poison reverse, after the change"
-     }
-    ],
-    "options": [
-     {
-      "key": "A",
-      "text": "z keeps advertising infinity, since the poison lifts only when link x-y recovers."
-     },
-     {
-      "key": "B",
-      "text": "z advertises its real cost to x, since the lie lasts only while z routes via y."
-     },
-     {
-      "key": "C",
-      "text": "z omits x from the vector it sends y, since y is no longer on z's path to x."
-     },
-     {
-      "key": "D",
-      "text": "z advertises 61, the cost of its old route to x through y, until y updates."
-     }
-    ],
-    "answer": "B",
-    "why": "z advertises infinity only while it reaches x via y. Once z routes over its direct link, it tells y its real cost, Dz(x) = 50, and y settles at 51 through z. The poison follows z's current route, whatever state link x-y is in. z still sends an entry for x, and its value is the cost of the route z now uses."
-   },
-   {
-    "id": "m3q22",
-    "n": 22,
-    "type": "TF",
-    "section": "Poison Reverse",
-    "stem": "A network of routers runs the distance vector algorithm with poison reverse.\nPoison reverse fully eliminates the count-to-infinity problem in all topologies, including routing loops that involve three or more nodes that are not all directly connected.",
-    "figures": [],
-    "options": [
-     {
-      "key": "True",
-      "text": "True"
-     },
-     {
-      "key": "False",
-      "text": "False"
-     }
-    ],
-    "answer": "False",
-    "why": "Poison reverse solves the two-node loop, because a node lies only to the neighbor it routes through. In a loop of three or more nodes, no node lies to the node whose stale cost it will reuse. The loop still forms, and the estimates still climb slowly."
-   },
-   {
-    "id": "m3q23",
-    "n": 23,
-    "type": "MCQ",
-    "section": "Linkstate Routing Protocol Example: OSPF",
-    "stem": "An AS runs RIP, a distance vector routing protocol. The network operator plans to replace RIP with OSPF. Which statement describes how OSPF operates?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "OSPF is distance vector like RIP, but it allows paths far longer than RIP's cap of 15 hops."
-     },
-     {
-      "key": "B",
-      "text": "OSPF is link-state, and like RIP it runs over UDP and relies on it to deliver updates."
-     },
-     {
-      "key": "C",
-      "text": "OSPF sends each router's full distance vector to its neighbors, but only every 30 minutes."
-     },
-     {
-      "key": "D",
-      "text": "OSPF is link-state: each router floods its link states in its area and runs Dijkstra itself."
-     }
-    ],
-    "answer": "D",
-    "why": "OSPF is a link-state protocol. Each router floods link-state advertisements to the other routers in its area, builds the same map, and runs Dijkstra on it with itself as the root. OSPF runs directly on IP and provides its own reliable delivery, while RIP runs over UDP. The 30 minutes is OSPF's refresh period for its link-state advertisements; distance vectors belong to RIP."
-   },
-   {
-    "id": "m3q24",
-    "n": 24,
-    "type": "MCQ",
-    "section": "Linkstate Routing Protocol Example: OSPF",
-    "stem": "A network designer proposes that all the routers on the Internet form one flat network and run one routing algorithm. This design fails for two reasons. Grouping the routers into autonomous systems solves both problems.\nWhat are the two reasons the flat design fails?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "Scale, as state and updates grow too large, and each organization's need to run its own network."
-     },
-     {
-      "key": "B",
-      "text": "Scale, as state and updates grow too large, and the need to authenticate the routing updates."
-     },
-     {
-      "key": "C",
-      "text": "The lack of one address format across routers, and each organization's need to run its own network."
-     },
-     {
-      "key": "D",
-      "text": "Security, as routing updates go unauthenticated, and the lack of one address format across routers."
-     }
-    ],
-    "answer": "A",
-    "why": "The two reasons are scale and administrative autonomy. Hundreds of millions of routers would need enormous tables, and the updates among them would be huge. An organization also wants to choose its own routing algorithm and to hide its internal structure. A shared address format is not one of the two reasons. Authentication is an OSPF feature an operator configures, not a reason for autonomous systems."
-   },
-   {
-    "id": "m3q25",
-    "n": 25,
-    "type": "TF",
-    "section": "Linkstate Routing Protocol Example: OSPF",
-    "stem": "An AS runs OSPF, and the AS is divided into areas. Exactly one area is the backbone area. Router r1 is inside area 1, and router r2 is inside area 2. Neither area 1 nor area 2 is the backbone area, and neither router is an area border router.\nA packet from router r1 to router r2 goes from an area border router of area 1 directly into area 2, without passing through the backbone area.",
-    "figures": [],
-    "options": [
-     {
-      "key": "True",
-      "text": "True"
-     },
-     {
-      "key": "False",
-      "text": "False"
-     }
-    ],
-    "answer": "False",
-    "why": "Routing between two areas follows a fixed path. The packet goes to an area border router of area 1, then through the backbone, then to the area border router of area 2, and only then to router r2. The main role of the backbone area is to route traffic between the other areas, and the backbone contains every area border router in the AS."
-   },
-   {
-    "id": "m3q26",
-    "n": 26,
-    "type": "MCQ",
-    "section": "Hot Potato Routing",
-    "stem": "Consider an ISP network with a router in Dallas. The router in Dallas forwards traffic toward destination D. The ISP has two egress points toward D, one in San Francisco and one in New York. Outside the ISP, the path from New York to D is shorter than the path from San Francisco to D. The BGP routes through the two egress points are equally good. The IGP path cost from Dallas is 9 to San Francisco and 10 to New York. The router in Dallas uses hot potato routing.\nWhich egress point does the router in Dallas choose?",
-    "figures": [
-     {
-      "src": "img/12e95c018a31.jpeg",
-      "caption": "Hot potato routing scenario"
-     }
-    ],
-    "options": [
-     {
-      "key": "A",
-      "text": "Either one at random: equally good BGP routes are split evenly across both egresses."
-     },
-     {
-      "key": "B",
-      "text": "New York: the higher IGP cost egress is chosen, to spread load across the network."
-     },
-     {
-      "key": "C",
-      "text": "San Francisco: among equally good BGP routes, the lower IGP cost to the egress wins."
-     },
-     {
-      "key": "D",
-      "text": "New York: hot potato picks the egress nearer to D, to shorten the path outside the ISP."
-     }
-    ],
-    "answer": "C",
-    "why": "Hot potato routing picks the closest egress point, measured by IGP path cost, when the BGP routes are otherwise equally good. San Francisco, at 9, is closer than New York, at 10. The choice uses only the cost inside the ISP, so the length of the path beyond the egress points is ignored, and the lower cost wins because it gets traffic out of the network sooner. Hot potato is a fixed tie break; only the tie break after it is vendor-dependent."
-   },
-   {
-    "id": "m3q27",
-    "n": 27,
-    "type": "MCQ",
-    "section": "Hot Potato Routing",
-    "stem": "Consider an ISP network. The ISP has several egress points toward the same destination. The BGP routes through these egress points are equally good. Each router in the network applies hot potato routing independently.\nHow do the routers in the network choose the egress point for traffic toward the destination?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "Each router sends traffic to the egress with the most spare capacity at that moment."
-     },
-     {
-      "key": "B",
-      "text": "Each router picks the egress with the shortest AS path, so internal costs play no part."
-     },
-     {
-      "key": "C",
-      "text": "Each router picks the egress closest to where the traffic entered the AS, not to itself."
-     },
-     {
-      "key": "D",
-      "text": "Each router sends traffic to its closest egress, and the next router picks the same one."
-     }
-    ],
-    "answer": "D",
-    "why": "Each router sends the traffic toward its own closest egress point, by IGP path cost measured from that router. The next router on the path makes the same choice and picks the same egress, so the path stays consistent. IGP path costs stay fixed as load changes, and AS path length is an earlier step in the BGP decision process that has already tied."
-   },
-   {
-    "id": "m3q28",
-    "n": 28,
-    "type": "MCQ",
-    "section": "Hot Potato Routing",
-    "stem": "A network uses hot potato routing. The network hands traffic for an outside destination to a neighboring network.\nHow does hot potato routing affect the resource consumption of the two networks?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "The neighboring network reduces its own resource consumption."
-     },
-     {
-      "key": "B",
-      "text": "The handing-off network reduces its own resource consumption."
-     },
-     {
-      "key": "C",
-      "text": "Both networks reduce their resource consumption by the same amount."
-     },
-     {
-      "key": "D",
-      "text": "Resource consumption stays the same in both of the networks."
-     }
-    ],
-    "answer": "B",
-    "why": "Hot potato routing reduces the resource consumption of the network that picks the closest egress point, because that network gets the traffic out early. The neighboring network then takes over carrying the traffic, so the saving stays with the network that hands it off. The saving is real: the IGP costs to the egress points differ, and choosing the lower one is the saving."
-   },
-   {
-    "id": "m3q29",
-    "n": 29,
-    "type": "MCQ",
-    "section": "Hot Potato Routing",
-    "stem": "A network uses hot potato routing. The network hands traffic for an outside destination to a neighboring network.\nWhy does hot potato routing reduce the resource consumption of the network that hands off the traffic?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "The traffic follows the shortest end-to-end path, so each network carries it a shorter distance."
-     },
-     {
-      "key": "B",
-      "text": "The egress point with the lowest IGP cost also has the most spare capacity toward the neighbor."
-     },
-     {
-      "key": "C",
-      "text": "The traffic exits the network early, and the neighbor then carries it the rest of the way."
-     },
-     {
-      "key": "D",
-      "text": "The routers skip the BGP decision process and pick the egress point from IGP costs alone."
-     }
-    ],
-    "answer": "C",
-    "why": "Handing the traffic off at the closest egress point gets it out of the network early, and the traffic then becomes the neighboring network's cost to carry, which gives hot potato its name. Hot potato minimizes the handing-off network's internal cost, so the traffic need not follow the shortest path overall. IGP cost measures the internal path to the egress point, whatever the spare capacity on the link to the neighbor. Hot potato is a tie break inside the BGP decision process, used only after the earlier criteria have tied."
-   },
-   {
-    "id": "m3q30",
-    "n": 30,
-    "type": "TF",
-    "section": "Hot Potato Routing",
-    "stem": "An ISP uses hot potato routing. An operator changes the cost of one link inside the ISP. After the change, a different egress point is the closest one for many destinations. The BGP routes through the old egress point are still available.\nNeighboring networks receive BGP updates caused by the link cost change inside the ISP.",
-    "figures": [],
-    "options": [
-     {
-      "key": "True",
-      "text": "True"
-     },
-     {
-      "key": "False",
-      "text": "False"
-     }
-    ],
-    "answer": "True",
-    "why": "Hot potato routing ties the choice of egress point to internal path costs. When an internal cost change makes a different egress point closer, the routers switch, even though the old BGP route still works. The switch changes the BGP routes the ISP uses, so neighboring networks see BGP updates. An internal event has become an external one, which breaks the isolation that the two-tier routing architecture is meant to give."
-   }
-  ]
- },
- {
-  "n": 4,
-  "title": "AS Relationships and Interdomain Routing",
-  "questions": [
-   {
-    "id": "m4q1",
-    "n": 1,
-    "type": "MCQ",
-    "section": "Autonomous Systems and Internet Interconnection",
-    "stem": "Consider a network of access ISPs, regional ISPs, Tier-1 ISPs, IXPs and a content provider. Access ISP A knows how to reach only its own customers. It does not know a path to any other network. A host in access ISP A sends a packet to a distant network.\nWhich network does access ISP A rely on to carry the packet toward the destination?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "A regional or Tier-1 ISP that A pays for transit, which forwards it on."
-     },
-     {
-      "key": "B",
-      "text": "An access ISP that A peers with, which passes it on to its own providers."
-     },
-     {
-      "key": "C",
-      "text": "An IXP where A is a member, which routes it toward the destination using its own routing table."
-     },
-     {
-      "key": "D",
-      "text": "A content provider that A connects to, which relays it to other networks."
-     }
-    ],
-    "answer": "A",
-    "why": "Access ISP A knows routes only to its own customers. For everything else it relies on a provider, a regional or Tier-1 ISP that it pays for transit, and that provider forwards the packet toward the destination. An IXP switches frames between the routers of its members. It does not route packets, so it does not carry traffic on to other networks. A peer of A carries traffic between its own customers and those of A, but it will not pass the traffic of A on to its providers. A content provider connects to other networks to deliver its own content, not to relay traffic for others."
-   },
-   {
-    "id": "m4q2",
+    "id": "m9q2",
     "n": 2,
     "type": "MCQ",
-    "section": "Autonomous Systems and Internet Interconnection",
-    "stem": "Consider three Tier-1 ISPs, T1, T2 and T3. Each pair of Tier-1 ISPs has a direct peering link. None of the three Tier-1 ISPs has a provider. AS C1 is a customer of T1 only. AS C2 is a customer of T2 only. Every AS exports routes according to its business relationships. The peering link between T1 and T2 fails and stays down.\nWhat happens to the traffic that C1 sends to C2?",
-    "figures": [
-     {
-      "src": "img/b6db2327b8f3.jpeg",
-      "caption": "Tier-1 ISPs"
-     }
-    ],
+    "section": "Properties of Secure Communication",
+    "stem": "A company runs a web server for its customers. A botnet floods the server, and the customers' requests go unanswered. The bots send the flood from their own addresses. The company asks its upstream provider to blackhole the server's /32 address. The provider honors the request.\nAfter the blackholing, which statement describes the properties of secure communication for the web server?",
+    "figures": [],
     "options": [
      {
       "key": "A",
-      "text": "It reaches C2 through T3, which peers with both T1 and T2."
+      "text": "Availability returns, since the flood no longer fills the provider's links toward the server."
      },
      {
       "key": "B",
-      "text": "It reaches C2 through a default route that T1 keeps for failures."
+      "text": "Confidentiality fails, since the provider reads the destination address of each packet it discards."
      },
      {
       "key": "C",
-      "text": "It is dropped, since T1 has no route to C2 and no default route."
+      "text": "Integrity fails, since the provider discards packets that the customers sent to the server."
      },
      {
       "key": "D",
-      "text": "It is dropped until T3 starts passing C2's route on to T1."
+      "text": "Availability stays lost, and neither the attack nor the blackholing affected the other properties."
      }
     ],
-    "answer": "C",
-    "why": "After the link fails, the only physical path left goes from C1 to T1, then to T3, then to T2, and then to C2. T3 learns the route to C2 from its peer T2. An AS advertises routes learned from a peer only to its customers, so T3 does not advertise the route to C2 to its peer T1. Neither T1 nor T2 pays T3, so carrying traffic between them would earn T3 nothing. As a result, T1 has no route to C2. T1 has no provider, so it also has no default route. The traffic from C1 to C2 is dropped. T3 will not start advertising the route unless it changes its export policy."
+    "answer": "D",
+    "why": "Blackholing drops all traffic to the /32, so customers still cannot reach the server. The flood reads no request, alters none and forges no address."
    },
    {
-    "id": "m4q3",
+    "id": "m9q3",
     "n": 3,
     "type": "MCQ",
-    "section": "Autonomous Systems and Internet Interconnection",
-    "stem": "Consider a network of access ISPs, regional ISPs, Tier-1 ISPs, IXPs and a content provider. In the early Internet, most traffic between networks traveled up the hierarchy, from access ISPs through regional ISPs to Tier-1 ISPs. Today the structure of the Internet is flatter.\nWhich development drove most of this flattening?",
-    "figures": [
-     {
-      "src": "img/526b1d5289ea.png",
-      "caption": "Interconnection of ISPs, IXPs and a content provider"
-     }
-    ],
+    "section": "DNS Abuse",
+    "stem": "Round robin DNS and Content Distribution Networks (CDNs) return several A records for one name. This makes legitimate services reliable. A spammer runs a scam site and uses the same technique.\nHow does returning several addresses help the spammer?",
+    "figures": [],
     "options": [
      {
       "key": "A",
-      "text": "Tier-1 ISPs began to peer with each other instead of buying transit."
+      "text": "Each victim reaches the nearest address, so the scam site loads faster than competing sites"
      },
      {
       "key": "B",
-      "text": "Regional ISPs now buy transit from CDNs instead of from Tier-1 ISPs."
+      "text": "The scam stays online until every address is removed, since one working address is enough"
      },
      {
       "key": "C",
-      "text": "Networks peer directly at IXPs and with CDNs, skipping higher tiers."
+      "text": "Each address belongs to a different registrar, so no single registrar can suspend the name"
      },
      {
       "key": "D",
-      "text": "Access ISPs multi-home to two regional providers instead of to one."
-     }
-    ],
-    "answer": "C",
-    "why": "The Internet became flatter mainly because networks began to peer directly at IXPs and with CDNs, and their traffic no longer had to climb to the higher tiers. A CDN delivers content for content providers and does not sell transit to regional ISPs. Tier-1 ISPs peering with each other happens at the top of the hierarchy and leaves the hierarchy in place. Multi-homing adds more provider links, and each one is still a customer-provider link."
-   },
-   {
-    "id": "m4q4",
-    "n": 4,
-    "type": "MCQ",
-    "section": "AS Business Relationships",
-    "stem": "Consider a network of ISPs. ISP X and ISP P have a customer-provider relationship. ISP X is the customer. ISP P is the provider.\nWhich statement describes the payment between ISP X and ISP P?",
-    "figures": [
-     {
-      "src": "img/75d96cbe541b.jpeg",
-      "caption": "Transit and peering relationships"
-     }
-    ],
-    "options": [
-     {
-      "key": "A",
-      "text": "Neither ISP pays as long as the traffic between them stays equal."
-     },
-     {
-      "key": "B",
-      "text": "ISP X pays ISP P for the traffic P carries for X, in either direction."
-     },
-     {
-      "key": "C",
-      "text": "ISP P pays ISP X for traffic that P's customers send to X's customers."
-     },
-     {
-      "key": "D",
-      "text": "Each ISP pays the other for the traffic that it sends over the link."
+      "text": "The spam email leaves from many mail servers, so no single server's sending rate stands out"
      }
     ],
     "answer": "B",
-    "why": "ISP X is the customer, so it pays ISP P for all the traffic that P carries for it, both to X and from X. That includes the traffic between X and the customers of P. Which network sends the traffic makes no difference. A balanced traffic ratio matters only in a peering agreement, not between a customer and its provider."
+    "why": "With many addresses, the scam survives until every one is taken down."
    },
    {
-    "id": "m4q5",
-    "n": 5,
-    "type": "MCQ",
-    "section": "AS Business Relationships",
-    "stem": "ISP X and ISP P have a customer-provider relationship. ISP X is the customer. ISP P is the provider. What does ISP P provide to ISP X under this relationship?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "ISP P forwards the traffic of ISP X to destinations P has routes to."
-     },
-     {
-      "key": "B",
-      "text": "ISP P forwards traffic sent by ISP X, but not traffic sent toward X."
-     },
-     {
-      "key": "C",
-      "text": "ISP P forwards the traffic of ISP X only to the customers of ISP P."
-     },
-     {
-      "key": "D",
-      "text": "ISP P forwards the traffic of ISP X while the traffic ratio is balanced."
-     }
-    ],
-    "answer": "A",
-    "why": "A provider forwards its customer's traffic to every destination it has a route to, and it carries the traffic sent back to the customer as well. Forwarding traffic only to the provider's own customers is what a peer does. A balanced traffic ratio matters in a peering agreement. Between a customer and its provider, the customer pays whatever the ratio."
-   },
-   {
-    "id": "m4q6",
-    "n": 6,
-    "type": "MCQ",
-    "section": "AS Business Relationships",
-    "stem": "ISP A and ISP B are of similar size. Each of the two ISPs buys transit from its own providers. Much of the traffic from ISP A goes to the customers of ISP B. Much of the traffic from ISP B goes to the customers of ISP A. ISP A and ISP B set up a settlement-free peering link between them.\nWhat is the main motivation for this peering link?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "To keep the traffic exchanged between them balanced in each direction."
-     },
-     {
-      "key": "B",
-      "text": "To give each other's customers transit to the rest of the Internet."
-     },
-     {
-      "key": "C",
-      "text": "To reach each other's peers as well as each other's customers."
-     },
-     {
-      "key": "D",
-      "text": "To stop paying providers for traffic sent to each other's customers."
-     }
-    ],
-    "answer": "D",
-    "why": "Both ISPs pay their providers for transit, including for the traffic they send to each other's customers. A direct peering link carries that traffic without payment to a provider. Under the usual export rules, each ISP advertises to its peer the routes to its own customers, and it passes routes learned from its providers and other peers only to its customers. Peering therefore gives neither ISP transit to the rest of the Internet, nor a path to the peers of the other ISP. A balanced traffic ratio helps a peering agreement last, but it is not why two ISPs start peering."
-   },
-   {
-    "id": "m4q7",
-    "n": 7,
-    "type": "MCQ",
-    "section": "AS Business Relationships",
-    "stem": "Consider AS X, which has customers C1, C2 and C3, peers Y and Z, and provider P. AS X sets LocalPref according to its business relationship with each neighbor. AS X learns four routes to the same prefix p. The four routes come from customer C1, peer Y, peer Z and provider P. The route from provider P has the shortest AS path of the four. The route from peer Y carries the lowest MED of the four. Router R in AS X compares the four routes. Router R has the lowest IGP cost to the border router that learned the route from peer Z.\nWhich route does router R select?",
-    "figures": [
-     {
-      "src": "img/75d96cbe541b.jpeg",
-      "caption": "Transit and peering relationships"
-     }
-    ],
-    "options": [
-     {
-      "key": "A",
-      "text": "The route from customer C1."
-     },
-     {
-      "key": "B",
-      "text": "The route from provider P."
-     },
-     {
-      "key": "C",
-      "text": "The route from peer Z."
-     },
-     {
-      "key": "D",
-      "text": "The route from peer Y."
-     }
-    ],
-    "answer": "A",
-    "why": "AS X gives customer routes the highest LocalPref, peer routes the next highest, and provider routes the lowest. LocalPref is the first step of the decision process, and router R looks at later steps only when LocalPref ties. The route from customer C1 wins at that first step. The shorter AS path of provider P, the lower MED of peer Y and the lower IGP cost toward peer Z would matter only in a tie, at steps 2, 4 and 6."
-   },
-   {
-    "id": "m4q8",
-    "n": 8,
-    "type": "MCQ",
-    "section": "AS Business Relationships",
-    "stem": "AS X has customers, peers and providers. AS X learns routes to the same destinations from all three kinds of neighbor.\nWhy does AS X prefer routes learned from customers?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "Traffic sent to a customer earns AS X revenue, since the customer pays X."
-     },
-     {
-      "key": "B",
-      "text": "Customer routes have the fewest AS hops, so they give the lowest delay."
-     },
-     {
-      "key": "C",
-      "text": "Peer routes are billed by traffic volume, while customer routes cost X nothing."
-     },
-     {
-      "key": "D",
-      "text": "BGP path selection ranks customer routes first, before it compares LocalPref."
-     }
-    ],
-    "answer": "A",
-    "why": "A customer pays AS X, and the more traffic AS X carries for it, the more AS X earns. Sending traffic over a customer route brings in money. BGP itself knows nothing about business relationships. The operator sets a higher LocalPref on customer routes, and BGP compares LocalPref first. Peer routes are usually free under the peering agreement rather than billed by volume, and AS path length counts AS hops, not delay."
-   },
-   {
-    "id": "m4q9",
-    "n": 9,
-    "type": "TF",
-    "section": "AS Business Relationships",
-    "stem": "Consider AS Z and its peer, AS W. Prefix q belongs to a customer of AS Z.\nAS W sends traffic toward q over its link to AS Z only after AS Z advertises the route to q to AS W.",
-    "figures": [
-     {
-      "src": "img/4ce8dd650e24.png",
-      "caption": "AS W and AS Z"
-     }
-    ],
-    "options": [
-     {
-      "key": "True",
-      "text": "True"
-     },
-     {
-      "key": "False",
-      "text": "False"
-     }
-    ],
-    "answer": "True",
-    "why": "Traffic flows in the opposite direction to route advertisements. AS W sends traffic toward q over its link to AS Z only if it has a route to q over that link, and it gets that route only when AS Z advertises it. In this way, an AS controls the traffic entering its network through the routes it advertises."
-   },
-   {
-    "id": "m4q10",
-    "n": 10,
-    "type": "TF",
-    "section": "AS Business Relationships",
-    "stem": "Consider AS P and its neighbors. AS C buys transit from AS P. The routing table of AS P holds routes that P learned from its customers, from its peers and from its providers. AS P exports routes according to its business relationships.\nAS C can reach every destination in the routing table of AS P through P.",
-    "figures": [
-     {
-      "src": "img/b2d5accbd694.png",
-      "caption": "AS P and its neighbors"
-     }
-    ],
-    "options": [
-     {
-      "key": "True",
-      "text": "True"
-     },
-     {
-      "key": "False",
-      "text": "False"
-     }
-    ],
-    "answer": "True",
-    "why": "A provider advertises all of its routes to its customers, whether it learned them from customers, peers or providers. As a result, AS C learns a route through AS P to every destination in P's routing table. That reach is what AS C pays AS P for."
-   },
-   {
-    "id": "m4q11",
-    "n": 11,
-    "type": "TF",
-    "section": "AS Business Relationships",
-    "stem": "Provider P charges its customer C based on bandwidth use. P measures the bandwidth that C uses every five minutes over a 30-day month. P then charges C by the 95th percentile of these measurements. The traffic of C is very high for 20 minutes. For the rest of the month, the traffic of C stays at the same low rate. The 20 minutes of high traffic increase the amount that P charges C.",
-    "figures": [],
-    "options": [
-     {
-      "key": "True",
-      "text": "True"
-     },
-     {
-      "key": "False",
-      "text": "False"
-     }
-    ],
-    "answer": "False",
-    "why": "A 30-day month has 8,640 five-minute measurements. The highest 5 percent of them, 432 measurements, are above the 95th percentile, so they do not set the bill. The 20 minutes of high traffic give only 4 measurements. These 4 are among the highest 432, so the bill stays at the low rate."
-   },
-   {
-    "id": "m4q12",
-    "n": 12,
-    "type": "MCQ",
-    "section": "BGP Routing Policies: Importing and Exporting Routes",
-    "stem": "Consider AS X, which has customers, peers and providers. AS X exports routes according to its business relationships. AS X learns a route to prefix p from one of its customers.\nTo which neighbors does AS X advertise this route?",
-    "figures": [
-     {
-      "src": "img/75d96cbe541b.jpeg",
-      "caption": "Transit and peering relationships"
-     }
-    ],
-    "options": [
-     {
-      "key": "A",
-      "text": "To its providers and its peers, not its customers."
-     },
-     {
-      "key": "B",
-      "text": "To its customers, its peers and its providers."
-     },
-     {
-      "key": "C",
-      "text": "To its customers only, and to no peer or provider."
-     },
-     {
-      "key": "D",
-      "text": "To its customers and its peers, not its providers."
-     }
-    ],
-    "answer": "B",
-    "why": "The customer pays AS X to make it reachable, and the more traffic reaches the customer through AS X, the more AS X earns. AS X therefore advertises the customer's route to all of its neighbors: customers, peers and providers. Keeping the route from its peers or providers would turn away traffic that AS X is paid to carry."
-   },
-   {
-    "id": "m4q13",
-    "n": 13,
-    "type": "MCQ",
-    "section": "BGP Routing Policies: Importing and Exporting Routes",
-    "stem": "Consider AS X, which has customers, peers and providers. AS X exports routes according to its business relationships. AS X learns a route to prefix p from one of its providers.\nTo which neighbors does AS X advertise this route?",
-    "figures": [
-     {
-      "src": "img/75d96cbe541b.jpeg",
-      "caption": "Transit and peering relationships"
-     }
-    ],
-    "options": [
-     {
-      "key": "A",
-      "text": "To its customers and its peers, not its providers."
-     },
-     {
-      "key": "B",
-      "text": "To its customers, its peers and its providers."
-     },
-     {
-      "key": "C",
-      "text": "To its customers only, and to no peer or provider."
-     },
-     {
-      "key": "D",
-      "text": "To its providers and its peers, not its customers."
-     }
-    ],
-    "answer": "C",
-    "why": "AS X advertises a route learned from a provider only to its customers. The customers pay AS X, so carrying their traffic over this route earns AS X money. If AS X advertised the route to a peer or to another provider, those networks would send traffic over it. AS X would pay its provider to carry that traffic and earn nothing from it."
-   },
-   {
-    "id": "m4q14",
-    "n": 14,
-    "type": "MCQ",
-    "section": "BGP Routing Policies: Importing and Exporting Routes",
-    "stem": "Consider AS X and its neighbors. AS X buys transit from two providers, P1 and P2. AS X also has a peering relationship with AS Q. AS X learns a route to prefix p from P1. AS X advertises this route to its customers, but not to P2 or Q.\nWhy does AS X not advertise the route to P2 and Q?",
-    "figures": [
-     {
-      "src": "img/697d23c4a656.png",
-      "caption": "AS X, P1, P2 and Q"
-     }
-    ],
-    "options": [
-     {
-      "key": "A",
-      "text": "BGP rejects a route passed from one provider to another, to stop loops."
-     },
-     {
-      "key": "B",
-      "text": "P2 and Q hear the route from P1 anyway, so X's copy is redundant."
-     },
-     {
-      "key": "C",
-      "text": "X would carry their traffic to P1 and pay P1 for it, earning nothing."
-     },
-     {
-      "key": "D",
-      "text": "X cannot pass on the MED that P1 attached to its route to p."
-     }
-    ],
-    "answer": "C",
-    "why": "Traffic flows in the opposite direction to route advertisements. If AS X advertised the route to P2 or Q, they would send their traffic for p to AS X, which would then pay P1 to carry it and get nothing in return. That cost stays the same even if P2 and Q also learn the route from P1. MED is not passed beyond the next AS, but that limits only the MED value, not whether AS X advertises the route. The BGP loop check is not the reason either, since it discards only a route whose AS path already contains the receiver's own AS number."
-   },
-   {
-    "id": "m4q15",
-    "n": 15,
-    "type": "MCQ",
-    "section": "BGP and Design Goals",
-    "stem": "Inside an AS, an IGP such as OSPF optimizes a path metric under one administrative authority. Between ASes, BGP attaches a path vector to each route. The path vector is the list of ASes that the route advertisement has crossed.\nWhich property of this design made BGP suitable for routing between ASes?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "Each route follows the fewest AS hops, which gives the lowest delay."
-     },
-     {
-      "key": "B",
-      "text": "The AS list proves which AS owns a prefix, so false routes are rejected."
-     },
-     {
-      "key": "C",
-      "text": "Each router gets a full map of every AS's internal links to compute best paths."
-     },
-     {
-      "key": "D",
-      "text": "Each AS keeps its policy private, and the AS list still blocks loops."
-     }
-    ],
-    "answer": "D",
-    "why": "BGP lets each AS choose which routes to import and export and keep those choices to itself. The list of ASes in each route still prevents loops, because a router discards any route whose AS list already contains its own AS number. A full map of every AS's internal links is how a link-state IGP works, and competing ASes do not share their internal links. BGP never checks who owns a prefix, so the AS list proves nothing about ownership. The number of AS hops is not a measure of delay, and BGP compares LocalPref before AS path length."
-   },
-   {
-    "id": "m4q16",
-    "n": 16,
-    "type": "MCQ",
-    "section": "BGP Protocol Basics",
-    "stem": "Consider two neighboring ASes, AS1 and AS3. Router 1c is in AS1, and router 3a is in AS3. Routers 1c and 3a are connected by a direct link and exchange routing information over it.\nWhat kind of session do routers 1c and 3a run?",
-    "figures": [
-     {
-      "src": "img/c14968d1bd09.png",
-      "caption": "AS1 and AS3"
-     }
-    ],
-    "options": [
-     {
-      "key": "A",
-      "text": "An IGP session, since BGP runs only inside one AS."
-     },
-     {
-      "key": "B",
-      "text": "eBGP, because 3a and 1c belong to different ASes."
-     },
-     {
-      "key": "C",
-      "text": "iBGP, because 3a and 1c are both border routers."
-     },
-     {
-      "key": "D",
-      "text": "iBGP, because 3a and 1c share a direct link."
-     }
-    ],
-    "answer": "B",
-    "why": "Routers 1c and 3a are in different ASes, which makes their session external BGP (eBGP). iBGP runs between two routers in the same AS, whether or not they are border routers. A direct link does not point to iBGP either, since eBGP sessions usually run over one. Between ASes, routers exchange routes with BGP, not with an IGP."
-   },
-   {
-    "id": "m4q17",
-    "n": 17,
-    "type": "MCQ",
-    "section": "BGP Protocol Basics",
-    "stem": "Consider three ASes, AS1, AS2 and AS3. Router 3a in AS3 has an eBGP session with router 1c in AS1. Router 3a has learned routes to several prefixes from router 1c and holds them in its routing table. Router 3a has no other route to these prefixes. Router 3a stops receiving KEEPALIVE messages from router 1c. No message arrives within the maximum time that router 3a waits before it gives up on the session. What does router 3a do with the routes it learned from router 1c?",
-    "figures": [
-     {
-      "src": "img/9ef076a726c2.jpeg",
-      "caption": "AS1, AS2 and AS3"
-     }
-    ],
-    "options": [
-     {
-      "key": "A",
-      "text": "Router 3a keeps the routes until 1c announces them again."
-     },
-     {
-      "key": "B",
-      "text": "Router 3a keeps the routes until 1c sends a withdrawal message for each one."
-     },
-     {
-      "key": "C",
-      "text": "Router 3a deletes the routes and sends a withdrawal message to its other neighbors."
-     },
-     {
-      "key": "D",
-      "text": "Router 3a deletes the routes and sends no withdrawal message to any neighbor."
-     }
-    ],
-    "answer": "C",
-    "why": "Router 3a hears nothing from router 1c within its waiting time, so it closes the session. The routes it learned over that session can no longer be used, and it deletes them from its routing table. It also sends a withdrawal message to its other neighbors, because otherwise they would keep sending traffic over routes that no longer work. While the session is down, router 1c cannot send any withdrawal or new announcement to router 3a."
-   },
-   {
-    "id": "m4q18",
-    "n": 18,
-    "type": "MCQ",
-    "section": "BGP Protocol Basics",
-    "stem": "Consider routers R and S, which have a BGP session. Router R previously announced a route to prefix p1 to router S. That route has now failed. Router R has also learned a new route to prefix p2 since its last message to router S. Router R must inform router S of both changes.\nWhich BGP message or messages does router R send to reflect these changes?",
-    "figures": [
-     {
-      "src": "img/cd7d7b2a2cc2.png",
-      "caption": "Routers R and S"
-     }
-    ],
-    "options": [
-     {
-      "key": "A",
-      "text": "UPDATE for the new route, and a separate WITHDRAW for the other."
-     },
-     {
-      "key": "B",
-      "text": "UPDATE, which carries both announcements and withdrawals."
-     },
-     {
-      "key": "C",
-      "text": "OPEN, which restarts the session and resends the full routing table."
-     },
-     {
-      "key": "D",
-      "text": "KEEPALIVE, which reports the routes that changed since the last one."
-     }
-    ],
-    "answer": "B",
-    "why": "BGP reports changes in UPDATE messages, and one UPDATE can both announce new routes and withdraw routes that are no longer available. There is no separate WITHDRAW message in BGP. A KEEPALIVE only keeps the session open when there is nothing else to send. An OPEN message starts a new session and carries no routes. On a session that is already open, like the one between R and S, BGP sends only the changes."
-   },
-   {
-    "id": "m4q19",
-    "n": 19,
-    "type": "TF",
-    "section": "BGP Protocol Basics",
-    "stem": "Consider three ASes, AS X, AS Y and AS Z. AS X originates prefix p and advertises it to AS Y. AS Y advertises the route to AS Z. AS Z then advertises the route back to a border router of AS X. The ASPATH of this announcement lists AS Z, AS Y and AS X.\nThe border router of AS X discards the announcement.",
-    "figures": [
-     {
-      "src": "img/10872b169957.png",
-      "caption": "AS X, AS Y and AS Z"
-     }
-    ],
-    "options": [
-     {
-      "key": "True",
-      "text": "True"
-     },
-     {
-      "key": "False",
-      "text": "False"
-     }
-    ],
-    "answer": "True",
-    "why": "When a route arrives from another AS, the border router looks for its own AS number in the ASPATH. AS X is already there, and using the route would send packets around in a loop. To prevent that, the border router of AS X discards the announcement."
-   },
-   {
-    "id": "m4q20",
-    "n": 20,
-    "type": "MCQ",
-    "section": "iBGP and eBGP",
-    "stem": "Consider three ASes, AS1, AS2 and AS3, connected in a line. AS2 has two border routers, L and R. Router L connects to AS1, and router R connects to AS3. Router L learns a route to prefix p from AS1 over eBGP. How does router R learn the route to prefix p?",
-    "figures": [
-     {
-      "src": "img/cca8fafae00b.png",
-      "caption": "AS1, AS2 and AS3"
-     }
-    ],
-    "options": [
-     {
-      "key": "A",
-      "text": "From AS2's IGP, which carries p with its ASPATH attached."
-     },
-     {
-      "key": "B",
-      "text": "From L, over the iBGP session that L and R hold inside AS2."
-     },
-     {
-      "key": "C",
-      "text": "From AS3, which learns p from AS2 and advertises it back."
-     },
-     {
-      "key": "D",
-      "text": "From AS1 directly, over an eBGP session of its own."
-     }
-    ],
-    "answer": "B",
-    "why": "Border routers learn routes from other ASes over eBGP and pass them to the other routers in their own AS over iBGP. In AS2, router L passes the route to router R over their iBGP session. Router R has no session with AS1. If AS3 sent the route back, its ASPATH would already contain AS2, and router R would discard it. An IGP does not carry BGP attributes, so the ASPATH would be lost."
-   },
-   {
-    "id": "m4q21",
-    "n": 21,
-    "type": "MCQ",
-    "section": "iBGP and eBGP",
-    "stem": "Consider an AS with 5 BGP routers, connected in a full mesh of iBGP sessions. The operator adds a sixth BGP router to the AS and keeps the full mesh.\nHow many new iBGP sessions does the operator need to set up?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "0, since the new router learns BGP routes from the IGP."
-     },
-     {
-      "key": "B",
-      "text": "15, the number of sessions in a full mesh of 6 routers."
-     },
-     {
-      "key": "C",
-      "text": "1, from the new router to its nearest existing router."
-     },
-     {
-      "key": "D",
-      "text": "5, one from the new router to each existing router."
-     }
-    ],
-    "answer": "D",
-    "why": "In a full mesh, every BGP router has an iBGP session with every other BGP router. The new router therefore needs one session to each of the 5 existing routers, which makes 5 new sessions. The mesh grows from 10 sessions to 15, so 15 is the new total rather than the number added. A single session to one router is how a route reflector client connects, and an IGP does not carry BGP routes with their attributes."
-   },
-   {
-    "id": "m4q22",
-    "n": 22,
-    "type": "TF",
-    "section": "iBGP and eBGP",
-    "stem": "Consider AS X with routers R1 and R2. The two routers hold an iBGP session, but they are not directly connected.\nThe iBGP messages between R1 and R2 travel along paths that the IGP of AS X computes.",
-    "figures": [],
-    "options": [
-     {
-      "key": "True",
-      "text": "True"
-     },
-     {
-      "key": "False",
-      "text": "False"
-     }
-    ],
-    "answer": "True",
-    "why": "iBGP runs on top of the IGP. The IGP computes the paths between the routers inside AS X, and the iBGP messages between R1 and R2 follow those paths. That is why the two routers need no direct link to hold an iBGP session."
-   },
-   {
-    "id": "m4q23",
-    "n": 23,
-    "type": "MCQ",
-    "section": "BGP Decision Process: Selecting Routes at a Router",
-    "stem": "Consider a BGP router that receives route advertisements from its neighbors.\nIn what order does the router process each route advertisement?",
-    "figures": [
-     {
-      "src": "img/acf32e73079f.png",
-      "caption": "BGP route-handling pipeline"
-     }
-    ],
-    "options": [
-     {
-      "key": "A",
-      "text": "Export policy, decision process, forwarding table, import policy."
-     },
-     {
-      "key": "B",
-      "text": "Decision process, import policy, forwarding table, export policy."
-     },
-     {
-      "key": "C",
-      "text": "Import policy, forwarding table, decision process, export policy."
-     },
-     {
-      "key": "D",
-      "text": "Import policy, decision process, forwarding table, export policy."
-     }
-    ],
-    "answer": "D",
-    "why": "The router first applies its import policy, which removes the routes it will not consider. It then runs the decision process to select the best route. It installs the best route in the forwarding table. Last, it applies its export policy to decide which neighbors receive the route. If the decision process ran before the import policy, it could select a route that the policy removes."
-   },
-   {
-    "id": "m4q24",
-    "n": 24,
-    "type": "MCQ",
-    "section": "BGP Decision Process: Selecting Routes at a Router",
-    "stem": "Router X has three eBGP routes to prefix p:\nRoute 1: LocalPref 100, an AS path of 3 ASes, MED 10\nRoute 2: LocalPref 100, an AS path of 2 ASes, MED 50\nRoute 3: LocalPref 80, an AS path of 1 AS, MED 0\nWhich route does router X select?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "Route 2, since it ties Route 1 on LocalPref and has a shorter path."
-     },
-     {
-      "key": "B",
-      "text": "Route 1, since it ties Route 2 on LocalPref and has the lower MED."
-     },
-     {
-      "key": "C",
-      "text": "Routes 1 and 2, since they tie on LocalPref and X splits the traffic."
-     },
-     {
-      "key": "D",
-      "text": "Route 3, since it has the lowest LocalPref and the shortest path."
-     }
-    ],
-    "answer": "A",
-    "why": "The router first keeps the routes with the highest LocalPref. Route 3, at LocalPref 80, drops out despite its one-AS path. Routes 1 and 2 tie at LocalPref 100, and the router compares AS path length next. Route 2 wins with a path of 2 ASes against 3. MED comes later in the order and is never reached. Each later step only breaks a tie, so the router always ends with one route."
-   },
-   {
-    "id": "m4q25",
-    "n": 25,
-    "type": "MCQ",
-    "section": "BGP Decision Process: Selecting Routes at a Router",
-    "stem": "Consider AS B and its two neighbors, AS A and AS C. AS B learns routes to the same prefix from AS A and from AS C. The route from AS C has a shorter AS path than the route from AS A. AS B wants its outbound traffic to that prefix to leave through AS A.\nWhat does AS B configure to achieve this?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "A lower MED on the routes B advertises to A than on those to C."
-     },
-     {
-      "key": "B",
-      "text": "Extra copies of B's AS number on the routes B advertises to C."
-     },
-     {
-      "key": "C",
-      "text": "A higher LocalPref on the route from A than on the route from C."
-     },
-     {
-      "key": "D",
-      "text": "Lower IGP costs to the border routers that connect B to A."
-     }
-    ],
-    "answer": "C",
-    "why": "AS B sets LocalPref on the routes it learns, and BGP compares LocalPref first. A higher LocalPref on the route from AS A makes the routers of AS B send the traffic out through AS A, even though the route from AS C has a shorter AS path. MED and AS path prepending change the routes that AS B advertises to others. They affect the traffic coming into AS B, not the traffic leaving it. IGP cost is compared after AS path length, so lower IGP costs toward AS A cannot beat the shorter path from AS C."
-   },
-   {
-    "id": "m4q26",
-    "n": 26,
-    "type": "MCQ",
-    "section": "BGP Decision Process: Selecting Routes at a Router",
-    "stem": "Consider AS B, which connects to AS A by two links. One link ends at router R1 in AS B, and the other link ends at router R2 in AS B. AS A is the provider of AS B and honors the MED values that AS B sets. AS B advertises prefix p on both links, with MED 10 on the link at R1 and MED 20 on the link at R2. At AS A, the two routes to p tie on LocalPref, AS path and origin type.\nWhere does the traffic from AS A to prefix p enter AS B?",
-    "figures": [
-     {
-      "src": "img/d445d1876685.png",
-      "caption": "AS A and AS B"
-     }
-    ],
-    "options": [
-     {
-      "key": "A",
-      "text": "Through the link to whichever of R1 and R2 has the lower router ID."
-     },
-     {
-      "key": "B",
-      "text": "Through R1, since A prefers the lower MED among otherwise tied routes."
-     },
-     {
-      "key": "C",
-      "text": "Over both links, since A splits its traffic between the two routes."
-     },
-     {
-      "key": "D",
-      "text": "Through the link closer to A's sending router by A's IGP cost."
-     }
-    ],
-    "answer": "B",
-    "why": "At AS A, the two routes to p tie on LocalPref, AS path and origin type, so AS A compares their MED values next and picks the lower one. The route through R1, with MED 10, wins, and the traffic enters AS B at R1. The decision process ends with a single route, which means AS A does not split the traffic. It would compare IGP costs only if the MED values were equal, and router IDs only after that."
-   },
-   {
-    "id": "m4q27",
-    "n": 27,
-    "type": "MCQ",
-    "section": "BGP Decision Process: Selecting Routes at a Router",
-    "stem": "Consider two neighboring ASes, AS A and AS B, connected by two links. AS B advertises prefix p to AS A over both links, with a different MED value on each link.\nWhich exit choices do these MED values affect?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "B's exits toward A, since B picks which link its own traffic leaves on."
-     },
-     {
-      "key": "B",
-      "text": "A's exits toward B, since A picks which link its traffic leaves on."
-     },
-     {
-      "key": "C",
-      "text": "The exits of A's neighbors, since A passes B's MED values on with the route."
-     },
-     {
-      "key": "D",
-      "text": "A's exits toward other ASes, since A compares B's MED with their routes."
-     }
-    ],
-    "answer": "B",
-    "why": "Without MED, AS A sends traffic to AS B over whichever link is cheapest for AS A. MED lets AS B ask AS A to use a different link, but AS A makes the choice, over its own links toward AS B. In effect, MED shapes the traffic that enters AS B. AS A does not pass the MED on to other ASes, and it compares MED values only between routes from the same neighbor AS. AS B chooses its own exits toward AS A with LocalPref."
-   },
-   {
-    "id": "m4q28",
-    "n": 28,
-    "type": "MCQ",
-    "section": "BGP Decision Process: Selecting Routes at a Router",
-    "stem": "Consider AS B. Border routers R1 and R2 of AS B connect to AS A. The routers of AS B run a full mesh of iBGP sessions. Border routers R1 and R2 both hold routes to prefix p, and no other border router of AS B holds one. The two routes tie on LocalPref, AS path, origin type and MED. Internal router ra reaches R1 at IGP cost 5 and R2 at IGP cost 20. Internal router rc reaches R1 at IGP cost 30 and R2 at IGP cost 10. Through which border router does each internal router send its traffic to p?",
-    "figures": [
-     {
-      "src": "img/5d562aa44508.png",
-      "caption": "IGP costs in AS B"
-     }
-    ],
-    "options": [
-     {
-      "key": "A",
-      "text": "Both ra and rc exit at R2, which has the lower total IGP cost."
-     },
-     {
-      "key": "B",
-      "text": "ra and rc alternate between R1 and R2 to balance the traffic load."
-     },
-     {
-      "key": "C",
-      "text": "ra exits at R1 and rc exits at R2, each by its own lowest IGP cost."
-     },
-     {
-      "key": "D",
-      "text": "ra and rc both exit at the border router with the lower traffic load."
-     }
-    ],
-    "answer": "C",
-    "why": "The two routes tie on every attribute compared before IGP cost, and each internal router picks the border router that is cheapest for it to reach. For ra, R1 costs 5 and R2 costs 20, and ra sends its traffic through R1. For rc, R1 costs 30 and R2 costs 10, and rc sends its traffic through R2. This is how two routers in the same AS end up using different exits for the same prefix. The decision process does not add the costs of different routers, and it does not look at traffic load. It picks one route for each router and does not switch between exits."
-   },
-   {
-    "id": "m4q29",
-    "n": 29,
-    "type": "MCQ",
-    "section": "BGP Decision Process: Selecting Routes at a Router",
-    "stem": "Consider AS X and its neighbors. AS C is a customer of AS X. AS Y is a peer of AS X. AS P is a provider of AS X. Each of the three neighbors advertises a route to prefix p to AS X. The route from AS P has the shortest AS path of the three. AS X sets LocalPref according to its business relationship with each neighbor. Which LocalPref values does AS X assign to the three routes?",
-    "figures": [
-     {
-      "src": "img/1b571645dc76.jpeg",
-      "caption": "AS X and its neighbors"
-     }
-    ],
-    "options": [
-     {
-      "key": "A",
-      "text": "Customer C 95, peer Y 85, provider P 75"
-     },
-     {
-      "key": "B",
-      "text": "Customer C 75, peer Y 85, provider P 95"
-     },
-     {
-      "key": "C",
-      "text": "Customer C 95, peer Y 75, provider P 85"
-     },
-     {
-      "key": "D",
-      "text": "Customer C 85, peer Y 95, provider P 75"
-     }
-    ],
-    "answer": "A",
-    "why": "AS X prefers the route with the highest LocalPref. Traffic sent to a customer earns AS X money, traffic sent to a peer is usually free, and traffic sent to a provider costs AS X money. The customer route gets the highest value, the peer route the middle value, and the provider route the lowest. Because LocalPref is compared before AS path length, AS X uses the customer route even though the route from the provider is shorter."
-   },
-   {
-    "id": "m4q30",
-    "n": 30,
-    "type": "MCQ",
-    "section": "Challenges with BGP: Scalability and Misconfigurations",
-    "stem": "Consider AS X, a small AS with two providers, P1 and P2. AS X misconfigures its export policy and advertises to P2 all the routes that it learns from P1. P2 does not filter the leaked routes. P2 treats the leaked routes as customer routes. P2 has also learned routes to the same prefixes from its peers and providers. Many of the leaked routes have longer AS paths than these peer and provider routes. What is the result of this misconfiguration?",
-    "figures": [
-     {
-      "src": "img/766380f29f60.png",
-      "caption": "AS X, P1 and P2"
-     }
-    ],
-    "options": [
-     {
-      "key": "A",
-      "text": "P2 ignores the leaked routes, since their AS paths are longer."
-     },
-     {
-      "key": "B",
-      "text": "P2 sends traffic for those prefixes to X, which X must carry to P1."
-     },
-     {
-      "key": "C",
-      "text": "P2 rejects the leaked routes, since BGP checks who owns each prefix."
-     },
-     {
-      "key": "D",
-      "text": "P2 keeps the leaked routes as backups, below its peer routes."
-     }
-    ],
-    "answer": "B",
-    "why": "P2 treats the leaked routes as customer routes and gives them its highest LocalPref. LocalPref is compared before AS path length, so the leaked routes win despite their longer AS paths, and P2 does not hold them as backups. P2 then sends its traffic for those prefixes to AS X, which must pay P1 to carry it and earns nothing from it. BGP has no check on prefix ownership that could stop the leaked routes."
-   },
-   {
-    "id": "m4q31",
-    "n": 31,
-    "type": "TF",
-    "section": "Challenges with BGP: Scalability and Misconfigurations",
-    "stem": "AS 64500 owns prefix 203.0.113.0/24 and originates it. AS 64511 has no right to this prefix. AS 64511 starts to announce prefix 203.0.113.0/24 to its BGP neighbors.\nThe neighbors of AS 64511 can tell from the BGP messages alone that AS 64511 does not own the prefix.",
-    "figures": [],
-    "options": [
-     {
-      "key": "True",
-      "text": "True"
-     },
-     {
-      "key": "False",
-      "text": "False"
-     }
-    ],
-    "answer": "False",
-    "why": "BGP has no way to verify which AS owns a prefix, and any BGP router can announce a route for any prefix. The neighbors of AS 64511 therefore cannot tell from the BGP messages that AS 64511 does not own 203.0.113.0/24. The same gap let the false route spread in the 2008 YouTube incident, where the upstream provider did not check the announcement against the prefixes its customer owned."
-   },
-   {
-    "id": "m4q32",
-    "n": 32,
-    "type": "TF",
-    "section": "Challenges with BGP: Scalability and Misconfigurations",
-    "stem": "A router has learned a route to prefix 198.51.100.0/22. The router then learns a route to prefix 198.51.100.0/24 from a different neighbor. Both routes are now in the forwarding table of the router. For a packet sent to 198.51.100.7, the router uses the route to 198.51.100.0/24.",
-    "figures": [],
-    "options": [
-     {
-      "key": "True",
-      "text": "True"
-     },
-     {
-      "key": "False",
-      "text": "False"
-     }
-    ],
-    "answer": "True",
-    "why": "The address 198.51.100.7 matches both prefixes. When an address matches several prefixes, the router uses the most specific one, the longest prefix. The /24 prefix is more specific than the /22 prefix, so the router uses the route to 198.51.100.0/24."
-   },
-   {
-    "id": "m4q33",
-    "n": 33,
-    "type": "MCQ",
-    "section": "Peering at IXPs",
-    "stem": "Consider an IXP. Several ASes are members of the IXP. Each member connects its border router to a port at the IXP. The members exchange traffic with each other through the IXP.\nHow does the IXP handle the traffic between its members?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "It carries the traffic as a transit provider and charges by volume."
-     },
-     {
-      "key": "B",
-      "text": "It passes the traffic through its route server, along with the routes."
-     },
-     {
-      "key": "C",
-      "text": "It routes each IP packet at layer 3, choosing the best path between the members."
-     },
-     {
-      "key": "D",
-      "text": "It switches layer 2 frames, and the members' routers make the routing decisions."
-     }
-    ],
-    "answer": "D",
-    "why": "An IXP works at layer 2. Its switching fabric forwards frames from the router of one member to the router of another, and the routers of the members make all the routing decisions. The route server handles routing information only, and the data packets cross the switching fabric directly. The IXP is not a transit provider, and it typically does not charge for the volume of traffic exchanged."
-   },
-   {
-    "id": "m4q34",
-    "n": 34,
-    "type": "TF",
-    "section": "Peering at IXPs",
-    "stem": "Consider two ISPs that peer publicly at an IXP. The two ISPs exchange a large volume of traffic over the public peering link.\nThe IXP charges each ISP for the volume of traffic that the two ISPs exchange.",
-    "figures": [],
-    "options": [
-     {
-      "key": "True",
-      "text": "True"
-     },
-     {
-      "key": "False",
-      "text": "False"
-     }
-    ],
-    "answer": "False",
-    "why": "IXPs typically do not charge for the volume of traffic exchanged over a public peering link. Each ISP pays for its circuit to the IXP, a monthly charge for its port, and possibly a yearly membership fee."
-   },
-   {
-    "id": "m4q35",
-    "n": 35,
-    "type": "TF",
-    "section": "Peering at IXPs: How Does a Route Server Work?",
-    "stem": "AS A and AS B are members of an IXP. AS A and AS B peer multi-laterally through the route server of the IXP. AS A and AS B do not have a separate bilateral BGP session. AS A sends data packets to a host in the network of AS B.\nThe data packets pass through the route server on their way to AS B.",
-    "figures": [],
-    "options": [
-     {
-      "key": "True",
-      "text": "True"
-     },
-     {
-      "key": "False",
-      "text": "False"
-     }
-    ],
-    "answer": "False",
-    "why": "Only routing information passes through the route server. The data packets of AS A cross the IXP's switching fabric directly to the router of AS B."
-   },
-   {
-    "id": "m4q36",
-    "n": 36,
-    "type": "MCQ",
-    "section": "Peering at IXPs: How Does a Route Server Work?",
-    "stem": "An IXP has 400 members. Of these members, 250 use the route server of the IXP. AS M is one of the 250 route server users. AS M peers multi-laterally through the route server and has no bilateral BGP sessions. How many BGP sessions does AS M maintain at the IXP?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "1"
-     },
-     {
-      "key": "B",
-      "text": "0"
-     },
-     {
-      "key": "C",
-      "text": "399"
-     },
-     {
-      "key": "D",
-      "text": "249"
-     }
-    ],
-    "answer": "A",
-    "why": "AS M needs a single BGP session, the one to the route server. Through it, AS M peers with every other member that also uses the route server, without a separate session to each of the other 249 users. AS M has no session with the IXP switch, and none with the 150 members that do not use the route server."
-   },
-   {
-    "id": "m4q37",
-    "n": 37,
-    "type": "MCQ",
-    "section": "Peering at IXPs: How Does a Route Server Work?",
-    "stem": "AS X is a member of an IXP. AS X announces prefix p to the route server of the IXP. The route server builds its import filters from a route registry. The route registry does not list p as a prefix that AS X may advertise. AS Z is another member of the IXP and also uses the route server.\nWhat happens to the announcement of prefix p?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "The import filter drops p, so p never reaches the master RIB."
-     },
-     {
-      "key": "B",
-      "text": "The route server advertises p, but blocks data sent toward p."
-     },
-     {
-      "key": "C",
-      "text": "p enters the master RIB, and an export filter keeps it from Z."
-     },
-     {
-      "key": "D",
-      "text": "The route server advertises p to Z, since X's export filter allows it."
-     }
-    ],
-    "answer": "A",
-    "why": "The route server places p in the RIB of AS X and applies the import filter for that RIB, which checks whether AS X may advertise p. That filter is built from the route registry, and the registry does not list p for AS X. The filter drops p, so p never reaches the master RIB and no member receives it. Export filters act only on routes that pass the import filter. The route server handles routes, not data packets, and has no traffic to block."
-   },
-   {
-    "id": "m4q38",
-    "n": 38,
-    "type": "MCQ",
-    "section": "Peering at IXPs: How Does a Route Server Work?",
-    "stem": "AS X, AS Y and AS Z are members of an IXP. All three use the route server of the IXP. The route server keeps a separate routing table (RIB) for each member.\nAS X and AS Y both advertise a route to prefix p to the route server. The route from AS X has a shorter AS path than the route from AS Y. AS X has set an export filter so that the route server does not pass the routes of AS X to AS Z.\nWhat does AS Z receive from the route server for prefix p?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "Both routes, so that the router of AS Z can run the best path selection process."
-     },
-     {
-      "key": "B",
-      "text": "No route, because the route from AS X, which has the shorter AS path, is blocked for AS Z."
-     },
-     {
-      "key": "C",
-      "text": "The route from AS X, because export filters apply only to bilateral peers."
-     },
-     {
-      "key": "D",
-      "text": "The route from AS Y, because no filter blocks that advertisement."
-     }
-    ],
-    "answer": "D",
-    "why": "The route server keeps a separate RIB for each member and picks the best route for each member separately. The export filter of AS X keeps the route from AS X away from AS Z. For AS Z, the only route to p is the route from AS Y, so the route server sends that route to AS Z. AS Z would receive no route only if the route server picked one best route for all members. That failure is called the hidden path problem."
-   },
-   {
-    "id": "m4q39",
-    "n": 39,
-    "type": "MCQ",
-    "section": "Peering at IXPs: How Does a Route Server Work?",
-    "stem": "AS C, a content provider, is a member of a large IXP which runs a route server. Most of the traffic of AS C is exchanged with five other members of the IXP. AS C wants to use MED and AS path prepending to steer this traffic.\nHow should AS C set up its peering at the IXP?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "Peer with every member, including the five, only through the route server."
-     },
-     {
-      "key": "B",
-      "text": "Peer bilaterally with every member, and stop using the route server."
-     },
-     {
-      "key": "C",
-      "text": "Peer with the five through the route server, and bilaterally with the rest."
-     },
-     {
-      "key": "D",
-      "text": "Peer bilaterally with the five, and through the route server with the rest."
-     }
-    ],
-    "answer": "D",
-    "why": "A route server does not support AS path prepending, MED or scoped advertisements. AS C needs bilateral sessions with the five members to steer its traffic with these attributes. Peering with the five through the route server would leave AS C unable to steer most of its traffic. Members commonly do both, with bilateral sessions to their most important peers and the route server for everyone else. If a bilateral session goes down, the route server session serves as a backup."
-   }
-  ]
- },
- {
-  "n": 5,
-  "title": "Router Design and Algorithms (Part 1)",
-  "questions": [
-   {
-    "id": "m5q1",
-    "n": 1,
-    "type": "MCQ",
-    "section": "What's Inside a Router?",
-    "stem": "A router's functionalities are divided between two planes: the data plane and the control plane. Which functionalities is each plane responsible for?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "The data plane runs the routing protocols; the control plane moves each packet from its input link to its output link."
-     },
-     {
-      "key": "B",
-      "text": "The data plane moves each packet to the correct output link; the control plane computes the forwarding table."
-     },
-     {
-      "key": "C",
-      "text": "The data plane forwards the data packets sent by the hosts; the control plane forwards the BGP packets sent by the routers."
-     },
-     {
-      "key": "D",
-      "text": "The data plane queues packets at the output ports; the control plane selects which queued packet is sent next."
-     }
-    ],
-    "answer": "B",
-    "why": "The data plane forwards packets. It moves each arriving packet to the right output link. The control plane runs the routing protocols, such as OSPF and BGP, and computes the forwarding table. Queuing packets and choosing the next one to send are data plane work. The control plane does not forward BGP messages. It reads the BGP messages sent to the router. The data plane forwards every packet that passes through the router, whoever sent it."
-   },
-   {
-    "id": "m5q2",
-    "n": 2,
-    "type": "MCQ",
-    "section": "What's Inside a Router?",
-    "stem": "Consider a high-speed router. The router has a routing processor, several line cards and a switching fabric. Each line card has input ports and output ports. The switching fabric connects the input ports to the output ports.\nWhich parts of the router run the control plane, and which parts run the data plane?",
-    "figures": [
-     {
-      "src": "img/2756aa9eeb18.png",
-      "caption": "Inside a router"
-     }
-    ],
-    "options": [
-     {
-      "key": "A",
-      "text": "The routing processor runs the control plane; the line cards and the fabric run the data plane."
-     },
-     {
-      "key": "B",
-      "text": "The line cards run the control plane, since each holds a table; the processor runs the data plane."
-     },
-     {
-      "key": "C",
-      "text": "The routing processor runs both planes: it looks up each packet and then sets up the fabric."
-     },
-     {
-      "key": "D",
-      "text": "The line cards run both planes: each line card computes its own table and forwards packets."
-     }
-    ],
-    "answer": "A",
-    "why": "The routing processor runs the control plane in software. It runs the routing protocols and computes the forwarding table. The line cards and the fabric run the data plane in hardware. Each line card looks up each packet in its own copy of the table, and the fabric carries the packet to its output port. A line card holds a copy of the table but does not compute it. Sending every packet to the routing processor would overload it."
-   },
-   {
-    "id": "m5q3",
-    "n": 3,
-    "type": "TF",
-    "section": "What's Inside a Router?",
-    "stem": "A high-speed router has a routing processor and several line cards. The routing processor runs the routing protocols and computes the forwarding table.\nFor each arriving data packet, the input port asks the routing processor which output port to use.",
-    "figures": [],
-    "options": [
-     {
-      "key": "True",
-      "text": "True"
-     },
-     {
-      "key": "False",
-      "text": "False"
-     }
-    ],
-    "answer": "False",
-    "why": "Each line card holds its own copy of the forwarding table. So the input port finds the output port by itself. The routing processor is not asked about individual data packets."
-   },
-   {
-    "id": "m5q4",
+    "id": "m9q4",
     "n": 4,
     "type": "TF",
-    "section": "What's Inside a Router?",
-    "stem": "Two packets arrive at a router on two different input ports. The switching fabric carries both packets to the same output port. The outgoing link of that output port is busy sending a third packet. The output port places the two packets in its queue.\nThe output port decides which of the queued packets goes out on the link next.",
+    "section": "DNS Abuse",
+    "stem": "A scam site uses a fast-flux service network. A victim looks up the site's name and connects to the returned address, which belongs to a compromised home machine. After the TTL of that answer expires, the victim looks up the name again and connects to a different home machine.\nBoth home machines relay the victim's requests to the same server, which hosts the scam's content.",
     "figures": [],
     "options": [
      {
@@ -4480,436 +1288,318 @@ window.MODULES = [
      }
     ],
     "answer": "True",
-    "why": "Choosing which queued packet goes out next is called output scheduling. The output port does it. It can use first-come first-served, or weighted fair queuing."
+    "why": "Flux agents are compromised home machines that relay requests to the mothership, which hosts the content. Rotating the agents changes the address the victim reaches, not where the content is hosted."
    },
    {
-    "id": "m5q5",
+    "id": "m9q5",
     "n": 5,
     "type": "MCQ",
-    "section": "What's Inside a Router?",
-    "stem": "A link attached to a router fails. The router then performs four operations, in this order.\n1. The OSPF process on the router builds a new link-state advertisement and sends it to the neighbors of the router. 2. The OSPF process computes new shortest paths to every destination. 3. The routing processor installs the new forwarding table on each line card. 4. An input port looks up the destination of the next arriving packet in the new forwarding table.\nWhich operations are control plane operations?",
+    "section": "DNS Abuse",
+    "stem": "A scam domain is hosted on a fast-flux service network. Its flux agents are compromised machines that relay requests for the domain. The domain's A records have a low TTL. Each time the TTL expires, a new lookup returns the addresses of a different set of flux agents.\nHow does this change of addresses help the attacker?",
     "figures": [],
     "options": [
      {
       "key": "A",
-      "text": "Operations 1 and 2."
+      "text": "Each new set of agents comes with a new domain name, so blocklists of the old name stop matching"
      },
      {
       "key": "B",
-      "text": "Operations 2 and 3."
+      "text": "The new agents come from a bulletproof network, since its operator ignores takedown requests"
      },
      {
       "key": "C",
-      "text": "Operations 1, 2 and 3."
+      "text": "Blocking the agents from earlier lookups leaves the site up, since later lookups return others"
      },
      {
       "key": "D",
-      "text": "Operations 1, 2, 3 and 4."
+      "text": "The agents sit in one autonomous system, so the traffic resembles content distribution network traffic"
      }
     ],
     "answer": "C",
-    "why": "Operations 1, 2 and 3 are control plane work. The OSPF process builds and sends the link-state advertisement and computes the new paths. The routing processor then installs the new forwarding table on each line card. The output ports only carry the advertisement out. Operation 4 is data plane work. The input port uses the table to forward a packet."
+    "why": "Each lookup returns agents from a large pool, so blocking the agents seen in earlier lookups leaves the site reachable."
    },
    {
-    "id": "m5q6",
+    "id": "m9q6",
     "n": 6,
     "type": "MCQ",
-    "section": "What's Inside a Router?",
-    "stem": "Consider a high-speed router. Each line card of the router holds a copy of the forwarding table. The router has no backup routes. The routing processor of the router crashes, and it takes 30 seconds to restart. The line cards and the switching fabric keep running. The neighbors of the router do not notice the restart. Ten seconds after the crash, one of the output links of the router fails.\nWhat happens to the packets that arrive at the router while the routing processor restarts?",
-    "figures": [
-     {
-      "src": "img/1923e34927af.jpeg",
-      "caption": "Inside a router, control plane and data plane"
-     }
-    ],
+    "section": "DNS Abuse",
+    "stem": "A detection algorithm classifies domains that return several addresses per lookup. Each such domain is either a fast-flux domain or a Content Distribution Network (CDN) domain.\nWhich measurement best tells the two kinds of domain apart?",
+    "figures": [],
     "options": [
      {
       "key": "A",
-      "text": "The line cards forward them with the old table copies; packets sent to the failed link are lost."
+      "text": "The number of distinct autonomous systems that the returned addresses belong to"
      },
      {
       "key": "B",
-      "text": "The line cards drop them, because no routing processor is running to choose their output ports."
+      "text": "The number of name server records returned for the domain across all lookups"
      },
      {
       "key": "C",
-      "text": "The line cards keep them in the input queues until the routing processor restarts and updates the table."
+      "text": "The time since the domain was first registered with a domain registrar"
      },
      {
       "key": "D",
-      "text": "The line cards forward them with the old table copies and compute a new table when the link fails."
+      "text": "The TTL of the A records returned for the domain across repeated lookups"
      }
     ],
     "answer": "A",
-    "why": "Each line card forwards packets with its own copy of the forwarding table. So forwarding goes on while the routing processor restarts. Packets are not dropped or held back just because the processor is down. After the link fails, only the routing processor can compute a new table. The line cards cannot. So the copies are not updated until the restart ends, and packets sent to the failed link are lost."
+    "why": "Flux agents are compromised hosts scattered across many autonomous systems, while CDNs tend to answer from one. Both use low TTLs."
    },
    {
-    "id": "m5q7",
+    "id": "m9q7",
     "n": 7,
-    "type": "MCQ",
-    "section": "What's Inside a Router?",
-    "stem": "Consider a high-speed router that runs OSPF with its neighbors. Each line card of the router has input ports and output ports. A network operator powers off all the line cards of the router for maintenance. The routing processor stays up.\nHow does powering off the line cards affect the control plane of the router?",
-    "figures": [
-     {
-      "src": "img/1923e34927af.jpeg",
-      "caption": "Inside a router, control plane and data plane"
-     }
-    ],
+    "type": "TF",
+    "section": "How to Infer Network Reputation: Evidence of Abuse",
+    "stem": "Finding Rogue Networks (FIRE) gives each autonomous system a score from the malicious addresses that its data sources report. Over several months, these sources report phishing pages in two networks, P and Q. P and Q announce the same number of address blocks. Each phishing page has its own IP address.\nIn network P, 50 phishing pages appear on free web space, and P's operators remove each page within two days.\nIn network Q, 50 phishing pages appear, and each page stays online for the whole period.\nFIRE assigns network Q a higher score than network P.",
+    "figures": [],
     "options": [
      {
-      "key": "A",
-      "text": "The control plane keeps working, because the routing processor is separate from the data plane."
+      "key": "True",
+      "text": "True"
      },
      {
-      "key": "B",
-      "text": "The routing processor can no longer exchange OSPF messages, since they pass through the ports."
-     },
-     {
-      "key": "C",
-      "text": "The routing processor stops running OSPF, because the OSPF process runs on the line cards."
-     },
-     {
-      "key": "D",
-      "text": "The routing processor keeps its routes current, since OSPF messages reach it over a separate bus."
+      "key": "False",
+      "text": "False"
      }
     ],
-    "answer": "B",
-    "why": "OSPF messages from a neighbor arrive at an input port, which passes them to the routing processor. Messages from the routing processor leave through an output port. With the line cards off, the router has no working ports, so the routing processor cannot exchange messages with its neighbors. OSPF runs on the routing processor and keeps running. The separate bus connects the routing processor to the line cards. With the line cards off, the bus has nothing to connect to."
+    "answer": "True",
+    "why": "FIRE drops short-lived entries, since legitimate networks remove abuse within days. Q's long-lived pages count toward Q's score, and P's pages are dropped."
    },
    {
-    "id": "m5q8",
+    "id": "m9q8",
     "n": 8,
     "type": "MCQ",
-    "section": "What's Inside a Router?",
-    "stem": "An operator runs OSPF on all the routers in its network. The operator plans to migrate the control plane functions of every router to a remote controller.\nAfter the migration, which operation does each router still perform itself?",
+    "section": "How to Infer Network Reputation: Evidence of Abuse",
+    "stem": "Finding Rogue Networks (FIRE) gives each autonomous system a score, called its malscore, from the malicious addresses that its data sources report. Over one year, two networks host malicious servers that stay online for the whole year:\n1. Provider L is a large ISP. It announces 2,000 address blocks and hosts 40 of these servers.\n2. Provider S is a small hosting company. It announces 10 address blocks and hosts 10 of these servers.\nWhich provider does FIRE score as more likely to be a rogue network, and why?",
     "figures": [],
     "options": [
      {
       "key": "A",
-      "text": "The router runs OSPF with its neighbors to keep its own link-state database current."
+      "text": "Provider L, since it hosts four times as many malicious servers as Provider S hosts."
      },
      {
       "key": "B",
-      "text": "The router computes its own forwarding table, and the controller only collects copies of it."
+      "text": "Provider S, since FIRE scales the count by network size, so the score reflects concentration."
      },
      {
       "key": "C",
-      "text": "The router asks the controller for the output port of each packet that arrives."
+      "text": "Neither, since FIRE scores networks only by how long their malicious servers stay online."
      },
      {
       "key": "D",
-      "text": "The router looks up each arriving packet in its local forwarding table and forwards it."
-     }
-    ],
-    "answer": "D",
-    "why": "Forwarding is data plane work, so it stays at the router. Each router looks up each arriving packet in its local table. Computing routes and forwarding tables is control plane work, so it moves to the controller. The routers stop running OSPF. The controller computes the table of each router and installs it there. The router forwards each packet itself. Asking the controller about each packet would add delay to every packet."
-   },
-   {
-    "id": "m5q9",
-    "n": 9,
-    "type": "MCQ",
-    "section": "Router Architecture",
-    "stem": "A router performs the following five tasks.\n1. The router looks up the destination address of each packet in its forwarding table. 2. The router sends an ICMP error message to the source when the TTL of a packet has run out. 3. The switching fabric carries each packet from its input port to its output port. 4. The router runs OSPF to build its routing table. 5. The output port decides which queued packet goes out on the link next.\nWhich three tasks add to the delay of every packet that crosses the router?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "Tasks 1, 2 and 3."
-     },
-     {
-      "key": "B",
-      "text": "Tasks 1, 3 and 5."
-     },
-     {
-      "key": "C",
-      "text": "Tasks 1, 3 and 4."
-     },
-     {
-      "key": "D",
-      "text": "Tasks 2, 3 and 5."
+      "text": "Provider S, since FIRE flags any network whose malicious servers stay online over ten days."
      }
     ],
     "answer": "B",
-    "why": "Tasks 1, 3 and 5 happen for every packet: the lookup, the trip across the fabric, and output scheduling. Each one adds to the delay of every packet. Task 2 happens only for the rare packet whose TTL has run out. Task 4, OSPF, builds the routing table in the background. It does not handle each packet."
+    "why": "FIRE scales each network's count by its size, measured in announced address blocks, so the score reflects concentration. S has 10 servers in 10 blocks; L has only 40 in 2,000."
    },
    {
-    "id": "m5q10",
+    "id": "m9q9",
+    "n": 9,
+    "type": "TF",
+    "section": "How to Infer Network Reputation: Evidence of Abuse",
+    "stem": "Finding Rogue Networks (FIRE) gives each autonomous system a score, called its malscore. A new hosting company starts serving phishing pages and botnet command and control servers this week. None of its addresses has appeared on any blacklist yet.\nFIRE already gives this company a high malscore.",
+    "figures": [],
+    "options": [
+     {
+      "key": "True",
+      "text": "True"
+     },
+     {
+      "key": "False",
+      "text": "False"
+     }
+    ],
+    "answer": "False",
+    "why": "FIRE works from blacklist reports, so it flags a network only after its addresses appear there, when the abuse has already happened."
+   },
+   {
+    "id": "m9q10",
     "n": 10,
     "type": "MCQ",
-    "section": "Different Types of Switching",
-    "stem": "Consider an early router that switches packets via memory. The input ports and output ports work as I/O devices controlled by the routing processor. The memory of the routing processor supports at most B packet reads or packet writes per second.\nWhat limit does the memory place on the forwarding throughput of the router?",
-    "figures": [
-     {
-      "src": "img/9b6029203e80.jpeg",
-      "caption": "Switching via memory"
-     }
-    ],
+    "section": "How to Infer Network Reputation: Interconnection Patterns",
+    "stem": "ASwatch is a reputation system that scores each autonomous system from its routing behavior in BGP. An autonomous system changes its upstream providers several times within a few months.\nHow does ASwatch treat this rewiring activity?",
+    "figures": [],
     "options": [
      {
       "key": "A",
-      "text": "It stays below B/2 packets per second, since each packet is written in and then read out."
+      "text": "As a sign of a legitimate network, since a provider would refuse a customer known to be bad"
      },
      {
       "key": "B",
-      "text": "It can reach B packets per second, since each packet needs one memory operation to cross."
+      "text": "As a routine administrative change, which ASwatch filters out before computing any features"
      },
      {
       "key": "C",
-      "text": "It can reach 2B packets per second, since one packet's write can overlap another's read."
+      "text": "As a sign of a criminal network, since providers repeatedly disconnect such networks"
      },
      {
       "key": "D",
-      "text": "It stays below B/N packets per second for N ports, since the ports take turns on the memory."
+      "text": "As a sign that the network is under attack and is moving away from its current provider"
      }
     ],
-    "answer": "A",
-    "why": "Each packet is written into memory and then read out. That is two memory operations per packet. The memory does one operation at a time, so the router moves fewer than B/2 packets per second. A write cannot overlap a read. The number of ports does not change the limit."
+    "answer": "C",
+    "why": "Providers disconnect abusive customers, so frequent provider changes mark a likely criminal network."
    },
    {
-    "id": "m5q11",
+    "id": "m9q11",
     "n": 11,
     "type": "MCQ",
-    "section": "Different Types of Switching",
-    "stem": "Consider a router that switches packets via a bus. When an input port receives a packet, the input port adds an internal header that designates the output port. The input port then sends the packet onto the bus. Packets arrive at several input ports at the same time.\nWhat limits the forwarding rate of the router?",
-    "figures": [
-     {
-      "src": "img/1d2a9d2526ee.jpeg",
-      "caption": "Switching via shared bus"
-     }
-    ],
-    "options": [
-     {
-      "key": "A",
-      "text": "The routing processor, since each packet raises an interrupt and is copied through its memory."
-     },
-     {
-      "key": "B",
-      "text": "The bus, since it carries one packet at a time and its speed caps the speed of the router."
-     },
-     {
-      "key": "C",
-      "text": "The output ports, since each output port receives the packet and has to process it."
-     },
-     {
-      "key": "D",
-      "text": "The internal header, since the designated output port must strip it from every packet."
-     }
-    ],
-    "answer": "B",
-    "why": "The bus carries one packet at a time, so the speed of the bus limits the router. The routing processor is not on the path. Every output port sees the packet, but only the chosen port keeps it and removes the internal header. That small step does not limit the rate."
-   },
-   {
-    "id": "m5q12",
-    "n": 12,
-    "type": "MCQ",
-    "section": "Different Types of Switching",
-    "stem": "A router uses a crossbar switch to connect N input ports to N output ports. The switching fabric closes a crosspoint to connect an input port to an output port.\nHow many buses does the crossbar switch need?",
+    "section": "How to Infer Network Reputation: Interconnection Patterns",
+    "stem": "ASwatch is a reputation system that scores each autonomous system from its routing behavior in BGP. It has finished its training phase. In the operational phase, it computes features for an unknown network and scores them with the trained model.\nWhen does ASwatch identify that network as malicious?",
     "figures": [],
     "options": [
      {
       "key": "A",
-      "text": "N^2 buses: one bus for each crosspoint, so that each input can reach each output at once."
+      "text": "When the network receives a low reputation score on any single day"
      },
      {
       "key": "B",
-      "text": "N buses: each port's bus carries its input traffic in and its output traffic back out."
+      "text": "When enough of the network's addresses have appeared on public blacklists"
      },
      {
       "key": "C",
-      "text": "2N buses: N horizontal input buses and N vertical output buses that meet at crosspoints."
+      "text": "When the network changes its upstream provider at least once in a month"
      },
      {
       "key": "D",
-      "text": "N + 1 buses: one horizontal bus per input, plus one shared bus that the outputs listen to."
+      "text": "When the network receives a low reputation score for several days in a row"
      }
     ],
-    "answer": "C",
-    "why": "Each input port has a horizontal bus, and each output port has a vertical bus. That makes 2N buses. They cross at N^2 crosspoints, and a crosspoint is not a bus. N buses are too few, because inputs and outputs need separate buses. No output bus is shared, so the count is not N + 1."
+    "answer": "D",
+    "why": "A network is flagged after several consecutive days of low reputation scores, not after one."
    },
    {
-    "id": "m5q13",
+    "id": "m9q12",
+    "n": 12,
+    "type": "TF",
+    "section": "How to Infer Network Reputation: Interconnection Patterns",
+    "stem": "ASwatch is a reputation system that scores each autonomous system from its routing behavior in BGP. It has finished its training phase. Network X is a bulletproof network. Over recent months, X has changed its upstream providers many times. None of X's addresses has yet appeared on a public blacklist.\nASwatch can identify X as malicious before any of its addresses appear on a blacklist.",
+    "figures": [],
+    "options": [
+     {
+      "key": "True",
+      "text": "True"
+     },
+     {
+      "key": "False",
+      "text": "False"
+     }
+    ],
+    "answer": "True",
+    "why": "Rewiring shows in BGP before addresses reach blacklists, so ASwatch flags such networks early."
+   },
+   {
+    "id": "m9q13",
     "n": 13,
     "type": "MCQ",
-    "section": "Different Types of Switching",
-    "stem": "Consider a router that uses a crossbar switch with input ports A, B and C and output ports X, Y and Z. No other transfers are in progress. Input port A has a packet for output port Z. Input port C has a packet for output port X.\nCan the two packets cross the switching fabric at the same time?",
-    "figures": [
-     {
-      "src": "img/fa2389f49f70.png",
-      "caption": "Crossbar switch"
-     }
-    ],
+    "section": "How to Infer Network Reputation: Likelihood of Breach",
+    "stem": "A machine learning classifier forecasts which organizations will suffer a security incident, using only features observed from outside each organization. It watches two organizations for a year. Both organizations show the same mismanagement symptoms. Organization X had 400 of its addresses listed on blacklists. Each of those addresses was cleaned up within a day, and none was listed again. Organization Y had 20 of its addresses listed on blacklists. Each of those addresses stayed listed for weeks. The same addresses were listed again after each cleanup.\nWhich organization does the classifier rate as more likely to suffer a security incident, and why?",
+    "figures": [],
     "options": [
      {
       "key": "A",
-      "text": "No, because a crossbar carries one packet at a time when several inputs are active."
+      "text": "Organization X, since 400 listed addresses show far more malicious activity than 20 do"
      },
      {
       "key": "B",
-      "text": "No, because the A-to-Z path crosses the C-to-X path, and the crossing blocks one of the transfers."
+      "text": "Organization Y, since its long and repeated listings show slow cleanup by its operators"
      },
      {
       "key": "C",
-      "text": "Yes, provided the fabric runs twice as fast as the links, since two packets cross it."
+      "text": "Organization Y, since its long and repeated listings show that attackers target it harder"
      },
      {
       "key": "D",
-      "text": "Yes, because the two transfers use different input buses and different output buses."
+      "text": "Neither, since both show the same mismanagement symptoms, so both receive the same rating"
      }
     ],
-    "answer": "D",
-    "why": "The fabric closes two crosspoints, A to Z and C to X. The two transfers use different buses, so both packets cross at once. Buses that cross do not block each other unless their crosspoint is closed. The fabric does not need to run faster."
+    "answer": "B",
+    "why": "Long and repeated listings show slow cleanup, a property of the organization that predicts breaches better than volume."
    },
    {
-    "id": "m5q14",
+    "id": "m9q14",
     "n": 14,
     "type": "MCQ",
-    "section": "The Challenges Routers Face",
-    "stem": "Consider a router that uses a crossbar switch with input ports A, B and C and output ports X, Y and Z. Packets wait in input queues and are served first-come first-served. The packet at the head of the input queue of port A is destined for output port Y. The packet at the head of the input queue of port B is also destined for output port Y. Other packets wait behind the head of each input queue.\nWhat happens when both packets try to cross the switching fabric at the same time?",
-    "figures": [
-     {
-      "src": "img/c805f04b1e64.png",
-      "caption": "Crossbar with input queues"
-     }
-    ],
-    "options": [
-     {
-      "key": "A",
-      "text": "One transfer goes ahead; the other packet waits in its input queue and blocks packets behind it."
-     },
-     {
-      "key": "B",
-      "text": "Both go ahead, since the output bus interleaves the bits of the two packets in the same interval."
-     },
-     {
-      "key": "C",
-      "text": "The fabric sends one packet to a free output port instead, and that port forwards it onward."
-     },
-     {
-      "key": "D",
-      "text": "The fabric drops one of the two packets, since a crossbar has no place to hold the one that loses."
-     }
-    ],
-    "answer": "A",
-    "why": "Output Y takes one packet at a time, so one transfer waits. The waiting packet stays at the head of its input queue. The packets behind it wait too, even if their outputs are free. This is head-of-line blocking. The fabric does not mix the bits of two packets, send a packet to another output, or drop the waiting packet."
-   },
-   {
-    "id": "m5q15",
-    "n": 15,
-    "type": "MCQ",
-    "section": "The Challenges Routers Face",
-    "stem": "A router uses service differentiation. It gives the traffic sent by different customers different quality-of-service guarantees.\nWhat additional per-packet work does service differentiation require from the router at high speed?",
+    "section": "How to Infer Network Reputation: Likelihood of Breach",
+    "stem": "A machine learning classifier forecasts which organizations will suffer a security incident, using only features observed from outside each organization. The classifier reports 90 percent accuracy. Far fewer than one percent of organizations suffer a reported incident.\nWhy is the accuracy figure on its own not enough to judge the model?",
     "figures": [],
     "options": [
      {
       "key": "A",
-      "text": "Sending each packet to the routing processor, which looks up the service guarantee that its customer bought."
+      "text": "Always predicting no incident would be right for more than 99 percent of organizations"
      },
      {
       "key": "B",
-      "text": "Keeping a separate forwarding table for each service guarantee on each line card, and choosing among them."
+      "text": "The model uses only external features, so nobody can check its accuracy independently"
      },
      {
       "key": "C",
-      "text": "Classifying each packet by fields other than its destination, such as its source or application."
+      "text": "The model was trained and tested on data from the same period, so its accuracy reflects hindsight"
      },
      {
       "key": "D",
-      "text": "Looking up each packet's destination a second time, in a table that maps destinations to service guarantees."
+      "text": "Accuracy counts only the incidents the model predicts, and it ignores the false alarms"
      }
     ],
-    "answer": "C",
-    "why": "Service differentiation treats packets differently based on more than their destination. So the router must sort each packet by other header fields, such as its source or its application. This is called packet classification. The routing processor is not asked about each packet. A second destination lookup still sorts packets only by destination. Separate forwarding tables only change the output port, not the service a packet gets."
+    "answer": "A",
+    "why": "With under 1 percent positives, predicting no incident is over 99 percent accurate, so accuracy must be read with the false positive rate."
    },
    {
-    "id": "m5q16",
+    "id": "m9q15",
+    "n": 15,
+    "type": "TF",
+    "section": "How to Infer Network Reputation: Likelihood of Breach",
+    "stem": "A machine learning classifier forecasts which organizations will suffer a security incident, using only features observed from outside each organization. Its features fall into three groups:\n1. Mismanagement symptoms, such as open DNS resolvers and untrusted HTTPS certificates.\n2. Malicious activity: daily counts of the organization's addresses on blacklists.\n3. Security incident reports.\nResearchers first test each group on its own. Mismanagement symptoms turn out to be the weakest predictor of the three. The researchers then train one classifier on all three groups and rank each group by importance. In this combined classifier, mismanagement symptoms rank lowest in importance.",
+    "figures": [],
+    "options": [
+     {
+      "key": "True",
+      "text": "True"
+     },
+     {
+      "key": "False",
+      "text": "False"
+     }
+    ],
+    "answer": "False",
+    "why": "Importance measures what removing a group costs. The other groups overlap with each other, but mismanagement symptoms overlap with nothing, so they rank highest despite being weakest alone."
+   },
+   {
+    "id": "m9q16",
     "n": 16,
     "type": "MCQ",
-    "section": "Prefix-Match Lookups",
-    "stem": "Before 1993, IPv4 used classful addressing. A network prefix could be only 8, 16 or 24 bits long. In 1993, CIDR replaced classful addressing.\nWhy does a router that uses CIDR need longest prefix matching instead of exact matching?",
+    "section": "Traffic Attraction Attacks: BGP Hijacking",
+    "stem": "Consider two autonomous systems: the owner of the prefix 10.10.0.0/16 and a hijacker. The owner announces 10.10.0.0/16. The hijacker then announces 10.10.0.0/24, a more specific prefix inside it.\nWhy does this sub-prefix hijack capture the traffic for 10.10.0.0/24 from the entire Internet?",
     "figures": [],
     "options": [
      {
       "key": "A",
-      "text": "Each address matches only one prefix, but the router may have to try all 32 lengths to find it."
+      "text": "Routers prefer the shorter AS path, and the hijacker is closer to most of the Internet"
      },
      {
       "key": "B",
-      "text": "CIDR made the prefixes shorter, so an exact match on the full 32-bit address now fails."
+      "text": "Longest prefix match decides forwarding, and this rule beats AS path length everywhere"
      },
      {
       "key": "C",
-      "text": "The address no longer shows the prefix length, and one address can match several prefixes."
+      "text": "The /24 replaces the /16 in every routing table, so the owner's route is withdrawn"
      },
      {
       "key": "D",
-      "text": "Longest prefix matching needs fewer memory accesses per lookup than an exact match does."
-     }
-    ],
-    "answer": "C",
-    "why": "Under classful addressing, the first bits of an address showed the prefix length, so an exact match worked. With CIDR, a prefix can have any length, and the address does not show it. One address can match several prefixes, such as a large block and a smaller block inside it, and the router picks the longest. Exact matching used only the network part of the address. CIDR allows both shorter and longer prefixes. Longest prefix matching takes more work."
-   },
-   {
-    "id": "m5q17",
-    "n": 17,
-    "type": "MCQ",
-    "section": "Prefix-Match Lookups",
-    "stem": "The forwarding table of a router holds two entries:\n10.0.0.0/8, next hop provider P\n10.1.2.0/24, next hop provider Q\nA packet with destination address 10.1.2.7 arrives at the router.\nHow does the router handle this packet?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "It forwards the packet to provider P via the 10.0.0.0/8 entry."
-     },
-     {
-      "key": "B",
-      "text": "It forwards the packet to provider Q via the 10.1.2.0/24 entry."
-     },
-     {
-      "key": "C",
-      "text": "It drops the packet, since no entry matches the address exactly."
-     },
-     {
-      "key": "D",
-      "text": "It splits the traffic, sending packets in turn to P and to Q."
+      "text": "Most routers filter prefixes longer than /24, so the owner's /16 is dropped instead"
      }
     ],
     "answer": "B",
-    "why": "Both prefixes match 10.1.2.7. The router picks the longer one, the /24, so the packet goes to provider Q. No exact match is needed. The router does not split traffic between the two entries."
+    "why": "The /24 and /16 are different prefixes, and longest prefix match picks the /24 wherever it is heard, whatever the path length."
    },
    {
-    "id": "m5q18",
-    "n": 18,
-    "type": "MCQ",
-    "section": "Prefix-Match Lookups",
-    "stem": "A router reaches the address block 10.0.0.0/8 through provider P. One customer inside that block uses the addresses 10.1.2.0/24. That customer moved to a different provider Q and kept its addresses. The forwarding table of the router now holds two entries:\n10.0.0.0/8, next hop provider P\n10.1.2.0/24, next hop provider Q\nA packet with the destination address 10.1.2.7 arrives at the router. The address 10.1.2.7 falls inside both prefixes. The router forwards the packet to provider Q.\nWhy does the router use the 10.1.2.0/24 entry rather than the 10.0.0.0/8 entry?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "The /24 entry was added to the table more recently than the /8 entry."
-     },
-     {
-      "key": "B",
-      "text": "The /24 entry offers a shorter path to 10.1.2.7 than the /8 entry."
-     },
-     {
-      "key": "C",
-      "text": "The /24 entry has a lower-cost path to 10.1.2.7 than the /8 entry."
-     },
-     {
-      "key": "D",
-      "text": "The /24 prefix is the longest of the prefixes that match 10.1.2.7."
-     }
-    ],
-    "answer": "D",
-    "why": "Both prefixes match 10.1.2.7. The router uses the longest matching prefix, the /24. How new an entry is does not matter. The length or cost of a path does not matter either. Those are routing metrics, which the control plane uses to build the table. The lookup compares only prefix lengths."
-   },
-   {
-    "id": "m5q19",
-    "n": 19,
+    "id": "m9q17",
+    "n": 17,
     "type": "TF",
-    "section": "Prefix-Match Lookups",
-    "stem": "A backbone router carries about 250,000 concurrent flows of short duration. The router keeps a cache of recently seen destination addresses.\nThe cache lets the router skip most lookups in the forwarding table.",
+    "section": "Traffic Attraction Attacks: BGP Hijacking",
+    "stem": "Consider three autonomous systems: the owner of the prefix 10.10.0.0/16, a hijacker, and AS7, which receives routes from both. The owner announces 10.10.0.0/16. The hijacker then announces 10.10.0.0/24, a more specific prefix inside it. AS7 accepts both announcements.\nAS7 sends its traffic for 10.10.200.1 toward the hijacker.",
     "figures": [],
     "options": [
      {
@@ -4922,286 +1612,285 @@ window.MODULES = [
      }
     ],
     "answer": "False",
-    "why": "With about 250,000 short flows at once, a recently seen destination is rarely seen again while it is still in the cache. The cache finds few addresses, and most packets still need a full lookup."
+    "why": "10.10.200.1 lies outside 10.10.0.0/24, so only the owner's /16 matches it, and AS7 sends that traffic to the owner."
    },
    {
-    "id": "m5q20",
+    "id": "m9q18",
+    "n": 18,
+    "type": "MCQ",
+    "section": "Traffic Attraction Attacks: BGP Hijacking",
+    "stem": "BGP hijacks can be classified by the AS path that the attacker announces. In a Type-N hijack, the path keeps the legitimate owner at its right end but contains a link that does not exist. N is the position of the rightmost fake link, counted from the right of the path.\nConsider four autonomous systems, AS1, AS5, AS6 and AS9. AS1 owns the prefix 10.0.0.0/23. Only two links exist among them: one joins AS1 and AS5, and the other joins AS6 and AS9. An attacker at AS9 tries four announcements, one at a time.\nWhich announcement is a Type-2 hijack of the exact prefix 10.0.0.0/23?",
+    "figures": [
+     {
+      "src": "img/26b307107d86.jpeg",
+      "caption": "Four autonomous systems, with the prefix owner at AS1 and an attacker at AS9"
+     }
+    ],
+    "options": [
+     {
+      "key": "A",
+      "text": "10.0.0.0/23 with the AS path 9, 5, 6, 1"
+     },
+     {
+      "key": "B",
+      "text": "10.0.0.0/24 with the AS path 9, 6, 5, 1"
+     },
+     {
+      "key": "C",
+      "text": "10.0.0.0/23 with the AS path 9, 6, 5, 1"
+     },
+     {
+      "key": "D",
+      "text": "10.0.0.0/23 with the AS path 9, 6, 1"
+     }
+    ],
+    "answer": "C",
+    "why": "In 9, 6, 5, 1 the links between 9 and 6 and between 5 and 1 are real. The rightmost fake link, between 6 and 5, is second from the right, and the prefix is exact, so this is Type-2."
+   },
+   {
+    "id": "m9q19",
+    "n": 19,
+    "type": "TF",
+    "section": "Traffic Attraction Attacks: BGP Hijacking",
+    "stem": "Consider a network of five autonomous systems, AS1, AS2, AS3, AS4 and AS9. AS1 is connected to AS2 and AS3. AS2 is connected to AS4. AS4 is connected to AS9. There are no other links. AS1 originates 10.10.0.0/16, and AS4 knows the path 2, 1 to it. Each autonomous system selects the route with the shortest AS path. An attacker at AS9 then announces 10.10.0.0/16 with the AS path 9, 3, 1. This path claims a link between AS9 and AS3 that does not exist.\nAS4 now sends its traffic for 10.10.0.0/16 to AS9.",
+    "figures": [
+     {
+      "src": "img/5c046c694523.jpeg",
+      "caption": "Five autonomous systems with an attacker at AS9"
+     }
+    ],
+    "options": [
+     {
+      "key": "True",
+      "text": "True"
+     },
+     {
+      "key": "False",
+      "text": "False"
+     }
+    ],
+    "answer": "False",
+    "why": "The fake path 9, 3, 1 is longer than AS4's known path 2, 1, so AS4 stays with the route through AS2."
+   },
+   {
+    "id": "m9q20",
     "n": 20,
     "type": "MCQ",
-    "section": "Unibit Tries",
-    "stem": "A unibit trie stores a database of IP prefixes. A search reads the destination address one bit at a time, starting at the root.\nWhat is the largest number of child pointers that a node of the trie can hold?",
+    "section": "Traffic Attraction Attacks: Motivations",
+    "stem": "The owner of a payment service announces the service's prefix in BGP. An attacker wants to read the traffic that is sent to the service. The attacker also wants the attack to stay unnoticed.\nWhich plan fits both of the attacker's goals?",
     "figures": [],
     "options": [
      {
       "key": "A",
-      "text": "One pointer, which leads to the next node on the search path."
+      "text": "Announce the owner's prefix with a fake link to a neighbor of the owner's AS, then drop the traffic"
      },
      {
       "key": "B",
-      "text": "Two pointers, a 0-pointer and a 1-pointer, one per bit value."
+      "text": "Announce the owner's prefix with the attacker's AS as the origin, then forward the traffic"
      },
      {
       "key": "C",
-      "text": "Three pointers: a 0-pointer, a 1-pointer and a prefix pointer."
+      "text": "Announce a more specific prefix with the attacker's AS as the origin, then forward the traffic"
      },
      {
       "key": "D",
-      "text": "A number that grows with the count of prefixes below the node."
+      "text": "Announce the owner's prefix with a fake link to a neighbor of the owner's AS, then forward the traffic"
      }
     ],
-    "answer": "B",
-    "why": "Each node has a 0-pointer and a 1-pointer, one per bit value. Either one may be empty. A stored prefix sits inside the node, not behind a third pointer. The number of prefixes below a node does not change its number of pointers."
+    "answer": "D",
+    "why": "A fake link to the owner's neighbor leaves the correct origin in place, and forwarding keeps the service working, so the attack goes unnoticed."
    },
    {
-    "id": "m5q21",
+    "id": "m9q21",
     "n": 21,
     "type": "MCQ",
-    "section": "Unibit Tries",
-    "stem": "A unibit trie stores a database of IP prefixes. A search for a destination address starts at the root and moves down the trie one node at a time.\nAt each node, what decides which child pointer the search follows?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "The prefix stored at the node, after the search compares it with the address bits."
-     },
-     {
-      "key": "B",
-      "text": "The skip count stored at the node, which says how many address bits to jump over."
-     },
-     {
-      "key": "C",
-      "text": "The side that leads to a longer prefix, after the search looks down both sides."
-     },
-     {
-      "key": "D",
-      "text": "The next bit of the address: a 0 takes the 0-pointer, and a 1 takes the 1-pointer."
-     }
-    ],
-    "answer": "D",
-    "why": "The next bit of the address picks the pointer: a 0 takes the 0-pointer, and a 1 takes the 1-pointer. The prefix stored at a node is only remembered as the best match so far. It does not steer the search. A skip count, used in Patricia tries, says how many bits to skip, not which way to go. The search never looks down both sides. It follows one path."
-   },
-   {
-    "id": "m5q22",
-    "n": 22,
-    "type": "MCQ",
-    "section": "Unibit Tries",
-    "stem": "Consider a unibit trie that stores the prefixes P1 to P9. The prefix P3 = 11001* is 5 bits long. No other prefix in the database begins with the same 4 bits as P3. The trie could store the last 2 bits of P3 as two nodes, each with only one pointer. Instead, the trie stores the last 2 bits of P3 as the text string 01, in the node that holds P9.\nWhy does the trie store the last 2 bits of P3 as a text string?",
+    "section": "Example BGP Hijack Attacks",
+    "stem": "Consider a network of five autonomous systems, AS1 to AS5. AS1 is connected only to AS2. AS2 is connected to AS3 and AS4. AS3 is connected to AS4. AS5 is connected only to AS4. AS1 announces a new prefix, 10.10.0.0/16. Each autonomous system selects the route with the shortest AS path and announces only that route to its neighbors. After the routes settle, the link between AS2 and AS4 fails, and AS4 removes the route it learned over that link.\nWhich AS path does AS5 use for 10.10.0.0/16 once the routes settle again?",
     "figures": [
      {
-      "src": "img/a09c310bf896.jpeg",
-      "caption": "Unibit trie: compressed branch P9"
+      "src": "img/22adee781e59.jpeg",
+      "caption": "AS1 announces a new prefix"
      }
     ],
     "options": [
      {
       "key": "A",
-      "text": "It cuts the search from 32 memory accesses to a few, which fits the lookup budget."
+      "text": "4, 3, 2, 1"
      },
      {
       "key": "B",
-      "text": "Each bit with no branching would otherwise take a whole node, and that wastes memory."
+      "text": "5, 4, 3, 2, 1"
      },
      {
       "key": "C",
-      "text": "Without the string, the search could reach P3 by two paths and return the wrong prefix."
+      "text": "4, 2, 1"
      },
      {
       "key": "D",
-      "text": "The string lets the search skip the 2 bits without comparing them with the address."
-     }
-    ],
-    "answer": "B",
-    "why": "Without the string, each of the last 2 bits of P3 would need a whole node, with one empty pointer. That wastes memory. The string 01 stores the same 2 bits in less space. The search still compares the 2 bits with the address, and there is still only one path to P3. In a dense trie, compression barely shortens the search, so it does not fix the lookup budget."
-   },
-   {
-    "id": "m5q23",
-    "n": 23,
-    "type": "MCQ",
-    "section": "Unibit Tries",
-    "stem": "Consider a unibit trie that stores the following five prefixes:\nQ1 = 1*\nQ2 = 00*\nQ3 = 101*\nQ4 = 1010*\nQ5 = 111*\nA packet arrives with a destination address that begins with 10110.\nWhich prefix does the search return for this address?",
-    "figures": [
-     {
-      "src": "img/e1cf8dcaeea0.png",
-      "caption": "Unibit trie"
-     }
-    ],
-    "options": [
-     {
-      "key": "A",
-      "text": "Q1 = 1*, the first prefix the search passed before it found an empty pointer."
-     },
-     {
-      "key": "B",
-      "text": "Q3 = 101*, the last prefix the search passed before it found an empty pointer."
-     },
-     {
-      "key": "C",
-      "text": "Q4 = 1010*, the last prefix the search passed before it found an empty pointer."
-     },
-     {
-      "key": "D",
-      "text": "No prefix, since the search failed before it reached the last bit of the address."
-     }
-    ],
-    "answer": "B",
-    "why": "The search follows the bits 1, 0 and 1. It passes Q1 and then Q3, and it remembers each one. The fourth bit is 1, but the node that holds Q3 has no 1-pointer. So the search stops and returns Q3, the last prefix it passed. Q3 is longer than Q1. Q4 = 1010* does not match, because the fourth bit of the address is 1."
-   },
-   {
-    "id": "m5q24",
-    "n": 24,
-    "type": "MCQ",
-    "section": "Unibit Tries",
-    "stem": "Consider a unibit trie that stores the following five prefixes:\nQ1 = 01*\nQ2 = 0110*\nQ3 = 10*\nQ4 = 111*\nQ5 = 1101*\nThe database holds no default route. A packet arrives with a destination address that begins with 11001. Which prefix does the search return for this address?",
-    "figures": [
-     {
-      "src": "img/63ae95c15057.png",
-      "caption": "Unibit trie"
-     }
-    ],
-    "options": [
-     {
-      "key": "A",
-      "text": "Q5 = 1101*, since it shares the first 3 bits of the address, more than any other prefix."
-     },
-     {
-      "key": "B",
-      "text": "Q4 = 111*, since the search backs up one node and follows the other pointer instead."
-     },
-     {
-      "key": "C",
-      "text": "No prefix: the search fails before it passes a stored prefix, so nothing matches."
-     },
-     {
-      "key": "D",
-      "text": "Q3 = 10*, the last prefix the search passed before it found an empty pointer."
-     }
-    ],
-    "answer": "C",
-    "why": "The search follows the bits 1, 1 and 0 and passes no stored prefix. The fourth bit is 0, but the node it has reached has only a 1-pointer. So the search stops with no match. Q5 = 1101* does not match, because its fourth bit is 1. The search does not back up to try another pointer. Q3 = 10* does not match, because the second bit of the address is 1."
-   },
-   {
-    "id": "m5q25",
-    "n": 25,
-    "type": "MCQ",
-    "section": "Unibit Tries",
-    "stem": "The forwarding table of a backbone router holds about 47,000 prefixes. Two tries are built from this table. The first is a plain binary trie, which uses one node for every bit. The second compresses every one-way branch, a chain of nodes that each have only one child, into a single node.\nHow does compression affect the average height of the trie, and why?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "It cuts the height by about half, because each compressed node replaces a whole chain of nodes."
-     },
-     {
-      "key": "B",
-      "text": "It lowers the height only a little, because few nodes along a lookup path have just one child each."
-     },
-     {
-      "key": "C",
-      "text": "It lowers the height only a little, because backbone prefixes are short, so the trie is already shallow."
-     },
-     {
-      "key": "D",
-      "text": "It leaves the height unchanged, because compression saves memory but does not shorten any lookup path."
-     }
-    ],
-    "answer": "B",
-    "why": "Compression removes only chains of nodes with one child. A backbone table is densely populated, so few nodes along a lookup path have just one child. So there are few chains to remove, and the height drops only a little, far from half. The small gain comes from the lack of chains, not from short prefixes: the trie is not shallow. Each chain that is compressed still shortens the paths through it, so the height does drop."
-   },
-   {
-    "id": "m5q26",
-    "n": 26,
-    "type": "MCQ",
-    "section": "Unibit Tries",
-    "stem": "Consider a unibit trie for the prefix database P1 to P9. A destination address begins with the bits 11001. The search starts at the root of the trie.\nWhich prefix does the search return?",
-    "figures": [
-     {
-      "src": "img/a09c310bf896.jpeg",
-      "caption": "Unibit trie"
-     }
-    ],
-    "options": [
-     {
-      "key": "A",
-      "text": "P9, because the search passes P4, reaches P9, and the 01 string does not match."
-     },
-     {
-      "key": "B",
-      "text": "P4, because 1* is the first prefix the search matches, and the first match is returned."
-     },
-     {
-      "key": "C",
-      "text": "P3, because the search passes P4 and P9, matches the 01 string, and then reaches P3."
-     },
-     {
-      "key": "D",
-      "text": "P2, because the second bit is 1, and the 11 branch of the trie ends at the prefix 111*."
-     }
-    ],
-    "answer": "C",
-    "why": "The bits 1, 1 and 0 lead past P4 to the node that holds P9. The string 01 in that node matches the next two bits, so the search reaches P3. The search returns the last prefix it passes, which is the longest match. So it returns P3, not P4 or P9. The branch toward P2 = 111* is left behind at the third bit."
-   },
-   {
-    "id": "m5q27",
-    "n": 27,
-    "type": "MCQ",
-    "section": "Multibit Tries",
-    "stem": "A multibit trie uses a stride of 8. Each step of a search reads 8 bits of a 32-bit IPv4 address. How many entries does each node of the trie hold?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "8 entries, one for each bit that the node reads."
-     },
-     {
-      "key": "B",
-      "text": "16 entries, two for each bit that the node reads."
-     },
-     {
-      "key": "C",
-      "text": "4 entries, one for each 8-bit step in a 32-bit address."
-     },
-     {
-      "key": "D",
-      "text": "256 entries, one for each value the 8 bits can take."
-     }
-    ],
-    "answer": "D",
-    "why": "Each node reads the next 8 bits of the address. Those 8 bits can form 2^8 = 256 different patterns, from 00000000 to 11111111. The node holds one entry for each pattern, so it has 256 entries. Some entries may be empty, because no prefix continues through that pattern. So a node always has 256 entries, but it can have fewer than 256 children."
-   },
-   {
-    "id": "m5q28",
-    "n": 28,
-    "type": "MCQ",
-    "section": "Multibit Tries",
-    "stem": "A multibit trie uses a stride of 8. Each step of a search reads 8 bits of a 32-bit IPv4 address. What is the worst-case number of memory accesses for a lookup?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "4, one memory access for each 8-bit step of the address."
-     },
-     {
-      "key": "B",
-      "text": "5, four steps plus one more access to read the prefix."
-     },
-     {
-      "key": "C",
-      "text": "8, two per step: one for the pointer and one for the prefix."
-     },
-     {
-      "key": "D",
-      "text": "32, one memory access for each bit of the address."
+      "text": "3, 2, 1"
      }
     ],
     "answer": "A",
-    "why": "Each step reads 8 bits of the address in one memory access. A 32-bit address has four groups of 8 bits, so a search takes at most 4 accesses. Each access brings back the pointer and the stored prefix together, so no step needs an extra access."
+    "why": "After losing the route via AS2, AS4 uses 3, 2, 1 and announces 4, 3, 2, 1. AS5 does not list itself."
    },
    {
-    "id": "m5q29",
-    "n": 29,
+    "id": "m9q22",
+    "n": 22,
+    "type": "MCQ",
+    "section": "Example BGP Hijack Attacks",
+    "stem": "Consider a network of five autonomous systems, AS1 to AS5. AS1 is connected only to AS2. AS2 is connected to AS3 and AS4. AS3 is connected to AS4. AS5 is connected only to AS4. AS1 originates 10.10.0.0/16, and every other autonomous system has a route to it. Each autonomous system selects the route with the shortest AS path. An attacker at AS4 then announces 10.10.0.0/16 with AS4 as the origin. AS2 keeps sending its traffic for the prefix to AS1.\nWhy does AS2 keep sending its traffic for the prefix to AS1?",
+    "figures": [
+     {
+      "src": "img/febf8fc5472c.jpeg",
+      "caption": "Prefix hijacking, AS4 announces AS1's prefix"
+     }
+    ],
+    "options": [
+     {
+      "key": "A",
+      "text": "AS2 learned its route directly from the origin AS, and BGP prefers a route heard from the origin"
+     },
+     {
+      "key": "B",
+      "text": "BGP keeps the first route it learns for a prefix until the neighbor that sent it withdraws it"
+     },
+     {
+      "key": "C",
+      "text": "AS2 checks the origin of the new route and rejects it, since AS4 does not own the prefix"
+     },
+     {
+      "key": "D",
+      "text": "The path via AS4 is as long as AS2's direct path, and on a tie AS2 stays with its current route"
+     }
+    ],
+    "answer": "D",
+    "why": "Both paths list one AS, so the routes tie, and on a tie AS2 stays with its current route."
+   },
+   {
+    "id": "m9q23",
+    "n": 23,
+    "type": "MCQ",
+    "section": "Example BGP Hijack Attacks",
+    "stem": "Consider a network of five autonomous systems, AS1 to AS5. AS1 is connected only to AS2. AS2 is connected to AS3 and AS4. AS3 is connected to AS4. AS5 is connected only to AS4. AS1 originates 10.10.0.0/16, and AS2 and AS3 propagate it correctly. An attacker at AS4 announces the path 4, 1 in place of AS4's real path. This path claims a direct link to AS1 that does not exist. A monitoring system checks the origin AS of every announcement for 10.10.0.0/16.\nWhy does this check not detect the hijack?",
+    "figures": [
+     {
+      "src": "img/8348488d0d6c.jpeg",
+      "caption": "Hijacking a legitimate path, AS4 claims a link to AS1"
+     }
+    ],
+    "options": [
+     {
+      "key": "A",
+      "text": "The path 4, 1 still ends in AS1, so the origin it announces is the correct one"
+     },
+     {
+      "key": "B",
+      "text": "The check alerts only on a prefix nobody announced before, and AS1 already announces it"
+     },
+     {
+      "key": "C",
+      "text": "The path 4, 1 is no longer than the legitimate paths, so the monitor treats it as plausible"
+     },
+     {
+      "key": "D",
+      "text": "The check reads AS4 as the origin, and AS4 has a real route to AS1 through AS2"
+     }
+    ],
+    "answer": "A",
+    "why": "The rightmost AS in 4, 1 is still AS1, so an origin check passes. Only the forged link is wrong."
+   },
+   {
+    "id": "m9q24",
+    "n": 24,
+    "type": "MCQ",
+    "section": "Defending against BGP Hijacking: Example Mitigation Techniques",
+    "stem": "Consider a network of five autonomous systems, AS1, AS2, AS3, AS4 and AS6. AS1 is connected only to AS2. AS2 is connected to AS3 and AS4. AS6 is connected to AS3 and AS4. AS2 and AS3 accept prefixes of any length. AS4 filters out prefixes longer than /24. Each autonomous system selects the route with the shortest AS path.\nAS1 originates 10.2.5.0/24. An attacker at AS6 announces 10.2.5.0/24 with AS6 as the origin and makes no other announcement. After the routes settle, AS1 also announces 10.2.5.0/25 and 10.2.5.128/25.\nOnce the routes settle again, where do AS3 and AS4 send their traffic for 10.2.5.9?",
+    "figures": [
+     {
+      "src": "img/3c068c962502.jpeg",
+      "caption": "A prefix hijack of 10.2.5.0/24 by AS6, with AS4 filtering prefixes longer than /24"
+     }
+    ],
+    "options": [
+     {
+      "key": "A",
+      "text": "AS3 sends it toward AS1, and AS4 sends it toward AS6"
+     },
+     {
+      "key": "B",
+      "text": "AS3 sends it toward AS1, and AS4 sends it toward AS1"
+     },
+     {
+      "key": "C",
+      "text": "AS3 sends it toward AS6, and AS4 sends it toward AS6"
+     },
+     {
+      "key": "D",
+      "text": "AS3 sends it toward AS6, and AS4 sends it toward AS1"
+     }
+    ],
+    "answer": "A",
+    "why": "AS3 accepts the /25s, and longest match sends the traffic toward AS1. AS4 filters them out and stays with its shorter path to AS6."
+   },
+   {
+    "id": "m9q25",
+    "n": 25,
+    "type": "MCQ",
+    "section": "DDoS: Background and Spoofing",
+    "stem": "Consider a DDoS attack in which a master host directs three compromised slaves to flood a victim. Each slave puts a random address in the source field of its flood packets.\nHow does the random source address help the attacker?",
+    "figures": [
+     {
+      "src": "img/e63914cddfbf.jpeg",
+      "caption": "Structure of a DDoS attack, with a master, three slaves and a victim"
+     }
+    ],
+    "options": [
+     {
+      "key": "A",
+      "text": "The victim's replies go to the master, which uses them to measure the attack's effect"
+     },
+     {
+      "key": "B",
+      "text": "The packets pass ingress filtering, since ingress filters check only destination addresses"
+     },
+     {
+      "key": "C",
+      "text": "Each reply the victim sends is larger than the flood packet, which amplifies the attack"
+     },
+     {
+      "key": "D",
+      "text": "The victim cannot tell which hosts sent the flood, so it cannot identify the slaves"
+     }
+    ],
+    "answer": "D",
+    "why": "Spoofed source addresses hide the slaves, so the victim cannot trace the flood to them."
+   },
+   {
+    "id": "m9q26",
+    "n": 26,
     "type": "TF",
-    "section": "Multibit Tries",
-    "stem": "Consider a router that stores its forwarding table in a unibit trie and looks up 32-bit IPv4 addresses. A lookup reads the trie one node at a time, and reading one node takes one memory access of 50 nsec. Assume that the router has a budget of 300 nsec for each address lookup, so that it keeps up with packets arriving back to back.\nThe worst-case lookup finishes within the 300 nsec budget.",
+    "section": "DDoS: Background and Spoofing",
+    "stem": "An ISP applies ingress filtering on the links from its customer networks. One customer network is assigned the prefix 192.0.2.0/24. A host in that network is a slave in a DDoS attack. It puts a random address from 192.0.2.0/24 in the source field of each flood packet.\nThese flood packets pass the ISP's ingress filtering.",
+    "figures": [],
+    "options": [
+     {
+      "key": "True",
+      "text": "True"
+     },
+     {
+      "key": "False",
+      "text": "False"
+     }
+    ],
+    "answer": "True",
+    "why": "Ingress filtering checks that each packet's source address lies in the prefix assigned to that customer link. Every forged address lies inside 192.0.2.0/24, so the packets pass."
+   },
+   {
+    "id": "m9q27",
+    "n": 27,
+    "type": "TF",
+    "section": "DDoS: Background and Spoofing",
+    "stem": "An ISP applies ingress filtering on the links from its customer networks. One customer network is assigned the prefix 192.0.2.0/24. A host in that network is a slave in a reflection attack. It sends requests to reflectors, with the victim's address, 198.51.100.7, as the source address. The victim is in another network.\nThese requests pass the ISP's ingress filtering and reach the reflectors.",
     "figures": [],
     "options": [
      {
@@ -5214,301 +1903,255 @@ window.MODULES = [
      }
     ],
     "answer": "False",
-    "why": "A unibit trie reads one bit at each node, so the worst case visits 32 nodes. That is 32 accesses of 50 nsec each, or 1,600 nsec (more than five times the budget)."
+    "why": "Ingress filtering checks that each packet's source address lies in the prefix assigned to that customer link. 198.51.100.7 lies outside 192.0.2.0/24, so the packets are dropped."
    },
    {
-    "id": "m5q30",
-    "n": 30,
+    "id": "m9q28",
+    "n": 28,
     "type": "MCQ",
-    "section": "Prefix Expansion",
-    "stem": "A fixed-stride trie reads k bits of the destination address at each step of a search. The prefix database holds prefixes of many different lengths.\nWhich prefix lengths can the trie store directly, without changing the prefix?",
+    "section": "DDoS: Reflection and Amplification",
+    "stem": "Consider a reflection attack. An attacker's master host directs slaves to send spoofed requests to a very large number of reflectors. The reflectors' replies converge on the victim. The victim learns the address of every reflector from the replies it receives.\nWhy does knowing the reflectors' addresses not lead the victim to the attacker?",
+    "figures": [
+     {
+      "src": "img/aeee2a74c0b4.jpeg",
+      "caption": "Slaves send spoofed requests to reflectors, which reply to the victim"
+     }
+    ],
+    "options": [
+     {
+      "key": "A",
+      "text": "The reflectors' logs name the slaves, but the victim cannot get logs from so many operators"
+     },
+     {
+      "key": "B",
+      "text": "The reflectors are hosts the master has compromised, and their operators hide the requests"
+     },
+     {
+      "key": "C",
+      "text": "The reflectors are innocent hosts answering requests, and the attacker runs none of them"
+     },
+     {
+      "key": "D",
+      "text": "Each reflector amplifies the requests, so no reply can be matched to the request that triggered it"
+     }
+    ],
+    "answer": "C",
+    "why": "Reflectors are innocent hosts answering spoofed requests, so knowing them does not reveal the attacker."
+   },
+   {
+    "id": "m9q29",
+    "n": 29,
+    "type": "MCQ",
+    "section": "DDoS: Reflection and Amplification",
+    "stem": "Consider a reflection attack. The attacker chooses requests that trigger amplification.\nWhat does amplification add to the attack?",
     "figures": [],
     "options": [
      {
       "key": "A",
-      "text": "Any length up to 32, since a step can stop partway through its k bits."
+      "text": "The flood arrives from many more sources, so the victim cannot filter the flood by source address"
      },
      {
       "key": "B",
-      "text": "Only lengths shorter than k, since each fits inside a single step."
+      "text": "Each reply is larger than its request, so the victim gets more traffic than the slaves send"
      },
      {
       "key": "C",
-      "text": "Only lengths that are multiples of k, such as k, 2k and 3k bits."
+      "text": "It makes the reflectors usable, since a reflector must amplify to help the attacker"
      },
      {
       "key": "D",
-      "text": "Only the length k itself, the number of bits every node reads."
+      "text": "The requests carry the victim's address, so the reflectors send their replies to the victim"
      }
     ],
-    "answer": "C",
-    "why": "Each step reads exactly k bits, so a search can stop only after k, 2k, 3k bits, and so on. Only prefixes of those lengths fit. A step cannot stop partway. A prefix shorter than k ends inside the first step, so it does not fit either. The trie has several levels, so every multiple of k fits, not only k."
+    "answer": "B",
+    "why": "Amplification means each reply is larger than its request, multiplying the traffic that reaches the victim."
    },
    {
-    "id": "m5q31",
+    "id": "m9q30",
+    "n": 30,
+    "type": "MCQ",
+    "section": "DDoS: Reflection and Amplification",
+    "stem": "Consider a reflection attack. The attacker controls 200 slaves. All slaves use the same 500,000 reflectors. Each slave sends 5,000 spoofed requests per second, spread evenly across these reflectors. Each reflector sends one reply packet to the victim for each request it receives. Each reply packet is 30 times the size of the request that triggered it. A rate limiter in front of the victim flags any single host that sends the victim more than 50 packets per second.\nWhat does the rate limiter observe?",
+    "figures": [],
+    "options": [
+     {
+      "key": "A",
+      "text": "Each reflector sends 2 packets per second, and no reflector is flagged"
+     },
+     {
+      "key": "B",
+      "text": "Each reflector sends 0.01 packets per second, and no reflector is flagged"
+     },
+     {
+      "key": "C",
+      "text": "Each reflector sends 60 packets per second, and each reflector is flagged"
+     },
+     {
+      "key": "D",
+      "text": "Each slave sends the victim 5,000 packets per second, and each slave is flagged"
+     }
+    ],
+    "answer": "A",
+    "why": "One million requests per second over 500,000 reflectors is 2 replies per reflector per second, far below the limit."
+   },
+   {
+    "id": "m9q31",
     "n": 31,
     "type": "MCQ",
-    "section": "Prefix Expansion",
-    "stem": "A fixed-stride trie reads k bits of the destination address at each step of a search. The prefix database holds prefixes of many different lengths. Some of these lengths are not multiples of k.\nHow is a prefix whose length is not a multiple of k stored in the trie?",
+    "section": "Defenses Against DDoS Attacks",
+    "stem": "A network is under a DDoS attack on one web server. The attack traffic comes from about 100,000 reflectors, and every attack packet is UDP from source port 11211. The attack enters through all of the network's border routers, which come from several vendors. The links into the network have enough capacity to carry the attack. The network has no contract with any outside mitigation service.\nWeb traffic to the server must keep flowing. The network's operator must apply the filtering from one place, without configuring each border router separately.\nWhich mechanism meets all of these requirements?",
     "figures": [],
     "options": [
      {
       "key": "A",
-      "text": "It is padded with 0 bits up to the next multiple of k, which makes one longer prefix."
+      "text": "Access control list filters on the border routers that drop UDP from source port 11211"
      },
      {
       "key": "B",
-      "text": "It is replaced by longer prefixes, at the next multiple of k, that cover the same addresses."
+      "text": "A blackholing request for the server's /32 sent to the upstream provider"
      },
      {
       "key": "C",
-      "text": "It is cut back to the previous multiple of k, and the bits beyond that point are dropped."
+      "text": "A BGP Flowspec rule that discards UDP from source port 11211 to the server"
      },
      {
       "key": "D",
-      "text": "It is kept in a separate table, which is searched when the trie itself finds no match."
+      "text": "A scrubbing service that diverts the traffic and forwards only clean traffic"
      }
     ],
-    "answer": "B",
-    "why": "Controlled prefix expansion replaces the prefix with longer prefixes, whose length is the next multiple of k. The new prefixes are all the ways to extend the original prefix to that length. Each one keeps the same next hop as the original. Together they cover exactly the same addresses as the original prefix. Padding with 0 bits covers only part of those addresses, and cutting back covers extra ones. A separate table would add a second search."
+    "answer": "C",
+    "why": "Flowspec carries one filter through BGP to all routers, matching UDP from port 11211 and letting web traffic pass."
    },
    {
-    "id": "m5q32",
+    "id": "m9q32",
     "n": 32,
-    "type": "MCQ",
-    "section": "Prefix Expansion",
-    "stem": "Consider a fixed-stride trie with a stride of 3. Each step of a search reads 3 bits of the address, so a search can stop only after 3, 6 or 9 bits, and so on. For this reason, every prefix stored in the trie must have a length of 3, 6, 9 and so on. The prefix database holds P3 = 11001*, which is 5 bits long. P3 ends in the middle of a step, so the trie cannot store it as it is.\nWhich prefixes replace P3 in the trie?",
+    "type": "TF",
+    "section": "Defenses Against DDoS Attacks",
+    "stem": "A network is under a DDoS attack aimed at one host. The attack traffic fills the link from the network's upstream provider, so traffic to the network's other hosts is lost as well. Access Control List (ACL) filters on the network's border routers drop every attack packet that reaches them, and the link stays full. The network's operator then asks the upstream provider to blackhole the /32 address of the host under attack. The provider honors the request.\nThe link from the upstream provider now carries the traffic for the network's other hosts again.",
     "figures": [
      {
-      "src": "img/5283f90f92bd.png",
-      "caption": "Fixed-stride trie with a stride of 3"
+      "src": "img/4ecd86da3ef7.jpeg",
+      "caption": "A network and its upstream provider, with ACL filters on the network's border routers"
      }
     ],
     "options": [
      {
-      "key": "A",
-      "text": "110* alone, cut back to the previous multiple of 3."
+      "key": "True",
+      "text": "True"
      },
      {
-      "key": "B",
-      "text": "110010* and 110011*, the two prefixes of length 6."
-     },
-     {
-      "key": "C",
-      "text": "110010* alone, padding the missing bit with a 0."
-     },
-     {
-      "key": "D",
-      "text": "110000* to 110111*, the eight prefixes under 110."
+      "key": "False",
+      "text": "False"
      }
     ],
-    "answer": "B",
-    "why": "Adding a 0 or a 1 to P3 gives 110010* and 110011*. Together they cover exactly the addresses of P3. Cutting P3 back to 110* covers too many addresses. Adding only a 0 covers half of them. Expanding from 110 gives eight prefixes, and six of them cover addresses outside P3."
+    "answer": "True",
+    "why": "The provider drops the /32's traffic before the link, so the link carries the other hosts' traffic again."
    },
    {
-    "id": "m5q33",
+    "id": "m9q33",
     "n": 33,
     "type": "MCQ",
-    "section": "Prefix Expansion",
-    "stem": "Consider a router that extends every prefix to 6 bits using controlled prefix expansion. Its database holds two prefixes:\nP6 = 1000*, next hop A\nP7 = 100000*, next hop B\nExpanding P6 gives 100000*, 100001*, 100010* and 100011*, all with next hop A. The first of these is the same as P7.\nWhich next hop does the router use for addresses that begin with 100000?",
+    "section": "DDoS Mitigation Techniques: BGP Blackholing",
+    "stem": "Consider a provider network AS1 and its customer AS2. AS1 offers blackholing, and it uses the community AS1:666 to mark blackholing requests. The host 130.149.1.1 in AS2 is under a DDoS attack. AS2 announces 130.149.1.1/32 to AS1, tagged with AS1:666.\nHow does AS1 respond to the announcement?",
     "figures": [
      {
-      "src": "img/32e4ed770565.png",
-      "caption": "Controlled prefix expansion"
+      "src": "img/d03015570dcd.jpeg",
+      "caption": "Provider-based blackholing"
      }
     ],
     "options": [
      {
       "key": "A",
-      "text": "Next hop A, because the expansion of P6 replaces the entry that P7 held."
+      "text": "It withdraws its route to AS2's whole prefix, so no traffic toward AS2 is forwarded"
      },
      {
       "key": "B",
-      "text": "Next hop B, because P7 was longer than P6 before expansion, so it is the longer match."
+      "text": "It sets the next hop for 130.149.1.1/32 to a null interface, so matching packets are discarded"
      },
      {
       "key": "C",
-      "text": "Both, because the router sends these packets alternately to A and to B."
+      "text": "It points the next hop for 130.149.1.1/32 at a scrubbing center that removes the attack packets"
      },
      {
       "key": "D",
-      "text": "Neither, because two prefixes that collide cancel out and the entry is left empty."
+      "text": "It rate limits the traffic toward 130.149.1.1/32 to the volume the host normally receives"
      }
     ],
     "answer": "B",
-    "why": "Before expansion, P7 had 6 bits and P6 had only 4. So P7 is the more specific prefix for these addresses, and the longest-match rule picks it. Expansion must not change that, so the router keeps P7 and drops the colliding expansion of P6."
+    "why": "The AS1:666 community asks AS1 to send traffic for the /32 to a null interface, discarding it."
    },
    {
-    "id": "m5q34",
+    "id": "m9q34",
     "n": 34,
     "type": "MCQ",
-    "section": "Prefix Expansion",
-    "stem": "Consider a router that extends every prefix to 4 bits using controlled prefix expansion. Its database holds two prefixes:\nP1 = 10*, next hop A\nP2 = 101*, next hop B\nExpanding P1 gives 1000*, 1001*, 1010* and 1011*, all with next hop A. Expanding P2 gives 1010* and 1011*, both with next hop B.\nWhich next hop does the router store for 1010* and 1011*?",
+    "section": "DDoS Mitigation Techniques: BGP Blackholing",
+    "stem": "Consider a victim network that uses blackholing at an Internet Exchange Point. The victim sends a blackholing announcement to the exchange point's route server. The route server passes the announcement to all member networks. The announcement is for a /32, the address of a single host.\nWhy does the victim announce a /32 and not its whole prefix?",
     "figures": [
      {
-      "src": "img/e335c31ae330.png",
-      "caption": "Controlled prefix expansion"
+      "src": "img/5ebbd3b5210a.jpeg",
+      "caption": "Blackholing at an Internet Exchange Point"
      }
     ],
     "options": [
      {
       "key": "A",
-      "text": "Next hop A, because P1 was expanded first and its entries were already in place."
+      "text": "Only the host under attack loses its traffic, and the rest of the victim's prefix stays reachable"
      },
      {
       "key": "B",
-      "text": "Next hop B, because P2 was longer than P1 before expansion, so it is the longer match."
+      "text": "A /32 is the most specific prefix, so it overrides any route the attacker announces for the host"
      },
      {
       "key": "C",
-      "text": "Next hop A, because P1 covers more addresses, so its expansions take priority."
+      "text": "Members drop traffic for a /32 near the attack sources, and for a shorter prefix only at the victim's edge"
      },
      {
       "key": "D",
-      "text": "Neither, because neither prefix was in the table at 4 bits before expansion."
+      "text": "Members store a /32 as one table entry, while a whole prefix would add one entry for each host"
      }
     ],
-    "answer": "B",
-    "why": "Before expansion, P2 had 3 bits and P1 had only 2. So P2 is the more specific prefix for addresses that begin with 101, and the longest-match rule picks it. Expansion must not change that, so the router stores next hop B for 1010* and 1011*. Next hop A stays for 1000* and 1001*."
+    "answer": "A",
+    "why": "Blackholing drops all traffic to the announced prefix, so a /32 cuts off only the attacked host."
    },
    {
-    "id": "m5q35",
+    "id": "m9q35",
     "n": 35,
     "type": "MCQ",
-    "section": "Multibit tries: Fixed-Stride",
-    "stem": "Consider a fixed-stride trie with a stride of 3 that stores three prefixes: P3 = 11001*, P4 = 1* and P9 = 110*. A destination address begins with 110000.\nWhat does the search return?",
+    "section": "DDoS Mitigation Techniques: BGP Blackholing Limitations and Problems",
+    "stem": "Consider an Internet Exchange Point with member networks AS1, AS2 and AS3. AS1 announces 100.10.10.0/24, and a web service on 100.10.10.10 in AS1 is under attack. Before any mitigation, 70 percent of the attack traffic and half of the legitimate traffic toward 100.10.10.10 reach AS1 through AS3. The rest reaches AS1 through AS2. AS1 sends the exchange point's route server a blackholing announcement for 100.10.10.10/32. AS2 accepts the announcement, and AS3 rejects it.\nWhich traffic toward 100.10.10.10 still reaches AS1?",
     "figures": [
      {
-      "src": "img/39ce0acf68ab.png",
-      "caption": "Fixed-stride trie with a stride of 3"
+      "src": "img/e7130e269223.jpeg",
+      "caption": "Blackholing announcement at an exchange point, accepted by AS2 and rejected by AS3"
      }
     ],
     "options": [
      {
       "key": "A",
-      "text": "P9, the last stored prefix the search passed before it met the empty entry."
+      "text": "70 percent of the attack traffic and all of the legitimate traffic"
      },
      {
       "key": "B",
-      "text": "No prefix: the empty entry ends the search with no match; the packet is dropped."
+      "text": "30 percent of the attack traffic and half of the legitimate traffic"
      },
      {
       "key": "C",
-      "text": "P3, the last stored prefix the search passed before it met the empty entry."
+      "text": "None of the attack traffic and none of the legitimate traffic"
      },
      {
       "key": "D",
-      "text": "P4, the first stored prefix the search passed before it met the empty entry."
+      "text": "70 percent of the attack traffic and half of the legitimate traffic"
      }
     ],
-    "answer": "A",
-    "why": "The search remembers P9 at the 110 entry of the root. The 000 entry of the child node is empty, so the search stops and returns P9. An empty entry ends the search, but it does not cancel P9. P3 does not match 110000. P4 = 1* also matches, but P9 = 110* is longer."
+    "answer": "D",
+    "why": "AS2 drops its share. AS3 rejected the announcement and still delivers its 70 percent of the attack and half of the legitimate traffic."
    },
    {
-    "id": "m5q36",
+    "id": "m9q36",
     "n": 36,
-    "type": "MCQ",
-    "section": "Multibit tries: Fixed-Stride",
-    "stem": "Consider a fixed-stride trie with a stride of 3. A destination address begins with 100011. At the root node, the search takes the 100 entry, which holds the stored prefix P8 and a pointer to a child node. What does the search return?",
-    "figures": [
-     {
-      "src": "img/ec6ed85954b0.png",
-      "caption": "Fixed-stride trie with a stride of 3"
-     }
-    ],
-    "options": [
-     {
-      "key": "A",
-      "text": "P8: the root's 100 entry holds P8, and a search returns the first stored prefix it finds."
-     },
-     {
-      "key": "B",
-      "text": "P6: the child's 011 entry holds P6 and has no pointer, so the search ends there."
-     },
-     {
-      "key": "C",
-      "text": "P7: the child node holds P7, the longest prefix in that node, so the search returns it."
-     },
-     {
-      "key": "D",
-      "text": "No prefix: the original database holds no length-6 prefix that begins with 100011."
-     }
-    ],
-    "answer": "B",
-    "why": "The search remembers P8 and follows the pointer. In the child of 100, the 011 entry holds an expansion of P6 and has no pointer. So the search ends and returns P6, the last prefix it passed, not the first. P7 = 100000* does not match 100011. P6 = 1000* matches, because the address begins with 1000. The prefix does not need to be 6 bits long."
-   },
-   {
-    "id": "m5q37",
-    "n": 37,
-    "type": "MCQ",
-    "section": "Multibit tries: Fixed-Stride",
-    "stem": "Consider a fixed-stride trie with a stride of 3 that stores the prefixes P1 to P9.\nWhat does the 100 entry of the root node hold, and why?",
-    "figures": [
-     {
-      "src": "img/ec6ed85954b0.png",
-      "caption": "Fixed-stride trie with a stride of 3"
-     }
-    ],
-    "options": [
-     {
-      "key": "A",
-      "text": "P8 and a pointer, because the pointer leads to the child node that holds the expansions of P8."
-     },
-     {
-      "key": "B",
-      "text": "P8 and a pointer, because P8 ends at this entry and the longer P6 and P7 continue below it."
-     },
-     {
-      "key": "C",
-      "text": "P8 and a pointer, because the pointer leads to the next hop of P8 and P8 picks the child to visit."
-     },
-     {
-      "key": "D",
-      "text": "P8 and a pointer, because a search that fails in the child node backs up to the root to read P8."
-     }
-    ],
-    "answer": "B",
-    "why": "P8 = 100* ends at the root's 100 entry, so the entry stores P8. P8 is already 3 bits long and has no expansions. P6 = 1000* and P7 = 100000* also begin with 100 and are longer. So the entry also needs a pointer to the child node that stores them. A search on 100 remembers P8 as it follows the pointer, and never backs up. It returns P8 only if the child node has no longer match."
-   },
-   {
-    "id": "m5q38",
-    "n": 38,
-    "type": "MCQ",
-    "section": "Multibit tries: Fixed-Stride",
-    "stem": "Consider a multibit trie with a stride of 2, so each node reads 2 bits of the address. The trie was built from the following five prefixes, after controlled prefix expansion to lengths 2 and 4:\nQ11 = 1*\nQ12 = 10*\nQ13 = 1011*\nQ14 = 110*\nQ15 = 1111*\nA packet arrives with a destination address that begins with 1110.\nWhich prefix does the search return for this address?",
-    "figures": [
-     {
-      "src": "img/7bc34d1e7d57.png",
-      "caption": "Multibit trie with a stride of 2"
-     }
-    ],
-    "options": [
-     {
-      "key": "A",
-      "text": "Q11 = 1*, the last prefix the search passed, stored in the 11 entry of the root."
-     },
-     {
-      "key": "B",
-      "text": "Q15 = 1111*, the last prefix the search passed, stored in the 11 entry of the child."
-     },
-     {
-      "key": "C",
-      "text": "No prefix: the 10 entry of the child node is empty, so the search finds no match."
-     },
-     {
-      "key": "D",
-      "text": "Q14 = 110*, the last prefix the search passed, stored in the child node below 11."
-     }
-    ],
-    "answer": "A",
-    "why": "At the root, the first 2 bits are 11. The 11 entry holds Q11, expanded from 1* to 11*, and a pointer. The search remembers Q11 and follows the pointer. In the child node, the 10 entry is empty. So the search stops and returns Q11, the prefix it remembered at the root. Q15 = 1111* does not match, because bits 3 and 4 are 10. Q14 = 110* expands to 1100* and 1101*, and neither matches."
-   },
-   {
-    "id": "m5q39",
-    "n": 39,
     "type": "TF",
-    "section": "Multibit Tries: Variable Stride",
-    "stem": "A variable-stride trie lets each node read a different number of bits. A dynamic program chooses these strides. It builds a unibit trie of the database, then works up from the bottom, reusing the best strides found for each subtrie. It runs about once a day.\nThe dynamic program chooses the strides to minimize the memory that the trie uses.",
+    "section": "DDoS Mitigation Techniques: BGP Blackholing Limitations and Problems",
+    "stem": "A company pays a scrubbing service to clean its incoming traffic. The company has two upstream providers, provider A and provider B, and each provider has its own link to the company. All traffic toward the company crosses provider A or provider B before it is diverted to the scrubbing service. One of the company's hosts comes under a DDoS attack, and attack traffic arrives through both providers. The company asks both providers to blackhole the /32 address of the host. Provider A honors the request, and provider B rejects it. The legitimate traffic toward the host that arrives through provider A is discarded before it reaches the scrubbing service.",
     "figures": [],
     "options": [
      {
@@ -5521,336 +2164,139 @@ window.MODULES = [
      }
     ],
     "answer": "True",
-    "why": "The line rate and the memory speed fix the number of memory accesses first, which fixes the height of the trie. For that height, the dynamic program picks the strides that use the least memory."
+    "why": "Provider A discards everything toward the /32, including legitimate traffic, before it can reach the scrubbing service."
    }
   ]
  },
  {
-  "n": 6,
-  "title": "Router Design and Algorithms (Part 2)",
+  "n": 10,
+  "label": "10",
+  "title": "Internet Surveillance and Censorship",
   "questions": [
    {
-    "id": "m6q1",
+    "id": "m10q1",
     "n": 1,
     "type": "MCQ",
-    "section": "Why We Need Packet Classification?",
-    "stem": "Consider edge router R, which connects three subnets to two outbound links, L1 and L2. Site S1 is in Subnet 1, site S2 is in Subnet 2, and the third subnet is Subnet X. Links L1 and L2 lead to remote networks, including Subnet D, which holds host D, and Subnet Y.\nRouter R forwards traffic by longest prefix matching on the destination IP address. Router R must also apply three rules:\nRule 1: send video traffic from site S1 to host D over link L1, and all other traffic to D over link L2. Rule 2: drop all traffic from site S2.\nRule 3: reserve 50 Mbps for traffic from Subnet X to Subnet Y.\nWhich of the three rules can router R apply using longest prefix matching on the destination IP address alone?",
+    "section": "Example DNS Censorship Techniques (1)",
+    "stem": "The Great Firewall of China censors some domains by DNS injection. The firewall watches DNS queries as they leave China. A client in China sends a DNS query for a blocked domain.\nHow does the firewall use DNS injection to stop the client from reaching the blocked domain?",
+    "figures": [],
+    "options": [
+     {
+      "key": "A",
+      "text": "It sends a forged A record that reaches the client before the genuine reply"
+     },
+     {
+      "key": "B",
+      "text": "It alters the address in the genuine reply as the reply crosses the border"
+     },
+     {
+      "key": "C",
+      "text": "It withdraws the BGP routes to the domain's authoritative name servers"
+     },
+     {
+      "key": "D",
+      "text": "It edits the records held on the domain's authoritative name servers"
+     }
+    ],
+    "answer": "A",
+    "why": "The firewall is an on-path system that sits beside the traffic and inspects packets as they pass. It cannot remove or rewrite the genuine reply already in flight, so its only option is to inject a forged A record of its own. The firewall sits closer to the client than the real name server, so the forged answer arrives first. The client caches that first answer and discards the genuine reply as a duplicate. Altering the genuine reply at the border fails, because the firewall is not in the forwarding path."
+   },
+   {
+    "id": "m10q2",
+    "n": 2,
+    "type": "MCQ",
+    "section": "Example DNS Censorship Techniques (1)",
+    "stem": "Host H and DNS resolver R are both inside China. The path between H and R does not pass through any of China's border autonomous systems. The name server of the blocked domain is outside China.\nIn this scenario, the Great Firewall of China's forged answers always carry one of 174 known Bad IP addresses. R discards every answer that carries one of these addresses, and then waits for the next answer.\nHost H sends R a DNS query for the blocked domain. R then queries the domain's name server.\nWhich answer does host H finally receive?",
     "figures": [
      {
-      "src": "img/8a544a05b2df.png",
-      "caption": "Edge router R between source and destination subnets"
+      "src": "img/0746c248d822.jpeg",
+      "caption": "Host H, resolver R and the domain's name server"
      }
     ],
     "options": [
      {
       "key": "A",
-      "text": "Rule 2 only. A table entry for Subnet 2 matches the packets that site S2 sends."
+      "text": "A forged answer, because the firewall also forges a reply to H's query sent to R"
      },
      {
       "key": "B",
-      "text": "Rules 1 and 3 only. An entry for Subnet D or Subnet Y selects the traffic each rule covers."
+      "text": "No answer, because the firewall deletes the genuine reply to R at the border"
      },
      {
       "key": "C",
-      "text": "All three. The operator can add a more specific destination prefix to match each rule."
+      "text": "The genuine answer, because the firewall cannot remove the genuine reply to R"
      },
      {
       "key": "D",
-      "text": "None. The lookup returns the next hop per prefix, regardless of the source or traffic type."
+      "text": "No answer, because R discards the genuine reply as a late duplicate"
      }
     ],
-    "answer": "D",
-    "why": "Longest prefix matching reads only the destination address. Every packet to one prefix gets the same next hop, however specific the prefix is. Each rule also depends on the source, and Rule 1 depends on the traffic type as well. An entry for Subnet 2 matches packets sent to Subnet 2, not packets sent from site S2. Matching several header fields at once is packet classification."
+    "answer": "C",
+    "why": "The query from H to R stays inside China and crosses no border autonomous system, where the injectors sit. R's query to the name server does cross the border, and the firewall answers it with a forged reply carrying a Bad IP address. R discards that reply and waits for the next answer. The firewall is on-path and cannot delete the genuine reply, so the genuine reply reaches R. R accepts it and passes the genuine answer to H."
    },
    {
-    "id": "m6q2",
-    "n": 2,
-    "type": "TF",
-    "section": "Packet Classification: Simple Solutions",
-    "stem": "Consider a router that classifies packets by a linear search through a large list of rules. In front of the search, the router keeps a cache of recent results. On a cache hit, the router finds the result in one memory access. On a cache miss, the router runs the full linear search, which takes thousands of times longer than a cache hit. The cache hit rate is 98 percent.\nMost of the average classification time comes from the cache misses.",
-    "figures": [
-     {
-      "src": "img/23f09f8cd1c8.png",
-      "caption": "A classification cache in front of a linear search"
-     }
-    ],
-    "options": [
-     {
-      "key": "True",
-      "text": "True"
-     },
-     {
-      "key": "False",
-      "text": "False"
-     }
-    ],
-    "answer": "True",
-    "why": "A cache miss still costs a full linear search. Only 2 percent of packets miss, but each miss takes thousands of times as long as a hit. The misses add far more to the average than the hits do. A high hit rate cannot hide a slow miss."
-   },
-   {
-    "id": "m6q3",
+    "id": "m10q3",
     "n": 3,
     "type": "MCQ",
-    "section": "Fast Searching Using Set-Pruning Tries",
-    "stem": "Consider a two-field packet classifier that matches packets on a destination prefix and a source prefix. The classifier is a set-pruning trie. A destination trie indexes the destination prefixes, and each valid destination node points to its own source trie.\nLet D be one valid destination node, such as 00*.\nWhich rules must the source trie at node D hold?",
+    "section": "Example DNS Censorship Techniques (1)",
+    "stem": "The Great Firewall of China blocks the domain example.com by DNS injection, and by no other technique. The firewall's blocklist contains a rule for the keyword example.com. The rule matches any requested name that ends with example.com.\nWebsite P is www.newsportal.org, and its server has the same IP address as example.com.\nWebsite Q is myexample.com, and its server has an IP address of its own.\nNeither website is related to example.com. Both websites and their name servers are outside China. No other rule in the blocklist matches the name of P or Q.\nWhich of the two websites can users in China still reach?",
     "figures": [
      {
-      "src": "img/288bf86d9dcb.jpeg",
-      "caption": "A set-pruning trie: a destination trie with source tries"
+      "src": "img/dff165d41e17.jpeg",
+      "caption": "Two websites outside China and the firewall's rule for example.com"
      }
     ],
     "options": [
      {
       "key": "A",
-      "text": "Only the rules whose destination prefix is exactly D, stored once in that source trie."
+      "text": "Website Q only"
      },
      {
       "key": "B",
-      "text": "Every rule whose destination prefix is D or a longer prefix below D, such as 000* or 001*."
+      "text": "Website P only"
      },
      {
       "key": "C",
-      "text": "Every rule whose destination prefix is D or a shorter prefix above D, such as *."
+      "text": "Neither website"
      },
      {
       "key": "D",
-      "text": "Only the rules that remain after broader rules overlapping with D's rules are pruned out."
-     }
-    ],
-    "answer": "C",
-    "why": "A packet that matches destination prefix D also matches every shorter prefix of D, up to the wildcard *. Rules with those destinations can apply to it, so the source trie at D holds copies of them all. One walk down that trie finds the least-cost rule. Keeping only the rules for D is the backtracking layout. A longer prefix such as 000* need not match the packet."
-   },
-   {
-    "id": "m6q4",
-    "n": 4,
-    "type": "MCQ",
-    "section": "Fast Searching Using Set-Pruning Tries",
-    "stem": "Consider a router that performs two-field packet classification on N rules with a set-pruning trie. Some rules have the wildcard destination prefix *.\nAs N grows, which cost of the set-pruning trie grows fastest in the worst case?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "Lookup time, because each search climbs back up to check the source tries of ancestors."
-     },
-     {
-      "key": "B",
-      "text": "Update time, because the switch pointers must be recomputed every time a rule changes."
-     },
-     {
-      "key": "C",
-      "text": "Power use, because the router compares every stored rule in parallel on each lookup."
-     },
-     {
-      "key": "D",
-      "text": "Memory, because rules with broad destination prefixes are copied into many source tries."
-     }
-    ],
-    "answer": "D",
-    "why": "A rule with the wildcard destination * matches every destination. Set pruning copies such a rule into the source trie of every destination prefix, so memory can grow to about N squared. A lookup is still one walk down the destination trie and one source trie. Climbing to ancestor tries is the cost of backtracking, and recomputing switch pointers is the cost of the grid of tries. Comparing every rule in parallel is how a ternary CAM works."
-   },
-   {
-    "id": "m6q5",
-    "n": 5,
-    "type": "MCQ",
-    "section": "Fast Searching Using Set-Pruning Tries",
-    "stem": "Consider a router that classifies packets on two fields, the destination prefix and the source prefix. The rule database of the router contains the six rules in the table. The router stores these rules in a set-pruning trie. Each distinct destination prefix in the table has its own source trie.\nIn how many source tries does the set-pruning trie store rule R3?",
-    "figures": [
-     {
-      "src": "img/4fcbbfc05ad5.png",
-      "caption": "A rule database with six two-field rules"
-     }
-    ],
-    "options": [
-     {
-      "key": "A",
-      "text": "One: only the source trie at its own destination prefix, *."
-     },
-     {
-      "key": "B",
-      "text": "Four: the source tries of the other destination prefixes in the table."
-     },
-     {
-      "key": "C",
-      "text": "Five: the source tries of all the destination prefixes in the table."
-     },
-     {
-      "key": "D",
-      "text": "Six: one source trie for each of the six rules in the table."
-     }
-    ],
-    "answer": "C",
-    "why": "The destination prefix * matches every destination, so rule R3 can apply to any packet. Set pruning copies R3 into the source trie of every destination prefix in the table: *, 1*, 10*, 11* and 101*. That makes five tries. The trie at * counts, because a packet whose destination starts with 0 ends its destination search there. R2 and R6 share 10*, so six rules give five tries. Keeping R3 only at * is the backtracking layout."
-   },
-   {
-    "id": "m6q6",
-    "n": 6,
-    "type": "MCQ",
-    "section": "Reducing Memory Using Backtracking",
-    "stem": "Consider a router that performs two-field packet classification on destination and source prefixes. The router holds N rules, and each field is at most W bits long. The router replaces its set-pruning trie with a backtracking trie.\nWhat does the router give up?",
-    "figures": [],
-    "options": [
-     {
-      "key": "A",
-      "text": "Lookup speed."
-     },
-     {
-      "key": "B",
-      "text": "Accuracy."
-     },
-     {
-      "key": "C",
-      "text": "Update speed."
-     },
-     {
-      "key": "D",
-      "text": "Memory."
-     }
-    ],
-    "answer": "A",
-    "why": "Backtracking stores each rule once, in the source trie of its own destination prefix. Memory falls from O(N squared) to O(NW). A matching rule may sit at an ancestor destination prefix, so the search climbs back up and checks up to W source tries. Worst-case lookup rises to O(W squared). No rule is missed. Switch pointers belong to the grid of tries."
-   },
-   {
-    "id": "m6q7",
-    "n": 7,
-    "type": "MCQ",
-    "section": "Reducing Memory Using Backtracking",
-    "stem": "Consider a router that classifies packets on two header fields: the destination prefix and the source prefix. Each field is 32 bits long. The classifier is designed as a backtracking trie built from 1-bit tries. In the worst case, about how many memory accesses does it take to classify a single packet?",
-    "figures": [
-     {
-      "src": "img/093ee9f71ac4.png",
-      "caption": "Two 32-bit header fields and a 1-bit trie"
-     }
-    ],
-    "options": [
-     {
-      "key": "A",
-      "text": "64 accesses, 32 in the destination trie plus 32 in a single source trie."
-     },
-     {
-      "key": "B",
-      "text": "32 accesses, one for each of the 32 header bits in a single walk."
-     },
-     {
-      "key": "C",
-      "text": "1,024 accesses, because up to 32 source tries are searched at 32 each."
-     },
-     {
-      "key": "D",
-      "text": "8 accesses, one for each 4-bit step through a 32-bit field."
-     }
-    ],
-    "answer": "C",
-    "why": "W is the number of bits in each field, so W = 32 here. With 1-bit tries, one walk down a trie takes up to W accesses. Backtracking walks the destination trie, then searches the source trie of the longest match and of every ancestor with a nonempty source trie. In the worst case, that is W source tries at W accesses each, or 32 × 32 = 1,024. A count of 32 is a single walk, and 64 is two walks. A count of 8 is a single walk with 4-bit tries."
-   },
-   {
-    "id": "m6q8",
-    "n": 8,
-    "type": "MCQ",
-    "section": "Grid of Tries",
-    "stem": "Consider a router that classifies packets on two header fields. The router replaces its backtracking trie with a grid of tries.\nThe grid of tries stores a precomputed switch pointer at each failure point in the source tries. What does the router give up, compared with backtracking?",
-    "figures": [
-     {
-      "src": "img/68763dab0506.jpeg",
-      "caption": "A grid of tries with switch pointers"
-     }
-    ],
-    "options": [
-     {
-      "key": "A",
-      "text": "Memory."
-     },
-     {
-      "key": "B",
-      "text": "Update speed."
-     },
-     {
-      "key": "C",
-      "text": "Accuracy."
-     },
-     {
-      "key": "D",
-      "text": "Worst-case lookup speed."
+      "text": "Both websites"
      }
     ],
     "answer": "B",
-    "why": "Switch pointers are computed from the rule set, so a rule change means recomputing them. Updates are far rarer than lookups, so the trade is acceptable. Each rule is still stored once, so memory stays O(NW). The pointers replace the climb back up the destination trie, so the worst-case lookup falls to O(W). The tries they skip hold only source prefixes shorter than the best match already found."
+    "why": "The rule matches any requested name that ends with example.com. The name myexample.com ends with that string, so the firewall forges answers for Q even though Q is unrelated. This is overblocking caused by suffix matching, the same effect that blocks purefacebook.com along with facebook.com. The name www.newsportal.org matches no rule, so P resolves normally and stays reachable. DNS injection acts on names rather than addresses, so the IP address that P shares with example.com does not matter."
    },
    {
-    "id": "m6q9",
-    "n": 9,
-    "type": "MCQ",
-    "section": "Grid of Tries",
-    "stem": "Consider a grid of tries for two-field packet classification. Each rule is stored exactly once in the source trie of its own destination prefix node. At every failure point in a source trie, the structure embeds a precomputed switch pointer.\nWhich step of the backtracking search do the switch pointers replace?",
-    "figures": [
-     {
-      "src": "img/ae3f837b5653.jpeg",
-      "caption": "A grid of tries with a switch pointer"
-     }
-    ],
-    "options": [
-     {
-      "key": "A",
-      "text": "Traversing the source trie associated with the longest matching destination prefix."
-     },
-     {
-      "key": "B",
-      "text": "Tracking and updating the best matching rule found so far during the search."
-     },
-     {
-      "key": "C",
-      "text": "Climbing back up the destination trie to search the source tries of ancestor nodes."
-     },
-     {
-      "key": "D",
-      "text": "Re-running the destination prefix lookup, because the pointer caches its earlier result."
-     }
-    ],
-    "answer": "C",
-    "why": "When a source trie search fails, plain backtracking climbs back up the destination trie to search the source tries of ancestors. A precomputed switch pointer at the failure point jumps straight to the next source trie that could still hold a match. The search still walks the source trie at the longest destination match, and it still tracks the best match so far. The destination lookup runs once."
-   },
-   {
-    "id": "m6q10",
-    "n": 10,
-    "type": "MCQ",
-    "section": "Scheduling and Head of Line Blocking",
-    "stem": "Consider an input-queued crossbar switch where each input port maintains a single FIFO queue. The crossbar is scheduled using the take a ticket scheme.\nDuring the current packet time slot:\nThe head-of-line packet at Input A is destined for Output 1.\nThe head-of-line packet at Input B is also destined for Output 1.\nThe scheduler awards Output 1 to Input A.\nThe second packet in queue at Input B is destined for Output 2, which is idle.\nWhat packet does Input B transmit during this time slot?",
-    "figures": [
-     {
-      "src": "img/3e261c978f5c.png",
-      "caption": "An input-queued crossbar with one FIFO queue per input"
-     }
-    ],
-    "options": [
-     {
-      "key": "A",
-      "text": "Nothing, because its packet for Output 2 waits behind the head-of-line packet for Output 1."
-     },
-     {
-      "key": "B",
-      "text": "Its second packet (destined for Output 2), which bypasses the blocked head-of-line packet."
-     },
-     {
-      "key": "C",
-      "text": "Its head-of-line packet, which Output 1 carries at the same time as Input A's packet."
-     },
-     {
-      "key": "D",
-      "text": "Its head-of-line packet, redirected to idle Output 2 so that Output 2 does not sit idle."
-     }
-    ],
-    "answer": "A",
-    "why": "Input B has a single FIFO queue, so only its head-of-line packet can be considered. Output 1 is granted to Input A, so that packet waits. The packet for Output 2 waits behind it, although Output 2 is idle. This wait is head-of-line blocking. A crossbar output connects to one input at a time, and a packet goes only to the output its lookup chose."
-   },
-   {
-    "id": "m6q11",
-    "n": 11,
+    "id": "m10q4",
+    "n": 4,
     "type": "TF",
-    "section": "Scheduling and Head of Line Blocking",
-    "stem": "Consider router R, which has an N by N input-queued crossbar switch. The switch is scheduled by the take a ticket algorithm. Each input port uses a single FIFO queue.\nEvery input queue holds a large number B of packets for Output 1, then B packets for Output 2, and so on up to Output N.\nWhile the switch works through the packets for Output 1, several inputs can send packets at the same time.",
+    "section": "Example DNS Censorship Techniques (1)",
+    "stem": "The Great Firewall of China blocks some domains by DNS injection. Researchers send one DNS query for a domain through a resolver in China. The query returns the correct address for the domain. Assume that about 0.5 to 2 percent of queries for a blocked domain return the correct address.\nThis result shows that the domain is not on the firewall's blocklist.",
+    "figures": [],
+    "options": [
+     {
+      "key": "True",
+      "text": "True"
+     },
+     {
+      "key": "False",
+      "text": "False"
+     }
+    ],
+    "answer": "False",
+    "why": "The statement is false. The assumed rate means that about 0.5 to 2 percent of queries for a blocked domain still return the correct address. Packet loss, rate limiting or overloaded injectors cause these misses. One clean result therefore fits a blocked domain as well as an unblocked one. Seeing censorship is strong evidence that it exists, but not seeing it is weak evidence, so the query must be repeated."
+   },
+   {
+    "id": "m10q5",
+    "n": 5,
+    "type": "TF",
+    "section": "Example DNS Censorship Techniques (1)",
+    "stem": "Researchers probe many open DNS resolvers in China, each once an hour. In each probe, the researchers query one resolver for three blocked domains and for one popular benign domain as a control. In one probe, the resolver returns no answer for the benign domain. In the same probe, the queries for the three blocked domains return addresses from a pool of 174 Bad IP addresses. The Great Firewall of China uses this pool in its forged answers.\nThe researchers count the answers from this probe when they compute the percentage of resolvers that return polluted answers.",
     "figures": [
      {
-      "src": "img/917bae90b2f5.png",
-      "caption": "The FIFO input queues of a crossbar router"
+      "src": "img/abdf37f69451.jpeg",
+      "caption": "The queries and answers in one probe of an open DNS resolver in China"
      }
     ],
     "options": [
@@ -5864,117 +2310,66 @@ window.MODULES = [
      }
     ],
     "answer": "False",
-    "why": "While the switch works through the packets for Output 1, every input has a packet for Output 1 at the head of its queue. Output 1 can take only one packet per time slot, so only one input sends and the other N-1 wait. The other N-1 outputs sit idle. For large B, throughput falls to 1/N of capacity."
+    "why": "The statement is false, because the benign domain is the control for each probe. When the control query gets no answer, the probe shows a connectivity problem, not censorship. The researchers therefore discard the whole probe, including the three answers for the blocked domains. Those answers carry Bad IP addresses, yet they are not counted toward the percentage of resolvers that return polluted answers. This rule keeps ordinary network failures from being confused with the firewall's behavior."
    },
    {
-    "id": "m6q12",
-    "n": 12,
+    "id": "m10q6",
+    "n": 6,
     "type": "MCQ",
-    "section": "Avoiding Head of Line Blocking",
-    "stem": "Consider an N by N crossbar switch with input queueing. The designer replaces the single FIFO queue at each input port with N Virtual Output Queues (VOQs), one per output port.\nWhy does this change remove head-of-line blocking?",
-    "figures": [
-     {
-      "src": "img/2810691c09d8.png",
-      "caption": "A FIFO input queue and virtual output queues"
-     }
-    ],
+    "section": "Example DNS Censorship Techniques (2)",
+    "stem": "The Great Firewall of China inspects web requests with an intrusion detection system that sits beside a router on the path. A client outside China sends a web request to a server inside China. The request contains a keyword that the firewall flags.\nHow does the firewall stop this connection?",
+    "figures": [],
     "options": [
      {
       "key": "A",
-      "text": "Each input port can now transmit packets from all N of its VOQs in a single time slot."
+      "text": "It removes the packets of the request from the outgoing queue of the router"
      },
      {
       "key": "B",
-      "text": "Packets for an idle output port no longer share a queue with packets for a busy output port."
+      "text": "It returns a forged A record so that the client connects to the wrong host"
      },
      {
       "key": "C",
-      "text": "Packets for busy output ports are dropped from their VOQs, so they no longer block others."
+      "text": "It rewrites the request so that the server receives it without the keyword"
      },
      {
       "key": "D",
-      "text": "Concentrator hardware randomly selects winning packets whenever inputs contend for an output."
+      "text": "It sends forged TCP resets to the endpoints to tear the connection down"
      }
     ],
-    "answer": "B",
-    "why": "A single FIFO queue causes head-of-line blocking because packets for different outputs share one line. VOQs split the packets at each input port into N queues, one per output. A packet for an idle output can then be scheduled while a packet for a busy output waits in its own VOQ. Each input still sends from one VOQ per time slot. Concentrators belong to Knockout, which removes input queueing instead of splitting it."
+    "answer": "D",
+    "why": "The IDS is out-of-band: the router places each packet in its outgoing queue at once and passes a copy to the IDS. The IDS finds the keyword by deep packet inspection, a signature match on the payload. Because it is a separate device, it cannot pull the request out of the queue or rewrite it. Its only action is to send forged TCP resets to both endpoints to tear the connection down. Removing the packets from the queue fails, because the router may forward them before the IDS reaches a verdict."
    },
    {
-    "id": "m6q13",
-    "n": 13,
-    "type": "MCQ",
-    "section": "Avoiding Head of Line Blocking",
-    "stem": "Consider an input-queued crossbar switch using Virtual Output Queues (VOQs), scheduled by Parallel Iterative Matching (PIM).\nIn the Request phase of a round, Inputs A, B and C all send requests to Output 3.\nHow does Output 3 respond in the Grant phase?",
-    "figures": [
-     {
-      "src": "img/76466632d0f7.png",
-      "caption": "Inputs A, B and C each request Output 3"
-     }
-    ],
-    "options": [
-     {
-      "key": "A",
-      "text": "It randomly selects one input among A, B, and C, and grants only that input."
-     },
-     {
-      "key": "B",
-      "text": "It queues all three requests and grants them in arrival order over later rounds."
-     },
-     {
-      "key": "C",
-      "text": "It grants the input that sent the fewest requests, to maximize the total matches."
-     },
-     {
-      "key": "D",
-      "text": "It grants requests to all three inputs at once, letting the inputs decide which one sends."
-     }
-    ],
-    "answer": "A",
-    "why": "PIM runs three phases in each round: Request, Grant and Accept. In the Grant phase, an output that receives requests from several inputs picks exactly one input at random and grants that input. The choice is random, so it does not depend on arrival order or on how many requests each input sent. The inputs choose among their grants only in the Accept phase."
-   },
-   {
-    "id": "m6q14",
-    "n": 14,
-    "type": "MCQ",
-    "section": "Avoiding Head of Line Blocking",
-    "stem": "Consider a crossbar switch with Virtual Output Queues (VOQs) and scheduled by Parallel Iterative Matching (PIM).\nIn the Request phase of the current cell time slot, Input A requests Output 1 and Output 4, and Input B requests Output 1 only. No other input requests Output 4. In the Grant phase, Output 1 picks Input B at random and grants it.\nWhat happens to Input A in the rest of this cell time slot?",
-    "figures": [
-     {
-      "src": "img/32fbe95ded55.png",
-      "caption": "PIM requests and a grant in one cell time slot"
-     }
-    ],
-    "options": [
-     {
-      "key": "A",
-      "text": "Input A transmits nothing during this cell time slot and retries Output 1 in the next slot."
-     },
-     {
-      "key": "B",
-      "text": "Output 4 grants Input A, so Input A accepts it and sends to Output 4 in this cell time slot."
-     },
-     {
-      "key": "C",
-      "text": "Input A transmits to Output 1 immediately after Input B finishes, within the same cell time slot."
-     },
-     {
-      "key": "D",
-      "text": "Output 4 waits for Output 1 to decide, so Input A receives its grant in the next cell time slot."
-     }
-    ],
-    "answer": "B",
-    "why": "In PIM, each input requests every output it has queued packets for, and each output grants on its own. Output 4 has only Input A's request, so it grants Input A. Input A holds one grant and accepts it. Input A sends to Output 4 while Input B sends to Output 1. An output connects to one input per cell time slot, so Input A cannot follow Input B on Output 1."
-   },
-   {
-    "id": "m6q15",
-    "n": 15,
+    "id": "m10q7",
+    "n": 7,
     "type": "TF",
-    "section": "Avoiding Head of Line Blocking",
-    "stem": "Consider an input-queued crossbar switch using Virtual Output Queues (VOQs) and scheduled by Parallel Iterative Matching (PIM).\nInput A holds packets in its VOQs for busy Output 1 and for idle Output 2.\nIn the Request phase of the current round, Input A requests Output 2 without waiting for its packet for Output 1 to be sent.",
+    "section": "Example DNS Censorship Techniques (2)",
+    "stem": "The Great Firewall of China sits beside a router on the path of a TCP connection. The firewall flags a web request on this connection. The firewall sends forged TCP resets to both endpoints of the connection. Both endpoints ignore the resets.\nThe transfer of data on this connection fails.",
+    "figures": [],
+    "options": [
+     {
+      "key": "True",
+      "text": "True"
+     },
+     {
+      "key": "False",
+      "text": "False"
+     }
+    ],
+    "answer": "False",
+    "why": "The statement is false. The firewall sits beside the router and injects resets, but it cannot remove the genuine packets, which pass through unharmed. If both endpoints ignore the resets, the connection is never torn down, and the transfer completes. Blocking by reset works only when the endpoints obey a packet that the censor forged. Dropping the packets instead would require moving the filtering into the forwarding path, the expensive design that the out-of-band architecture avoids."
+   },
+   {
+    "id": "m10q8",
+    "n": 8,
+    "type": "TF",
+    "section": "Example DNS Censorship Techniques (2)",
+    "stem": "Consider a client outside China, a web server in China, and the Great Firewall of China beside a router on the path between them. The client runs an unmodified TCP stack. The application on the client keeps the connection open.\nThe figure numbers the events in time order:\nSteps 1 to 3: The client opens a TCP connection to the server, and the three-way handshake completes.\nStep 4: The client sends a web request that contains a keyword the firewall flags.\nSteps 5 to 7: Three forged TCP resets from the firewall reach the client. Their sequence numbers are spaced apart.\nStep 8: The server's reply with the start of the page reaches the client.\nStep 9: The TCP stack at the client answers that reply by sending a reset of its own to the server.\nStep 10: More of the page reaches the client.\nThe reset from the client shows that the TCP stack at the client accepted one of the three forged resets.",
     "figures": [
      {
-      "src": "img/7481fda1d25a.png",
-      "caption": "Virtual output queues (VOQs) at Input A of a crossbar"
+      "src": "img/f9e9e70180d0.jpeg",
+      "caption": "A flagged web request through the Great Firewall of China"
      }
     ],
     "options": [
@@ -5988,333 +2383,1052 @@ window.MODULES = [
      }
     ],
     "answer": "True",
-    "why": "Virtual output queues keep a separate queue for each output port. In the Request phase of PIM, an input sends requests in parallel to all output ports for which it has queued packets. Input A requests Output 1 and Output 2 at the same time."
+    "why": "The statement is true, since modern TCP stacks reject a reset whose sequence number falls outside the expected window. The firewall cannot know the window, so it sends three resets at spaced sequence numbers. A host answers an unexpected TCP packet with a reset. The client's reset in step 9 shows that one forged reset fell inside the window and aborted the connection. Step 10 shows the genuine page still arriving, because the firewall cannot remove packets."
    },
    {
-    "id": "m6q16",
+    "id": "m10q9",
+    "n": 9,
+    "type": "MCQ",
+    "section": "Example DNS Censorship Techniques (2)",
+    "stem": "The Great Firewall of China inspects web requests for flagged keywords. A client outside China requests a page from a web server in China. The request contains a keyword that the firewall flags, and the firewall tears the connection down. One minute later, the same client opens a new TCP connection to the same server from a new source port. The three-way handshake completes. A reset arrives at the client before the client sends any request on the new connection. Assume that, after a flagged request, the firewall continues to block some traffic for about 20 minutes.\nWhat explains this reset?",
+    "figures": [],
+    "options": [
+     {
+      "key": "A",
+      "text": "The firewall blocks clients outside China from reaching this server for a period"
+     },
+     {
+      "key": "B",
+      "text": "The firewall blocks traffic between this client and this server for a period"
+     },
+     {
+      "key": "C",
+      "text": "The firewall blocks this client from reaching servers in China for a period"
+     },
+     {
+      "key": "D",
+      "text": "The web server refuses new connections from a client that sent the keyword"
+     }
+    ],
+    "answer": "B",
+    "why": "After one flagged connection, the firewall blocks further traffic between the same two hosts for a period. The block covers the client and server as a pair, so a new source port does not escape it. The new connection opens one minute later, well inside the assumed block of about 20 minutes. The firewall waits for the SYN-ACK, which shows it sequence values the server will accept, and then forges a reset. The reset comes from the firewall, not the server, so the option blaming the web server fails."
+   },
+   {
+    "id": "m10q10",
+    "n": 10,
+    "type": "MCQ",
+    "section": "Example DNS Censorship Techniques (2)",
+    "stem": "A censor controls the gateway between a regional network and the Internet. It wants to block one article on a large news site. The rest of the site, and other sites at the same IP address, must stay reachable. The site serves its pages over plain HTTP.\nWhich technique meets these goals?",
+    "figures": [],
+    "options": [
+     {
+      "key": "A",
+      "text": "Relaying requests through a proxy that refuses the article's URL"
+     },
+     {
+      "key": "B",
+      "text": "Returning forged DNS answers to lookups for the article's URL"
+     },
+     {
+      "key": "C",
+      "text": "Withdrawing the BGP route that covers the address of the news site"
+     },
+     {
+      "key": "D",
+      "text": "Resetting the connections that request pages from the news site"
+     }
+    ],
+    "answer": "A",
+    "why": "The site serves plain HTTP, so a proxy that relays each request sees the full URL. The proxy can refuse the one article and pass every other page, since proxy-based inspection reaches the level of a single web page. A DNS lookup carries only the host name, so forged DNS answers block the whole site. Withdrawing the BGP route, or resetting every connection to the site, also blocks the whole site. The route withdrawal also cuts off the other sites at the same IP address."
+   },
+   {
+    "id": "m10q11",
+    "n": 11,
+    "type": "MCQ",
+    "section": "Example DNS Censorship Techniques (2)",
+    "stem": "All traffic and DNS queries that leave a country pass through the equipment of a national censor. The users' hosts and mail servers are inside the country. These hosts and mail servers run standard, unmodified software. The website www.example.org serves its pages over plain HTTP. Its web server shares an IP address with 60 other websites, each with its own domain name. Mail for addresses at example.org goes to a mail server at a different IP address. The web server and the mail server for example.org are outside the country.\nThe censor has four goals:\n1. Block www.example.org for the users in the country.\n2. Handle the traffic of the whole country.\n3. Keep the 60 other websites working.\n4. Keep mail to example.org working.\nWhich technique meets all four goals?",
+    "figures": [
+     {
+      "src": "img/d75535f7dc71.jpeg",
+      "caption": "A country, its national censor, and the servers for example.org"
+     }
+    ],
+    "options": [
+     {
+      "key": "A",
+      "text": "Forging the DNS answers for example.org and for every name under example.org"
+     },
+     {
+      "key": "B",
+      "text": "Dropping the packets that are sent to the IP address of the web server"
+     },
+     {
+      "key": "C",
+      "text": "Passing the country's web traffic through proxies that refuse the site's pages"
+     },
+     {
+      "key": "D",
+      "text": "Resetting web requests for the site from an IDS that sits beside a router"
+     }
+    ],
+    "answer": "D",
+    "why": "Forging DNS answers for example.org blocks the whole domain, including the mail server's name, so mail fails goal 4. Dropping packets to the web server's address takes down the 60 other sites, which fails goal 3. A proxy relays every byte and cannot carry a country's traffic, which fails goal 2. An IDS beside the router inspects copies of packets and resets only the connections that request www.example.org. The users' unmodified hosts obey these forged resets, and the IDS scales to national traffic."
+   },
+   {
+    "id": "m10q12",
+    "n": 12,
+    "type": "MCQ",
+    "section": "Why is DNS Manipulation Difficult to Measure?",
+    "stem": "A DNS measurement queries several resolvers for one domain. One resolver returns a different address from the others.\nWhy is this inconsistency on its own weak evidence of DNS manipulation?",
+    "figures": [],
+    "options": [
+     {
+      "key": "A",
+      "text": "DNS replies are encrypted, so their contents cannot be compared"
+     },
+     {
+      "key": "B",
+      "text": "Content distribution networks and captive portals also cause this"
+     },
+     {
+      "key": "C",
+      "text": "Packet loss can change the address that a DNS reply carries"
+     },
+     {
+      "key": "D",
+      "text": "Censors return the correct address and block the connection later"
+     }
+    ],
+    "answer": "B",
+    "why": "Detecting an inconsistent answer is easy, but manipulation means an inconsistent answer that reflects an intent to restrict access. Many innocent causes produce inconsistent answers. A content distribution network returns different addresses in different regions by design. A server may host many sites at one address, a captive portal redirects everything, and a resolver may be misconfigured. Each of these looks like manipulation from a single measurement, so one differing address shows an inconsistency but not the intent behind it."
+   },
+   {
+    "id": "m10q13",
+    "n": 13,
+    "type": "TF",
+    "section": "Why is DNS Manipulation Difficult to Measure?",
+    "stem": "A censor forges DNS answers. The forged answers carry no known fingerprint that marks them as forged.\nA measurement system needs several independent signals before it can classify a DNS answer as manipulated.",
+    "figures": [],
+    "options": [
+     {
+      "key": "True",
+      "text": "True"
+     },
+     {
+      "key": "False",
+      "text": "False"
+     }
+    ],
+    "answer": "True",
+    "why": "The statement is true. Without a fingerprint such as a fixed pool of Bad IP addresses, a forged answer and an innocent wrong answer look identical. Content distribution networks, virtual hosting, captive portals and misconfigured resolvers all produce inconsistent answers. No single signal therefore separates censorship from ordinary variation, and several independent indications are needed. Iris follows this design and flags an answer only when it fails every consistency and verifiability check."
+   },
+   {
+    "id": "m10q14",
+    "n": 14,
+    "type": "MCQ",
+    "section": "Why is DNS Manipulation Difficult to Measure?",
+    "stem": "Researchers want to measure DNS censorship by sending queries through open resolvers. Most open resolvers are DNS forwarders in home routers. These home routers are open because of a configuration error.\nWhy should the researchers avoid these home routers?",
+    "figures": [],
+    "options": [
+     {
+      "key": "A",
+      "text": "Home routers cannot resolve names for clients outside their own LAN"
+     },
+     {
+      "key": "B",
+      "text": "Home routers are too slow to answer queries at measurement rates"
+     },
+     {
+      "key": "C",
+      "text": "The owner of a home router would appear to request banned content"
+     },
+     {
+      "key": "D",
+      "text": "The cached answers of home routers hide censorship from the researchers"
+     }
+    ],
+    "answer": "C",
+    "why": "Most open resolvers are DNS forwarders in home routers, open because of a configuration error. A query for a censored domain sent through one of them appears to come from that home network. A censor watching may conclude that the resident was trying to reach banned material. No one can reliably predict how a country would respond, and the penalties vary by region, by individual and by content. Researchers therefore use only infrastructure resolvers, even though that cuts about 4.2 million resolvers to 6,564."
+   },
+   {
+    "id": "m10q15",
+    "n": 15,
+    "type": "TF",
+    "section": "Why is DNS Manipulation Difficult to Measure?",
+    "stem": "Researchers measure censorship in one country from two vantage points. Both vantage points are in the network of the same ISP, in two different cities. Each probe is repeated many times. At both vantage points, connections that carry web requests with a flagged keyword are reset. At both vantage points, packets sent to the IP address of a news site are delivered.\nThe measurements show that the country does not block the news site by its IP address.",
+    "figures": [],
+    "options": [
+     {
+      "key": "True",
+      "text": "True"
+     },
+     {
+      "key": "False",
+      "text": "False"
+     }
+    ],
+    "answer": "False",
+    "why": "The statement is false. Censorship varies inside a country, because different ISPs implement filtering differently, at different layers of the protocol stack. One ISP may block by IP address while another blocks web requests by keyword. Both vantage points sit in the same ISP, so the repeated probes describe only that ISP's filtering. The second city adds no second ISP, and another ISP in the country could still block the news site by its IP address."
+   },
+   {
+    "id": "m10q16",
     "n": 16,
     "type": "MCQ",
-    "section": "Scheduling Introduction",
-    "stem": "Consider an output link queue on router R. The queue is served First-In, First-Out (FIFO) and uses tail drop: when the buffer is full, each newly arriving packet is dropped.\nA bulk backup transfer and several interactive remote login sessions share the output link. Traffic rises until the buffer is full.\nWhat is the drawback of FIFO with tail drop in this situation?",
+    "section": "Example Censorship Detection Systems and Their Limitations",
+    "stem": "A news site is hosted outside a censoring country. At the country's border, the censor drops every packet that the site sends into the country. Packets from the country to the site are delivered. DNS lookups for the site's name return the correct address everywhere. Researchers want to detect the block without controlling any machine inside the country. Their own measurement machine is outside the censoring country.\nWhich approach detects this block?",
     "figures": [
      {
-      "src": "img/0cc66d9467da.png",
-      "caption": "A FIFO output queue with tail drop at a router"
+      "src": "img/f275c60adb69.jpeg",
+      "caption": "A news site outside a censoring country"
      }
     ],
     "options": [
      {
       "key": "A",
-      "text": "Tail drop discards every packet that reaches the full buffer, so the backup locks out the sessions."
+      "text": "Iris, comparing answers from resolvers in the country with trusted answers"
      },
      {
       "key": "B",
-      "text": "Tail drop selectively discards bulk backup packets first, so the backup flow gets less than its fair share."
+      "text": "Probes from the researchers' machine to hosts in the country, checked for replies"
      },
      {
       "key": "C",
-      "text": "Scheduling overhead is too high for gigabit links, so packets wait while the scheduler decides."
+      "text": "Traceroute from the researchers' machine to the site, to find where packets stop"
      },
      {
       "key": "D",
-      "text": "Tail drop reorders packets within individual flows, which TCP then reads as congestion signals."
+      "text": "Augur, measuring reachability between reflectors in the country and the site"
      }
     ],
-    "answer": "A",
-    "why": "Tail drop discards any packet that arrives while the buffer is full, from any flow. The bulk transfer fills the whole buffer. Packets from the remote login sessions then arrive at a full buffer and are dropped. The interactive sessions are locked out. FIFO decisions are fast enough for links above 40 gigabit, and one FIFO queue keeps each flow's packets in order."
+    "answer": "D",
+    "why": "DNS answers are correct everywhere, so Iris, which detects manipulation of names, finds nothing. The censor drops packets from the site into the country, while packets leaving the country are delivered. Probes and traceroute from the researchers' machine never use the path from the site into the country. Augur sends the site a spoofed SYN, which makes the site send a SYN-ACK to a reflector inside the country. If that SYN-ACK is dropped, the reflector's IP ID increases by one instead of two, which reveals the block."
    },
    {
-    "id": "m6q17",
+    "id": "m10q17",
     "n": 17,
     "type": "MCQ",
-    "section": "Scheduling Introduction",
-    "stem": "Consider an output link queue on router R. The queue is served First-In, First-Out (FIFO) and uses tail drop: when the buffer is full, each newly arriving packet is dropped.\nA bulk backup transfer and several remote login sessions share the output link. The backup keeps the buffer full, so packets from the remote login sessions are dropped as they arrive.\nWhat does router R need so that the backup can no longer lock out the remote login sessions?",
-    "figures": [
-     {
-      "src": "img/0cc66d9467da.png",
-      "caption": "A FIFO output queue with tail drop at a router"
-     }
-    ],
+    "section": "DNS Censorship: A Global Measurement Methodology",
+    "stem": "Iris chooses its vantage points among open DNS resolvers, and it aims to avoid resolvers in home networks. Four open resolvers answer Iris's first scan correctly. Iris then decides which of the four resolvers to keep.\nFor which resolver does Iris's decision defeat its aim of avoiding resolvers in home networks?",
+    "figures": [],
     "options": [
      {
       "key": "A",
-      "text": "A larger buffer, so that remote login packets find free space when they arrive."
+      "text": "A name server in a home network, whose PTR record is ns1.home-example.net"
      },
      {
       "key": "B",
-      "text": "A faster FIFO scheduler, so that packets leave before the buffer can fill."
+      "text": "A resolver run by a cloud host, whose PTR record is nameserver.cloud-example.com"
      },
      {
       "key": "C",
-      "text": "A single queue at the input port instead, so packets wait before they cross the switch."
+      "text": "A resolver run by an ISP, whose PTR record is resolver7.isp-example.net"
      },
      {
       "key": "D",
-      "text": "A way to tell the flows apart, so it can give each flow a fair share of the link."
-     }
-    ],
-    "answer": "D",
-    "why": "A single FIFO queue with tail drop has no say in which packets it drops, so the backup takes whatever buffer there is. A larger buffer fills the same way. FIFO is already fast enough for links above 40 gigabit, so speed is not the problem. One queue at the input is still one shared queue, and the lockout stays. The router must recognize each flow from its header fields, which is packet classification, so that a scheduler can give each flow its share."
-   },
-   {
-    "id": "m6q18",
-    "n": 18,
-    "type": "MCQ",
-    "section": "Scheduling Introduction",
-    "stem": "Consider a packet stream that travels a fixed route from a source to a destination. The stream carries one voice call and one file transfer, which can be told apart by their header fields:\nVoice call: needs strict low-latency guarantees at every router.\nFile transfer: needs high throughput, with no strict delay bounds.\nHow many flows is the packet stream considered to contain?",
-    "figures": [
-     {
-      "src": "img/d9cbb56fa5aa.png",
-      "caption": "A stream of voice and file transfer packets"
-     }
-    ],
-    "options": [
-     {
-      "key": "A",
-      "text": "One flow, because all of its packets travel the same route from source to destination."
-     },
-     {
-      "key": "B",
-      "text": "One flow, because all of its packets can be identified from the same header fields."
-     },
-     {
-      "key": "C",
-      "text": "Two flows, because the two traffic types need different grades of service."
-     },
-     {
-      "key": "D",
-      "text": "Two flows, because voice packets are smaller than file transfer packets."
-     }
-    ],
-    "answer": "C",
-    "why": "A flow shares one route and one grade of service. Voice needs strict delay bounds and file transfer does not, so there are two flows. A shared route or shared header fields is not enough. Packet size plays no part."
-   },
-   {
-    "id": "m6q19",
-    "n": 19,
-    "type": "MCQ",
-    "section": "Deficit Round Robin",
-    "stem": "Consider two flows, F1 and F2, that share a link under plain round robin. Both flows always have packets queued. F1 sends 1,500-byte packets, and F2 sends 100-byte packets.\nThe router then switches to Deficit Round Robin (DRR), which gives each flow a quantum and a deficit counter.\nWhich fairness problem of plain round robin does DRR correct?",
-    "figures": [
-     {
-      "src": "img/2b86eef40aa4.png",
-      "caption": "Flows F1 and F2 under plain round robin"
-     }
-    ],
-    "options": [
-     {
-      "key": "A",
-      "text": "Plain round robin grants F2 15 times more bandwidth, because smaller packets finish sooner."
-     },
-     {
-      "key": "B",
-      "text": "Plain round robin gives no delay bound, which DRR then guarantees with its deficit counter."
-     },
-     {
-      "key": "C",
-      "text": "Plain round robin gives both flows equal bandwidth, although F1's packets are 15 times larger."
-     },
-     {
-      "key": "D",
-      "text": "Plain round robin grants F1 15 times more bandwidth, as it counts packets rather than bits."
-     }
-    ],
-    "answer": "D",
-    "why": "Plain round robin sends one packet per flow in each round. F1's packets are 15 times larger than F2's, so F1 gets 15 times more bandwidth than F2. DRR corrects this by giving each flow a quantum in bytes and tracking its deficit across rounds. DRR guarantees bandwidth and gives no delay guarantee."
-   },
-   {
-    "id": "m6q20",
-    "n": 20,
-    "type": "MCQ",
-    "section": "Deficit Round Robin",
-    "stem": "Consider an output port scheduled by Deficit Round Robin (DRR). Flow F1 has a quantum Q1 = 600 bytes, and its deficit counter D1 starts at 0.\nF1's queue holds three packets, in order: 250 bytes, 700 bytes and 40 bytes.\nWhat does the scheduler do when it visits F1 in this round?",
-    "figures": [
-     {
-      "src": "img/da9a721a4b81.png",
-      "caption": "The queue of flow F1 under deficit round robin (DRR)"
-     }
-    ],
-    "options": [
-     {
-      "key": "A",
-      "text": "F1 transmits the 250-byte packet and retains a deficit counter of D1 = 350 bytes for its next turn."
-     },
-     {
-      "key": "B",
-      "text": "F1 transmits the 250-byte packet, and its deficit counter of 350 bytes is reset to 0 at the end of the turn."
-     },
-     {
-      "key": "C",
-      "text": "F1 transmits both the 250-byte and 700-byte packets, leaving its deficit counter at -350 bytes."
-     },
-     {
-      "key": "D",
-      "text": "F1 transmits the 250-byte and 40-byte packets by skipping the 700-byte packet, keeping a deficit of 310 bytes."
+      "text": "A home router that forwards queries, whose PTR record is dsl-17.isp-example.net"
      }
     ],
     "answer": "A",
-    "why": "The scheduler adds Q1 to D1, so F1 has 0 + 600 = 600 bytes of credit. F1 sends the 250-byte head packet, leaving 600 - 250 = 350 bytes. The 700-byte second packet exceeds 350 bytes, so F1's turn ends. F1's queue is not empty, so D1 = 350 carries over to the next round. The deficit counter never goes below zero. DRR also never serves packets out of queue order."
+    "why": "Iris keeps only resolvers whose PTR record begins with ns followed by digits, or with nameserver. Its reasoning is that an authoritative name server is infrastructure and a home router is not, but the filter is lossy in both directions. A home name server whose PTR record is ns1.home-example.net passes the test and is kept, so Iris queries through a home network. The resolver7 and dsl-17 resolvers fail the test, and the kept cloud resolver is infrastructure."
    },
    {
-    "id": "m6q21",
-    "n": 21,
+    "id": "m10q18",
+    "n": 18,
     "type": "MCQ",
-    "section": "Traffic Scheduling: Token Bucket",
-    "stem": "Consider a sender whose traffic is covered by a Service Level Agreement (SLA). The SLA sets an agreed traffic rate. The sender bursts above this rate. An edge router can enforce the SLA by traffic policing or by traffic shaping.\nHow does traffic policing differ from traffic shaping?",
+    "section": "DNS Censorship: A Global Measurement Methodology",
+    "stem": "Consider Iris measuring DNS manipulation through open resolvers. Iris resolves many domains through these resolvers. It annotates each returned address with data from the Censys dataset. It then makes an extra TLS connection to each address using Server Name Indication (SNI).\nWhy does Iris make this extra connection?",
     "figures": [],
     "options": [
      {
       "key": "A",
-      "text": "Policing queues non-conforming packets until they conform; shaping drops or marks them at once."
+      "text": "It confirms that the resolver is located inside the target country"
      },
      {
       "key": "B",
-      "text": "Policing drops or marks non-conforming packets at once; shaping queues them until they conform."
+      "text": "It measures how long the server at the address takes to answer"
      },
      {
       "key": "C",
-      "text": "Policing checks the average rate once per second; shaping checks each packet as it arrives."
+      "text": "It tests whether the censor also resets TLS connections to the address"
      },
      {
       "key": "D",
-      "text": "Policing enforces the long-run average rate; shaping limits the largest burst size."
+      "text": "It obtains the certificate that the server presents for the queried domain"
      }
     ],
-    "answer": "B",
-    "why": "Policing checks each packet against the SLA rate and drops or marks non-conforming packets immediately. Shaping holds excess packets in per-flow queues and releases them at a conforming rate. Both enforce the same agreement; they differ in what happens to the excess."
+    "answer": "D",
+    "why": "A single address may host many sites through virtual hosting. A certificate fetched by scanning port 443 can therefore differ from the one the server presents when asked for a specific name. With SNI, Iris asks for the queried domain, and the server returns the certificate for that domain. A valid, browser-trusted certificate for the correct domain is independent evidence that the answer is genuine. Adding SNI raised the valid-certificate check from 38 percent to 55 percent, so virtual hosting is not mistaken for manipulation."
    },
    {
-    "id": "m6q22",
-    "n": 22,
+    "id": "m10q19",
+    "n": 19,
     "type": "MCQ",
-    "section": "Traffic Scheduling: Token Bucket",
-    "stem": "Consider a router that polices a flow with a token bucket. Tokens arrive at 1 token per second, and the bucket holds at most 50 tokens. Each packet needs one token.\nThe flow has been idle, so the bucket is full. Then a burst of 80 packets arrives within 10 milliseconds, too fast for any new token to arrive.\nHow does the policer handle the 80 packets?",
-    "figures": [
-     {
-      "src": "img/f20911a18516.jpeg",
-      "caption": "A token bucket policer and a burst"
-     }
-    ],
+    "section": "DNS Censorship: A Global Measurement Methodology",
+    "stem": "For a set of news domains, the resolvers of a regional ISP return different answers from resolvers elsewhere. Some observers suspect that the ISP injects forged DNS answers. The ISP says that the differences come from normal Content Distribution Network (CDN) behavior. You can query open infrastructure resolvers inside and outside the region, and trusted resolvers that you operate.\nWhich approach best separates manipulation from normal variation?",
+    "figures": [],
     "options": [
      {
       "key": "A",
-      "text": "It passes all 80 packets immediately, and the token count drops to -30."
+      "text": "Compare each answer with the trusted answers using several checks, and flag it only if every check fails"
      },
      {
       "key": "B",
-      "text": "It passes 1 packet per second, the token rate, and drops or marks the remaining 79 packets."
+      "text": "Compare each answer with the answers of other resolvers, and flag it whenever its address differs from theirs"
      },
      {
       "key": "C",
-      "text": "It passes the first 50 packets immediately, and drops or marks the remaining 30 packets."
+      "text": "Fetch the certificate at each returned address, and flag the answer whenever it is not valid for the domain"
      },
      {
       "key": "D",
-      "text": "It passes the first 50 packets immediately, and buffers the remaining 30 until new tokens arrive."
+      "text": "Query each domain once through a resolver in the region, and flag the domain whenever the answer is empty or late"
+     }
+    ],
+    "answer": "A",
+    "why": "A CDN returns different addresses in different regions, so differing answers alone do not show forgery. Each answer is compared with high-confidence answers from trusted resolvers. The checks are consistency metrics, such as IP address and autonomous system, and independent verifiability metrics, such as a valid certificate. Any single check fails innocently, so only an answer that fails every check is flagged. Flagging any differing address fails, because it marks normal CDN behavior as manipulation."
+   },
+   {
+    "id": "m10q20",
+    "n": 20,
+    "type": "MCQ",
+    "section": "Censorship Through Connectivity Disruptions",
+    "stem": "A censor configures the routers in its country to drop packets sent to certain networks. This technique is called packet filtering. Another way to cut off the networks is to withdraw their BGP routes.\nWhy is packet filtering harder to detect from outside the country than a BGP route withdrawal?",
+    "figures": [],
+    "options": [
+     {
+      "key": "A",
+      "text": "The routers announce their routing changes only to collectors in the country"
+     },
+     {
+      "key": "B",
+      "text": "The routers answer each dropped packet with a forged reply that looks normal"
+     },
+     {
+      "key": "C",
+      "text": "The routers announce the same routes, so only the data plane shows the block"
+     },
+     {
+      "key": "D",
+      "text": "The routers re-announce the routes often, which hides the filtering"
      }
     ],
     "answer": "C",
-    "why": "The full bucket holds 50 tokens, so the first 50 packets each take a token and pass immediately. No new tokens arrive during the 10 ms burst, and the token count never goes below zero. The remaining 30 packets find the bucket empty. A policer drops or marks them immediately and does not buffer them. The saved tokens let a quiet flow send a burst above the token rate."
+    "why": "Packet filtering acts on the forwarding mechanism and changes nothing that is announced. The routers keep announcing the same routes, so the control plane looks healthy to outside observers. A BGP route withdrawal must change previously announced prefixes, and that change is broadcast worldwide by design. Filtering affects only the packets in flight, so it shows only in the data plane. Finding it requires active probing of the forward path or monitoring of traffic from the affected network."
    },
    {
-    "id": "m6q23",
-    "n": 23,
+    "id": "m10q21",
+    "n": 21,
     "type": "MCQ",
-    "section": "Traffic Scheduling: Token Bucket",
-    "stem": "Consider a router that polices flows F1 and F2, each with its own token bucket. Both buckets receive r = 100 tokens per second. F1's bucket holds at most b = 10 tokens, and F2's holds at most b = 100. Each packet needs one token.\nBoth flows have been idle, so both buckets are full.\nHow do the traffic agreements for F1 and F2 differ?",
+    "section": "Censorship Through Connectivity Disruptions",
+    "stem": "During civil unrest in a country, its government is suspected of ordering a nationwide Internet shutdown. You are located outside the country.\nWhich strategy detects the shutdown and also shows whether the government withdrew BGP routes or filtered packets inside the country?",
+    "figures": [],
+    "options": [
+     {
+      "key": "A",
+      "text": "Run traceroute from many vantage points, and infer the mechanism from how many hosts do not respond"
+     },
+     {
+      "key": "B",
+      "text": "Collect BGP updates from route collectors, and treat any prefix still announced as reachable"
+     },
+     {
+      "key": "C",
+      "text": "Collect BGP updates from route collectors, run probes such as traceroute, and compare the two"
+     },
+     {
+      "key": "D",
+      "text": "Track DNS query failures at resolvers in the country, and infer the mechanism from their pattern"
+     }
+    ],
+    "answer": "C",
+    "why": "A route withdrawal changes BGP announcements, so it appears in the updates that route collectors gather. Packet filtering leaves the routes in place and shows only in the data plane, through probes such as traceroute. Comparing the two sources shows which method was used. Withdrawn prefixes point to routing disruption, while prefixes that stay announced but stop answering probes point to filtering. Treating every announced prefix as reachable fails, because a filtered prefix stays announced."
+   },
+   {
+    "id": "m10q22",
+    "n": 22,
+    "type": "MCQ",
+    "section": "Connectivity Disruptions: Detection",
+    "stem": "Consider Augur measuring the paths between a reflector and a site. The reflector has a single global IP ID counter and sends no other traffic. No filtering exists on either path, and no packets are lost.\nThe figure shows the measurement with one spoofed SYN. In that measurement, the IP ID increases from 6 at the first probe to 8 at the second probe.\nIn a second measurement, the measurement machine sends two spoofed SYNs instead of one:\n1. The measurement machine probes the reflector once.\n2. The measurement machine sends the site two spoofed SYNs, for two separate connections. Each spoofed SYN carries the reflector's address as its source address.\n3. The site answers each SYN.\n4. After the site and the reflector have exchanged all their packets, the measurement machine probes the reflector again.\nHow much higher is the IP ID from the second probe than the IP ID from the first probe?",
     "figures": [
      {
-      "src": "img/2f0dc3c17117.png",
-      "caption": "The token buckets of flows F1 and F2"
+      "src": "img/1223ddb5826c.jpeg",
+      "caption": "First probe, spoofed SYN and second probe"
      }
     ],
     "options": [
      {
       "key": "A",
-      "text": "F2 may keep a higher long-run average, while both flows are held to the same largest burst."
+      "text": "2"
      },
      {
       "key": "B",
-      "text": "F2 may send a larger burst at once, while both are held to the same long-run average."
+      "text": "3"
      },
      {
       "key": "C",
-      "text": "F2 may hold up to 100 excess packets in its bucket until they conform, and F1 only 10."
+      "text": "4"
      },
      {
       "key": "D",
-      "text": "F2 may send a larger burst, and its larger bucket also refills with tokens at a faster rate."
+      "text": "5"
      }
     ],
     "answer": "B",
-    "why": "The token rate r sets the long-run average, 100 packets per second for both flows. The bucket size b sets the largest burst after an idle period: 10 packets for F1 and 100 for F2. A token bucket holds tokens, not packets, so a policer drops or marks excess packets instead of queuing them. Both buckets gain tokens at the same rate, so F2 does not refill faster."
+    "why": "The reflector's single global counter increases by one for each RST it sends. In the one-SYN measurement, 8 minus 6 = 2: one RST for the site's SYN-ACK and one for the second probe. With two spoofed SYNs, the site sends two SYN-ACKs, and the reflector answers each with a RST: 1 + 1 = 2. The second probe draws one more RST: 2 + 1 = 3. The second IP ID is therefore 3 higher than the first. Choosing 2 forgets that the second probe itself adds one."
    },
    {
-    "id": "m6q24",
+    "id": "m10q23",
+    "n": 23,
+    "type": "MCQ",
+    "section": "Connectivity Disruptions: Detection",
+    "stem": "Consider Augur measuring the paths between a reflector and a site. The reflector has a single global IP ID counter and sends no other traffic. No packets are lost to congestion or errors, and the site answers every SYN it receives.\n1. The measurement machine probes the reflector, and the probe returns an IP ID of 42.\n2. The measurement machine sends the site a spoofed SYN, whose source address is the reflector's address. The spoofed SYN reaches the site.\n3. The measurement machine waits until the site has had time to reply.\n4. The measurement machine probes the reflector again, and the probe returns an IP ID of 43.\nWhat does the increase from 42 to 43 indicate?",
+    "figures": [],
+    "options": [
+     {
+      "key": "A",
+      "text": "Outbound blocking on the path from the reflector to the site"
+     },
+     {
+      "key": "B",
+      "text": "Inbound or bidirectional blocking between the site and the reflector"
+     },
+     {
+      "key": "C",
+      "text": "No blocking on either path between the reflector and the site"
+     },
+     {
+      "key": "D",
+      "text": "Inbound blocking only, with the path from the reflector to the site open"
+     }
+    ],
+    "answer": "B",
+    "why": "With no blocking, the counter would increase by 1 (RST to the site's SYN-ACK) + 1 (RST to the second probe) = 2. The observed increase is 43 minus 42 = 1, which the second probe accounts for alone. The reflector therefore sent nothing to the site. The spoofed SYN reached the site, and the site answers every SYN, so its SYN-ACK was dropped on the way to the reflector. Augur cannot make the reflector send to the site, so it cannot tell inbound-only from bidirectional blocking."
+   },
+   {
+    "id": "m10q24",
     "n": 24,
     "type": "MCQ",
-    "section": "Traffic Scheduling: Token Bucket",
-    "stem": "Consider an ISP that polices the traffic of customer network C with a token bucket at edge router R. Each packet needs one token.\nThe Service Level Agreement (SLA) allows an average of 1,000 packets per second over the long run, and a burst of up to 200 packets arriving at once after an idle period. The access link carries at most 10,000 packets per second.\nWhich token bucket settings enforce this SLA?",
+    "section": "Connectivity Disruptions: Detection",
+    "stem": "Consider Augur measuring the paths between a reflector and a site. The reflector has a single global IP ID counter and sends no other traffic. No packets are lost to congestion or errors. If the site receives no reply to its SYN-ACK, it retransmits the SYN-ACK.\n1. The measurement machine probes the reflector, and the probe returns an IP ID of 100.\n2. The measurement machine sends the site a spoofed SYN, whose source address is the reflector's address.\n3. A second probe returns an IP ID of 102.\n4. Later, a third probe returns an IP ID of 104.\nWhat do these three readings indicate?",
     "figures": [],
     "options": [
      {
       "key": "A",
-      "text": "r = 200 tokens per second, b = 1,000 tokens"
+      "text": "Inbound blocking on the path from the site to the reflector"
      },
      {
       "key": "B",
-      "text": "r = 10,000 tokens per second, b = 200 tokens"
+      "text": "No blocking on either path between the reflector and the site"
      },
      {
       "key": "C",
-      "text": "r = 1,000 tokens per second, b = 1,000 tokens"
+      "text": "Outbound blocking on the path from the reflector to the site"
      },
      {
       "key": "D",
-      "text": "r = 1,000 tokens per second, b = 200 tokens"
+      "text": "Bidirectional blocking between the reflector and the site"
      }
     ],
-    "answer": "D",
-    "why": "The token rate sets the long-run average, so r = 1,000 tokens per second. The bucket size sets the largest burst, so b = 200 tokens. Swapping them allows an average of 200 and bursts of 1,000. A rate of 10,000 matches the link, so it enforces no average. A bucket of 1,000 allows bursts of 1,000, not 200."
+    "answer": "C",
+    "why": "First, 102 minus 100 = 2, which is 1 RST for the SYN-ACK plus 1 for the second probe. The SYN-ACK therefore reached the reflector, and the inbound path is open. Next, 104 minus 102 = 2, and the third probe accounts for 1, so 2 minus 1 = 1 extra RST. That RST answers a retransmitted SYN-ACK. The site retransmits only when no reply reaches it, so the first RST was dropped on the outbound path. With no blocking, the third probe would read 102 + 1 = 103."
    },
    {
-    "id": "m6q25",
+    "id": "m10q25",
     "n": 25,
-    "type": "MCQ",
-    "section": "Traffic Scheduling: Leaky Bucket",
-    "stem": "Consider a router that shapes a flow with a leaky bucket. The bucket has a fixed-size buffer and drains at a constant rate r.\nA long burst arrives much faster than r and fills the buffer.\nWhat happens to packets that arrive while the buffer is full?",
+    "type": "TF",
+    "section": "Connectivity Disruptions: Detection",
+    "stem": "Consider Augur measuring the paths between a reflector and a site. The reflector has a single global IP ID counter. It also sends packets to other hosts while the measurement runs.\nThe measurement machine probes the reflector. It then sends the site a SYN whose source address is the reflector's address. After the site has had time to reply, the measurement machine probes the reflector again. The second probe returns an IP ID two higher than the first probe.\nAugur needs more trials before it can conclude that packets from the site reach the reflector.",
     "figures": [],
     "options": [
      {
-      "key": "A",
-      "text": "They are marked as excess traffic and forwarded immediately."
+      "key": "True",
+      "text": "True"
      },
      {
-      "key": "B",
-      "text": "They wait outside the buffer in an overflow queue, preventing packet loss."
-     },
-     {
-      "key": "C",
-      "text": "They are transmitted immediately at the burst rate because the bucket is full."
-     },
-     {
-      "key": "D",
-      "text": "They are dropped, while the bucket keeps sending its queued packets at rate r."
+      "key": "False",
+      "text": "False"
      }
     ],
-    "answer": "D",
-    "why": "A leaky bucket shaper buffers arriving packets and leaks them out at a constant rate r. If traffic above r fills the buffer, further packets that arrive at the full bucket are dropped. The bucket is the only buffer, and it never sends faster than r. Marking and forwarding excess packets is what a token bucket policer does."
+    "answer": "True",
+    "why": "The statement is true. Without other traffic, an increase of two means 1 (RST to the site's SYN-ACK) + 1 (RST to the second probe) = 2. Here the reflector also sends packets to other hosts, and each one increments the same global counter. One packet to another host plus the second probe also gives 1 + 1 = 2, even if the SYN-ACK was blocked. One observation cannot separate the two cases, so Augur runs many randomized trials and applies sequential hypothesis testing to IP ID acceleration."
    },
    {
-    "id": "m6q26",
+    "id": "m10q26",
     "n": 26,
     "type": "TF",
-    "section": "Traffic Scheduling: Leaky Bucket",
-    "stem": "Consider a router that shapes a flow with a leaky bucket that drains at rate r. The flow starts sending faster than r, but the bucket still has room.\nThe router drops the packets that exceed rate r as soon as they arrive.",
+    "section": "Connectivity Disruptions: Detection",
+    "stem": "Consider Augur measuring the paths between a reflector and a site. Outbound blocking drops the packets that the reflector sends to the site.\nAugur can detect outbound blocking only if the site retransmits its SYN-ACK when no reset from the reflector reaches it.",
+    "figures": [],
+    "options": [
+     {
+      "key": "True",
+      "text": "True"
+     },
+     {
+      "key": "False",
+      "text": "False"
+     }
+    ],
+    "answer": "True",
+    "why": "The statement is true. In outbound blocking, the site's SYN-ACK reaches the reflector, which sends a RST and increments its counter. That increase matches the case with no blocking, and the RST is then dropped before it reaches the site. If the site, seeing no reply, retransmits its SYN-ACK, each retransmission draws another RST, and that second round of increments reveals the block. If the site does not retransmit, outbound blocking cannot be detected, though inbound blocking still can."
+   },
+   {
+    "id": "m10q27",
+    "n": 27,
+    "type": "TF",
+    "section": "Connectivity Disruptions: Detection",
+    "stem": "Augur can measure blocking through a reflector that assigns a random IP ID to each packet it sends.",
+    "figures": [],
+    "options": [
+     {
+      "key": "True",
+      "text": "True"
+     },
+     {
+      "key": "False",
+      "text": "False"
+     }
+    ],
+    "answer": "False",
+    "why": "The statement is false, because Augur reads the reflector's IP ID to learn how many packets the reflector sent between two probes. That inference needs a single global counter that increments for every packet, whatever its destination. With a random IP ID, the difference between two probes carries no count of packets sent. Augur then cannot tell whether the reflector answered the site's SYN-ACK, so it cannot measure blocking through that reflector."
+   },
+   {
+    "id": "m10q28",
+    "n": 28,
+    "type": "MCQ",
+    "section": "Connectivity Disruptions: Detection",
+    "stem": "Researchers run Augur from a measurement machine on many pairs of reflector and site.\nEach reflector has a single global IP ID counter and sends no other traffic during the trials. Each reflector answers an unexpected SYN-ACK with a reset. Each site answers every SYN it receives with a SYN-ACK. No packets are lost to congestion or errors.\nIn each trial, the measurement machine probes the reflector twice. It sends the second probe after the site has had time to reply.\nIn every trial, the second probe returns an IP ID exactly one higher than the IP ID from the first probe. The result is the same for every pair, including pairs in countries with no known censorship.\nWhat explains these results?",
+    "figures": [],
+    "options": [
+     {
+      "key": "A",
+      "text": "The researchers' network drops outgoing packets with spoofed source addresses"
+     },
+     {
+      "key": "B",
+      "text": "Censors on the paths drop the SYN-ACKs that the sites send to the reflectors"
+     },
+     {
+      "key": "C",
+      "text": "The resets that the reflectors send in reply are dropped before they reach the sites"
+     },
+     {
+      "key": "D",
+      "text": "The sites send their SYN-ACKs to the measurement machine, which sent the SYN"
+     }
+    ],
+    "answer": "A",
+    "why": "With no filtering, each trial would show 1 (RST to the site's SYN-ACK) + 1 (RST to the second probe) = 2. Every trial shows exactly 1, which the second probe accounts for alone, so no reflector ever answered a site. The result holds even in countries with no known censorship, so the cause lies near the measurement machine. Spoofing requires a network without egress filtering, since most networks discard packets with source addresses they do not own. Censors dropping SYN-ACKs cannot explain the uncensored countries."
+   }
+  ]
+ },
+ {
+  "n": 11,
+  "label": "11",
+  "title": "Applications (Video and Multimedia)",
+  "questions": [
+   {
+    "id": "m11q1",
+    "n": 1,
+    "type": "TF",
+    "section": "Types of Multimedia Applications and Characteristics",
+    "stem": "A network path delivers audio with an end-to-end delay of about 2 seconds. End-to-end delay is the total time from when a sound is made to when it is played to the listener. A conversational VoIP call over this path breaks down. Assume that viewers of a live broadcast accept a delay of up to about ten seconds behind the action.\nA live stream of a broadcast event over the same path tolerates this delay.",
+    "figures": [],
+    "options": [
+     {
+      "key": "True",
+      "text": "True"
+     },
+     {
+      "key": "False",
+      "text": "False"
+     }
+    ],
+    "answer": "True",
+    "why": "The assumed tolerance for a live broadcast is about ten seconds, and a delay of 2 seconds lies well within it. No viewer of a broadcast replies in real time, so the delay disrupts nothing the viewer does. A conversation is different: callers notice delay above about 150 ms and talk over each other above about 400 ms. Each type of multimedia application has its own delay budget, and live streaming's budget is far larger than a conversation's."
+   },
+   {
+    "id": "m11q2",
+    "n": 2,
+    "type": "MCQ",
+    "section": "How Does VoIP Work?",
+    "stem": "A VoIP call sends speech as a stream of small packets. The sender encodes speech at 64 kbps and places 20 ms of audio in each packet. To send fewer packets per second, an engineer proposes placing 80 ms of audio in each packet. The receiver has no way to recover or conceal a lost packet.\nWhat does this change do to the call?",
+    "figures": [],
+    "options": [
+     {
+      "key": "A",
+      "text": "Each lost packet still leaves a 20 ms gap, since the codec still encodes speech at 64 kbps."
+     },
+     {
+      "key": "B",
+      "text": "Each lost packet now leaves an 80 ms gap, and each word waits longer before its packet is sent."
+     },
+     {
+      "key": "C",
+      "text": "Each lost packet now leaves an 80 ms gap, but the mouth-to-ear delay stays the same as before."
+     },
+     {
+      "key": "D",
+      "text": "Fewer packets cross the network, so fewer packets are lost and the gaps in the audio shrink."
+     }
+    ],
+    "answer": "B",
+    "why": "At 20 ms per packet, a lost packet removes 20 ms of speech. At 80 ms per packet, it removes 80 ms, a gap four times longer. The ear is intolerant of gaps, which should ideally stay below 30 ms. The sender must also collect 80 ms of speech before sending each packet, so packetization delay grows by 80 minus 20 = 60 ms. The option that keeps mouth-to-ear delay unchanged misses this, since packetization delay is part of mouth-to-ear delay."
+   },
+   {
+    "id": "m11q3",
+    "n": 3,
+    "type": "TF",
+    "section": "QoS for VoIP: End-to-End Delay",
+    "stem": "Measurements on a VoIP call give these times:\n1. Encoding: 10 ms\n2. Packetization: 20 ms\n3. Network delay: 80 ms on average\n4. Time each packet waits in the jitter buffer: 60 ms on average\n5. Decoding: 10 ms\n6. Call setup with SIP: 900 ms\nThe people on this call notice a mouth-to-ear delay above about 150 ms, and they start talking over each other above about 400 ms.\nThe people on this call notice the mouth-to-ear delay, but the delay is not long enough to make them talk over each other.",
+    "figures": [],
+    "options": [
+     {
+      "key": "True",
+      "text": "True"
+     },
+     {
+      "key": "False",
+      "text": "False"
+     }
+    ],
+    "answer": "True",
+    "why": "Mouth-to-ear delay adds encoding, packetization, network, jitter buffer and decoding delay: 10 + 20 + 80 + 60 + 10 = 180 ms. Since 180 ms is above 150 ms, the callers notice the delay. Since 180 ms is below 400 ms, they do not start talking over each other. SIP call setup is signaling that establishes the session before anyone speaks. Its 900 ms therefore adds nothing to the delay of each spoken word, so it does not count."
+   },
+   {
+    "id": "m11q4",
+    "n": 4,
+    "type": "MCQ",
+    "section": "QoS for VoIP: Delay Jitter",
+    "stem": "A VoIP call sends speech as a stream of small packets, and the network delays each packet by a different amount. The receiver discards any packet that arrives after its playout time. The receiver uses a jitter buffer. The receiver then switches to a longer jitter buffer.\nHow does the longer buffer affect the call?",
+    "figures": [],
+    "options": [
+     {
+      "key": "A",
+      "text": "Fewer packets are discarded for arriving late, and the end-to-end delay grows."
+     },
+     {
+      "key": "B",
+      "text": "More packets are discarded for arriving late, and the end-to-end delay grows."
+     },
+     {
+      "key": "C",
+      "text": "More packets are discarded for arriving late, and the end-to-end delay shrinks."
+     },
+     {
+      "key": "D",
+      "text": "Fewer packets are discarded for arriving late, and the end-to-end delay shrinks."
+     }
+    ],
+    "answer": "A",
+    "why": "A longer jitter buffer holds each packet longer before playout, so a packet delayed more than usual still arrives in time. Fewer packets are therefore discarded for arriving late. Every millisecond the buffer holds a packet is a millisecond added to end-to-end delay, so that delay grows. The jitter buffer trades one quality of service metric against another, since late discards cannot be reduced without spending delay. The option in which both discards and delay shrink ignores this tradeoff."
+   },
+   {
+    "id": "m11q5",
+    "n": 5,
+    "type": "MCQ",
+    "section": "QoS for VoIP: Packet Loss",
+    "stem": "A VoIP call sends speech as a stream of small packets. Most VoIP applications carry their audio over UDP. TCP would recover every lost packet by retransmitting it.\nWhy do VoIP applications generally avoid TCP?",
+    "figures": [],
+    "options": [
+     {
+      "key": "A",
+      "text": "TCP sets up a new connection for each packet, so each audio packet can wait an extra round trip."
+     },
+     {
+      "key": "B",
+      "text": "TCP verifies a checksum on each packet, and the check delays the audio past its playout time."
+     },
+     {
+      "key": "C",
+      "text": "TCP delivers packets out of order, and the receiver reorders the audio before playing it."
+     },
+     {
+      "key": "D",
+      "text": "Resent audio is too late to play, and TCP's rate after a loss can drop below the playback rate."
+     }
+    ],
+    "answer": "D",
+    "why": "TCP recovers a lost packet by retransmitting it, but the resent audio arrives after its playout time. Audio plays out on a clock, so a sample that misses its moment has no slot left to fill. TCP congestion control also cuts the sending rate after each loss. That rate can fall below the rate at which the receiver plays out audio, which starves the playout. VoIP therefore carries audio over UDP and handles loss at the application layer."
+   },
+   {
+    "id": "m11q6",
+    "n": 6,
+    "type": "MCQ",
+    "section": "QoS for VoIP: Packet Loss",
+    "stem": "A VoIP call sends speech as a stream of small packets. The receiver plays each packet at a fixed playout delay after the packet was sent. Eleven packets are sent. Ten of them arrive, with network delays of 60, 70, 95, 110, 80, 130, 90, 75, 98 and 85 ms. One packet never arrives. Compare two settings of the playout delay for these packets: 100 ms and 120 ms.\nHow many of the eleven packets does the receiver count as lost with each playout delay?",
+    "figures": [],
+    "options": [
+     {
+      "key": "A",
+      "text": "1 at 100 ms, and 1 at 120 ms"
+     },
+     {
+      "key": "B",
+      "text": "2 at 100 ms, and 1 at 120 ms"
+     },
+     {
+      "key": "C",
+      "text": "3 at 100 ms, and 3 at 120 ms"
+     },
+     {
+      "key": "D",
+      "text": "3 at 100 ms, and 2 at 120 ms"
+     }
+    ],
+    "answer": "D",
+    "why": "VoIP counts a packet as lost if it never arrives or if it arrives after its scheduled playout. With a 100 ms playout delay, the packets delayed 110 ms and 130 ms arrive late, so 2 late + 1 missing = 3 lost. The 98 ms packet arrives in time, since 98 ms is below 100 ms. With a 120 ms playout delay, only the 130 ms packet arrives late, so 1 late + 1 missing = 2 lost. Counting only the late packets, 2 and 1, forgets the packet that never arrives."
+   },
+   {
+    "id": "m11q7",
+    "n": 7,
+    "type": "MCQ",
+    "section": "QoS for VoIP: Packet Loss",
+    "stem": "Consider a VoIP call over a network path that drops a packet now and then. The losses are isolated, not in bursts. The sender protects the call with forward error correction (FEC).\nWhat does FEC cost the call?",
+    "figures": [],
+    "options": [
+     {
+      "key": "A",
+      "text": "The sender lowers its rate after each loss, so the audio after a loss has lower quality."
+     },
+     {
+      "key": "B",
+      "text": "The sender transmits more bits for each second of speech, so the call uses more bandwidth."
+     },
+     {
+      "key": "C",
+      "text": "The receiver plays a lower-quality copy in place of each original, so the call sounds worse."
+     },
+     {
+      "key": "D",
+      "text": "The routers on the path process the redundant data, so each router needs new software."
+     }
+    ],
+    "answer": "B",
+    "why": "FEC sends redundant data alongside the audio, such as chunks combined by exclusive OR or a lower-quality copy of the stream. When a packet is lost, the receiver replaces the lost audio with the redundant data. Every second of speech therefore carries more bits, so the call consumes more bandwidth. The option about playing a lower-quality copy in place of each original fails, because the receiver uses the redundant data only to replace lost packets."
+   },
+   {
+    "id": "m11q8",
+    "n": 8,
+    "type": "MCQ",
+    "section": "QoS for VoIP: Packet Loss",
+    "stem": "An audio sender protects its stream against packet loss with interleaving. Each packet carries several short chunks of audio.\nWhich description of interleaving is correct?",
+    "figures": [],
+    "options": [
+     {
+      "key": "A",
+      "text": "It sends a low-quality copy of each chunk alongside the original. It uses more bandwidth."
+     },
+     {
+      "key": "B",
+      "text": "It reorders chunks before sending, so one lost packet leaves small gaps. It adds latency."
+     },
+     {
+      "key": "C",
+      "text": "It fills each lost chunk with a copy of the chunk before it. It adds no bandwidth."
+     },
+     {
+      "key": "D",
+      "text": "It raises the bitrate when losses occur, so each packet holds more audio. It adds CPU load."
+     }
+    ],
+    "answer": "B",
+    "why": "Interleaving mixes chunks of audio before sending, so each packet carries chunks that are not consecutive in the original audio. When one packet is lost, the listener hears several small gaps instead of one large gap. Small gaps are easier on the ear, since gaps should ideally stay below 30 ms. Interleaving sends no redundant data, so it adds no bandwidth, but the receiver must wait to collect consecutive chunks, which adds latency. A low-quality copy sent alongside the original describes FEC, not interleaving."
+   },
+   {
+    "id": "m11q9",
+    "n": 9,
+    "type": "TF",
+    "section": "Live/On Demand Streaming Introduction",
+    "stem": "A streaming player downloads video ahead of playback and stores it in a buffer, measured in seconds of video. The video bitrate is the rate, in bits per second, at which the video is encoded. The player streams a sports event live, about ten seconds behind the action. Its available bandwidth is four times the video bitrate.\nWith this bandwidth, the player can fill its buffer with several minutes of video, as it can when it streams a stored movie on demand.",
+    "figures": [],
+    "options": [
+     {
+      "key": "True",
+      "text": "True"
+     },
+     {
+      "key": "False",
+      "text": "False"
+     }
+    ],
+    "answer": "False",
+    "why": "Live content is created and delivered at the same time, so the player cannot prefetch video that does not exist yet. A player about ten seconds behind the action can buffer at most about ten seconds of video, whatever its bandwidth. A bandwidth four times the video bitrate fills the buffer quickly, but only up to the point the broadcast has reached. A player streaming a stored movie on demand can prefetch far ahead, because the whole video already sits on the server."
+   },
+   {
+    "id": "m11q10",
+    "n": 10,
+    "type": "MCQ",
+    "section": "UDP vs TCP",
+    "stem": "A provider streams stored video to its users. The provider considers carrying the video over UDP instead of TCP.\nWhat is the main argument against using UDP for this video?",
+    "figures": [],
+    "options": [
+     {
+      "key": "A",
+      "text": "UDP headers are larger than TCP headers, so the video would need more bandwidth over UDP."
+     },
+     {
+      "key": "B",
+      "text": "A UDP sender waits for an acknowledgment of each packet, which adds one round trip per packet."
+     },
+     {
+      "key": "C",
+      "text": "Over UDP the player maintains a smaller playout buffer, so it fetches less video ahead of playback."
+     },
+     {
+      "key": "D",
+      "text": "A lost I-frame makes every P-frame that refers to it undecodable, and UDP does not resend it."
+     }
+    ],
+    "answer": "D",
+    "why": "Decoding fails when video data is lost. A P-frame is encoded as a difference from an I-frame, so a lost I-frame makes every P-frame that references it undecodable. UDP does not resend lost packets, so one loss would damage a run of frames. TCP retransmits the lost data, and the player's buffer holds seconds of video, so it can wait for the retransmission. Video tolerates lateness but not loss, which is the opposite of VoIP."
+   },
+   {
+    "id": "m11q11",
+    "n": 11,
+    "type": "MCQ",
+    "section": "Why Do We Use HTTP?",
+    "stem": "An early design for video delivery used specialized video servers. Each server maintained the state of every client and controlled the sending rate. Content providers chose ordinary HTTP instead.\nWhy did content providers choose HTTP?",
+    "figures": [],
+    "options": [
+     {
+      "key": "A",
+      "text": "Content distribution networks and web caches serve HTTP, and firewalls let it through."
+     },
+     {
+      "key": "B",
+      "text": "An HTTP server multicasts each chunk once, and each client that asks for it gets that copy."
+     },
+     {
+      "key": "C",
+      "text": "An HTTP server delivers each chunk with lower delay than a specialized video server."
+     },
+     {
+      "key": "D",
+      "text": "HTTP reserves bandwidth along the path for each viewer, so playback does not stall."
+     }
+    ],
+    "answer": "A",
+    "why": "With HTTP, the server is stateless and the client carries the intelligence for fetching the video. Each video segment is an ordinary web object, so existing web servers, caches and content distribution networks can serve it with no new hardware. Middleboxes and firewalls already understand HTTP, so the video traverses them easily. The specialized video servers, by contrast, required providers to buy specialized hardware. Moving the intelligence to the client also makes bitrate adaptation possible."
+   },
+   {
+    "id": "m11q12",
+    "n": 12,
+    "type": "MCQ",
+    "section": "Progressive Download vs Streaming",
+    "stem": "A viewer starts a 30-minute stored video, encoded at 2 Mbps. At this bitrate, each second of video is 2 megabits of data. The client fetches the video by progressive download, with one HTTP GET for the whole file. The download runs at a steady 8 Mbps, and playback starts as the download begins. The viewer quits after 3 minutes.\nHow many minutes of video has the client downloaded that the viewer never watches?",
+    "figures": [],
+    "options": [
+     {
+      "key": "A",
+      "text": "12 minutes"
+     },
+     {
+      "key": "B",
+      "text": "0 minutes"
+     },
+     {
+      "key": "C",
+      "text": "9 minutes"
+     },
+     {
+      "key": "D",
+      "text": "27 minutes"
+     }
+    ],
+    "answer": "C",
+    "why": "Progressive download fetches the whole file as fast as TCP allows, not at the playback rate. The download runs 8 / 2 = 4 times faster than playback. In 3 minutes, the client downloads 4 × 3 = 12 minutes of video. The viewer watches 3 of those minutes, so 12 minus 3 = 9 minutes go unwatched. Answering 12 minutes counts the 3 minutes the viewer did watch. This waste is one disadvantage of a single GET, since users often leave a video midway."
+   },
+   {
+    "id": "m11q13",
+    "n": 13,
+    "type": "MCQ",
+    "section": "Progressive Download vs Streaming",
+    "stem": "A Dynamic Adaptive Streaming over HTTP (DASH) client downloads video in chunks and plays it from a buffer. The client is in steady state: its buffer is full, so it waits for the buffer to drain before requesting more video. Each chunk holds 8 seconds of video, encoded at 2 Mbps. Each chunk downloads at a steady rate of 8 Mbps. The client requests the next chunk as soon as its buffer falls below a threshold. Playback continues while a chunk downloads.\nHow long does the client stay idle between the end of one chunk download and its next request?",
+    "figures": [],
+    "options": [
+     {
+      "key": "A",
+      "text": "8 seconds"
+     },
+     {
+      "key": "B",
+      "text": "4 seconds"
+     },
+     {
+      "key": "C",
+      "text": "2 seconds"
+     },
+     {
+      "key": "D",
+      "text": "6 seconds"
+     }
+    ],
+    "answer": "D",
+    "why": "Each chunk holds 8 s × 2 Mbps = 16 Mb of video. At 8 Mbps, it downloads in 16 / 8 = 2 s. In steady state, each chunk replaces the 8 s of video that playback drained, so the client requests one chunk every 8 s. The client downloads for 2 s of each 8 s cycle and idles for 8 minus 2 = 6 s. This alternation of downloading and idling is the ON-OFF pattern, and answering 2 s gives the download time instead of the idle time."
+   },
+   {
+    "id": "m11q14",
+    "n": 14,
+    "type": "TF",
+    "section": "How to Handle Network and User Device Diversity?",
+    "stem": "A Dynamic Adaptive Streaming over HTTP (DASH) server stores a video in three versions: 1, 3 and 6 Mbps. A phone and a television on the same home network both stream this video. Each client picks a version based on two things: its measured throughput and the size of its screen. Both clients measure their throughput at about 8 Mbps. The phone picks the 1 Mbps version. The television picks the 6 Mbps version.\nThe phone picked the 1 Mbps version because its measured throughput was too low for the 6 Mbps version.",
+    "figures": [],
+    "options": [
+     {
+      "key": "True",
+      "text": "True"
+     },
+     {
+      "key": "False",
+      "text": "False"
+     }
+    ],
+    "answer": "False",
+    "why": "The phone's measured throughput of about 8 Mbps is above 6 Mbps, so throughput alone allowed the 6 Mbps version. The television, with the same throughput, did request 6 Mbps. DASH clients weigh device type as well as network conditions, and a low bitrate that looks fine on a phone looks poor on a television. The phone picked 1 Mbps for its small screen, not because its throughput was too low, so the statement is false."
+   },
+   {
+    "id": "m11q15",
+    "n": 15,
+    "type": "MCQ",
+    "section": "What are the Goals of Bitrate Adaptation?",
+    "stem": "A streaming player downloads video in chunks and plays it from a buffer. Its bitrate adaptation algorithm chooses the bitrate of each chunk, and higher bitrates give higher video quality. One algorithm picks a new bitrate for almost every chunk, following each change in measured throughput. In a test, its buffer never runs low, and its average bitrate is close to the highest available. The video quality changes about three times per minute. Viewers in the test quit earlier than viewers on a second algorithm with a lower average bitrate. Which goal of bitrate adaptation does the first algorithm sacrifice?",
+    "figures": [],
+    "options": [
+     {
+      "key": "A",
+      "text": "High video quality"
+     },
+     {
+      "key": "B",
+      "text": "Low re-buffering"
+     },
+     {
+      "key": "C",
+      "text": "Low quality variation"
+     },
+     {
+      "key": "D",
+      "text": "Low bandwidth use"
+     }
+    ],
+    "answer": "C",
+    "why": "The buffer never runs low, so the algorithm achieves low re-buffering. Its average bitrate is close to the highest, so it achieves high video quality. It gives up low quality variation, since the quality changes about three times per minute. Switching has no measurable effect on engagement below about 0.5 switches per minute, and viewers start quitting early above that rate. Three switches per minute is 3 / 0.5 = 6 times that threshold, which fits the earlier quitting."
+   },
+   {
+    "id": "m11q16",
+    "n": 16,
+    "type": "MCQ",
+    "section": "Bitrate Adaptation Algorithms",
+    "stem": "A streaming player downloads video in chunks, plays it from a buffer, and chooses a bitrate for each chunk. Bitrate adaptation algorithms fall into two families. A rate-based algorithm chooses the next chunk's bitrate from the throughput of recent chunk downloads. A buffer-based algorithm chooses it from the amount of video in the buffer, measured in seconds.\nWhat does each signal tell the player about the next chunk?",
+    "figures": [],
+    "options": [
+     {
+      "key": "A",
+      "text": "Throughput predicts how fast the next chunk downloads; buffer level shows how long playback can continue during it."
+     },
+     {
+      "key": "B",
+      "text": "Throughput shows how long playback can continue; buffer level predicts how fast the next chunk downloads."
+     },
+     {
+      "key": "C",
+      "text": "Throughput shows how busy the server is; buffer level shows how much memory the player reserves for video."
+     },
+     {
+      "key": "D",
+      "text": "Both predict how fast the next chunk downloads, but the buffer level reacts sooner when bandwidth drops."
+     }
+    ],
+    "answer": "A",
+    "why": "A rate-based algorithm uses recent throughput as a proxy for future bandwidth, so this signal predicts how fast the next chunk will download. The buffer level, in seconds of video, shows how long playback can continue while that chunk downloads. A nearly full buffer lets the player afford a high-quality chunk. A nearly empty buffer calls for a low-quality chunk that refills it quickly. The option that swaps the two signals inverts these roles."
+   },
+   {
+    "id": "m11q17",
+    "n": 17,
+    "type": "MCQ",
+    "section": "Bitrate Adaptation Algorithms",
+    "stem": "A streaming player downloads video in chunks, plays it from a buffer, and chooses a bitrate for each chunk. A video is available at 0.5, 1, 2 and 3 Mbps. Two players stream it, each over its own link of about 1 Mbps. For each player, the last three chunks downloaded at about 1 Mbps, and the buffer holds 25 seconds of video.\nOne player is rate-based and requests the highest bitrate below its throughput estimate. The other is buffer-based and requests 3 Mbps whenever its buffer holds more than 20 seconds.\nPlayer P requests the next chunk at 0.5 Mbps. Player Q requests it at 3 Mbps.\nWhich family does each player use, and what does its choice risk?",
+    "figures": [],
+    "options": [
+     {
+      "key": "A",
+      "text": "P is buffer-based and is close to a stall; Q is rate-based and has overestimated the bandwidth of its own link."
+     },
+     {
+      "key": "B",
+      "text": "P is rate-based and is close to a stall; Q is buffer-based and streams well below what its own link can carry."
+     },
+     {
+      "key": "C",
+      "text": "P is rate-based and streams below what its link allows; Q is buffer-based and drains its buffer if the link stays slow."
+     },
+     {
+      "key": "D",
+      "text": "P is buffer-based and streams below what its link allows; Q is rate-based and drains its buffer if the link stays slow."
+     }
+    ],
+    "answer": "C",
+    "why": "Player P follows its throughput: its last chunks downloaded at about 1 Mbps, and the highest bitrate below 1 Mbps is 0.5 Mbps. That choice is safe, but it streams below what its 1 Mbps link can carry. Player Q follows its buffer: 25 s is above 20 s, so it requests 3 Mbps. Over a 1 Mbps link, a 3 Mbps chunk fills the buffer at 1 / 3 s of video per second. Playback drains 1 s per second, so the buffer keeps shrinking while the link stays slow."
+   },
+   {
+    "id": "m11q18",
+    "n": 18,
+    "type": "MCQ",
+    "section": "Throughput-Based Adaptation and its Limitations",
+    "stem": "A streaming player downloads video in chunks and plays it from a buffer. The player downloads a chunk encoded at 3 Mbps. At this bitrate, each second of video in the chunk is 3 megabits of data. The available bandwidth is 1.5 Mbps. Each part of the chunk joins the buffer as soon as it arrives. The player keeps playing video from its buffer while the chunk downloads.\nHow does the amount of video in the buffer change while the chunk downloads?",
+    "figures": [],
+    "options": [
+     {
+      "key": "A",
+      "text": "It decreases by 0.5 seconds of video each second"
+     },
+     {
+      "key": "B",
+      "text": "It increases by 0.5 seconds of video each second"
+     },
+     {
+      "key": "C",
+      "text": "It increases by 1 second of video each second"
+     },
+     {
+      "key": "D",
+      "text": "It decreases by 1 second of video each second"
+     }
+    ],
+    "answer": "A",
+    "why": "The buffer fills at the bandwidth divided by the chunk bitrate: 1.5 / 3 = 0.5 s of video per second. Playback drains the buffer at 1 s of video per second, at any bitrate. The net change is 0.5 minus 1 = minus 0.5 s per second, a decrease of 0.5 s of video each second. Stall-free streaming needs the bandwidth to exceed the bitrate, and 1.5 Mbps is below 3 Mbps. The increase of 0.5 s per second counts the filling rate but forgets the drain."
+   },
+   {
+    "id": "m11q19",
+    "n": 19,
+    "type": "TF",
+    "section": "Throughput-Based Adaptation and its Limitations",
+    "stem": "A streaming player downloads video in chunks and plays it from a buffer. Each chunk's bitrate is the rate, in bits per second, at which its video is encoded. Two players stream video. One plays 6 Mbps chunks and the other plays 1 Mbps chunks. Neither player is downloading a chunk at the moment.\nThe two buffers lose video at the same rate, measured in seconds of video per second.",
+    "figures": [],
+    "options": [
+     {
+      "key": "True",
+      "text": "True"
+     },
+     {
+      "key": "False",
+      "text": "False"
+     }
+    ],
+    "answer": "True",
+    "why": "Playback drains a buffer at 1 s of video per second, because 1 s of video takes 1 s to play. This holds at any bitrate: the 6 Mbps player consumes more bits each second, but the same seconds of video. With no chunk downloading, nothing refills either buffer, so both lose video at 1 s per second. Bitrate affects only the filling rate, which is the bandwidth divided by the chunk bitrate."
+   },
+   {
+    "id": "m11q20",
+    "n": 20,
+    "type": "TF",
+    "section": "Throughput-Based Adaptation and its Limitations",
+    "stem": "A rate-based streaming player downloads video in chunks and plays it from a buffer. It chooses each chunk's bitrate from the throughput of its recent chunk downloads. The player has measured a throughput of 4 Mbps for each of its last ten chunks. It now requests the next chunk, encoded at 3 Mbps. Each chunk holds 4 seconds of video. When the player sends the request, its buffer holds 12 seconds of video. While this chunk downloads, the available bandwidth is 2 Mbps.\nWhen this chunk finishes downloading, the buffer holds more than 12 seconds of video.",
     "figures": [
      {
-      "src": "img/7497abea5f7b.png",
-      "caption": "A leaky bucket with room left"
+      "src": "img/e0b9b93341ac.jpeg",
+      "caption": "Throughput of the player's last ten chunks, and its next chunk"
      }
     ],
     "options": [
@@ -6328,73 +3442,1118 @@ window.MODULES = [
      }
     ],
     "answer": "False",
-    "why": "Unlike a policer, a leaky bucket shaper does not drop packets arriving above rate r while buffer space remains. The shaper queues them and releases them at rate r. The shaper drops packets only when the buffer is full."
+    "why": "The chunk holds 4 s × 3 Mbps = 12 Mb. At the actual 2 Mbps, it downloads in 12 / 2 = 6 s. During those 6 s, playback drains 6 s of video, and the chunk adds 4 s. The buffer ends at 12 minus 6 = 6 s, plus 4 s, so 6 + 4 = 10 s. That is less than 12 s. The player chose 3 Mbps from its past 4 Mbps measurements, and this overestimate drains the buffer when the bandwidth falls below the chosen bitrate."
    },
    {
-    "id": "m6q27",
-    "n": 27,
+    "id": "m11q21",
+    "n": 21,
     "type": "MCQ",
-    "section": "Traffic Scheduling: Leaky Bucket",
-    "stem": "Consider a sender S transmitting bursty traffic to router R, which shapes traffic using a leaky bucket shaper that drains at rate r.\nThe long-run average transmission rate from sender S is less than r, and the leaky bucket buffer is large enough that it never overflows.\nWhat traffic profile leaves router R?",
+    "section": "Rate-based Adaptation Mechanisms",
+    "stem": "A video is available at 0.5, 1.0, 1.5, 2.5 and 4.0 Mbps, in chunks of 4 seconds. A rate-based player chooses the bitrate of each chunk in three steps:\n1. It estimates the bandwidth as the average throughput of its three most recent chunks.\n2. It multiplies the estimate by a conservative factor of 0.6.\n3. It requests the highest available bitrate below that result.\nIts three most recent chunks downloaded at 4.0, 5.0 and 6.0 Mbps, oldest first. The player now requests its next chunk, and that chunk takes 10 seconds to download.\nWhich bitrate does the player request for the chunk after that?",
     "figures": [
      {
-      "src": "img/988b727d3f16.png",
-      "caption": "Bursty traffic into a leaky bucket"
+      "src": "img/079f4668bf9e.jpeg",
+      "caption": "Throughput of the player's recent chunks and the available bitrates"
      }
     ],
     "options": [
      {
       "key": "A",
-      "text": "The bursts pass through unchanged as they arrive, because the average rate is below r."
+      "text": "2.5 Mbps"
      },
      {
       "key": "B",
-      "text": "The bursts leave intact, each burst delayed as a whole until the bucket has drained."
+      "text": "1.5 Mbps"
      },
      {
       "key": "C",
-      "text": "A smoothed stream no faster than r, with burst packets held in the bucket, sent later."
+      "text": "4.0 Mbps"
      },
      {
       "key": "D",
-      "text": "A smoothed stream no faster than r, with every packet that arrives above rate r dropped."
+      "text": "0.5 Mbps"
+     }
+    ],
+    "answer": "B",
+    "why": "First, (4.0 + 5.0 + 6.0) / 3 = 5.0 Mbps, and 5.0 × 0.6 = 3.0 Mbps, so the player requests 2.5 Mbps. That chunk holds 2.5 Mbps × 4 s = 10 Mb. It takes 10 s, so its throughput is 10 / 10 = 1.0 Mbps. The three most recent chunks are now 5.0, 6.0 and 1.0 Mbps. Their average is (5.0 + 6.0 + 1.0) / 3 = 4.0 Mbps, and 4.0 × 0.6 = 2.4 Mbps. The highest bitrate below 2.4 Mbps is 1.5 Mbps. Answering 2.5 Mbps ignores the slow chunk."
+   },
+   {
+    "id": "m11q22",
+    "n": 22,
+    "type": "TF",
+    "section": "Issues with Bitrate Adaptation",
+    "stem": "A rate-based Dynamic Adaptive Streaming over HTTP (DASH) player downloads video in chunks and plays it from a buffer. It chooses each chunk's bitrate from the throughput of its recent chunk downloads. The player estimates the bandwidth at 1 Mbps and requests 0.5 Mbps chunks. Each chunk holds 8 seconds of video. The viewer skips ahead in the video. After the skip, the buffer holds 2 seconds of video, and the player requests the next chunk. While that chunk downloads, the available bandwidth is 4 Mbps.\nThe video stalls before the next chunk finishes downloading.",
+    "figures": [],
+    "options": [
+     {
+      "key": "True",
+      "text": "True"
+     },
+     {
+      "key": "False",
+      "text": "False"
+     }
+    ],
+    "answer": "False",
+    "why": "The next chunk holds 8 s × 0.5 Mbps = 4 Mb. At the 4 Mbps now available, it downloads in 4 / 4 = 1 s. The buffer holds 2 s of video, so 2 minus 1 = 1 s of video remains when the chunk arrives. A stall needs the download to outlast the buffered video, and here it does not. The player underestimates the bandwidth, which costs video quality but not playback."
+   },
+   {
+    "id": "m11q23",
+    "n": 23,
+    "type": "MCQ",
+    "section": "Problem of Bandwidth OVER-Estimation with Rate-Based Adaptation",
+    "stem": "A rate-based streaming player downloads video in chunks and plays it from a buffer. It chooses each chunk's bitrate from the throughput of its recent chunk downloads. The player streams 4-second chunks encoded at 2 Mbps. The player can play a chunk only after the whole chunk has arrived. The available bandwidth drops from 4 Mbps to 0.5 Mbps. The player has not yet noticed the drop, so it requests the next chunk, encoded at 2 Mbps. At that moment its buffer holds 12 seconds of video.\nHow long does playback stall, if at all, before that chunk finishes downloading?",
+    "figures": [],
+    "options": [
+     {
+      "key": "A",
+      "text": "About 16 seconds"
+     },
+     {
+      "key": "B",
+      "text": "About 4 seconds"
+     },
+     {
+      "key": "C",
+      "text": "About 28 seconds"
+     },
+     {
+      "key": "D",
+      "text": "It does not stall"
+     }
+    ],
+    "answer": "B",
+    "why": "The chunk holds 4 s × 2 Mbps = 8 Mb. At 0.5 Mbps, it downloads in 8 / 0.5 = 16 s. The player cannot play the chunk until all of it arrives, so the 12 s buffer runs dry first. Playback stalls for 16 minus 12 = 4 s. The estimate still reflects the old 4 Mbps, so the player overestimates the bandwidth. Answering 16 s treats the whole download as stall time and forgets the buffer."
+   },
+   {
+    "id": "m11q24",
+    "n": 24,
+    "type": "TF",
+    "section": "Problem of Bandwidth OVER-Estimation with Rate-Based Adaptation",
+    "stem": "A rate-based streaming player downloads video in chunks. It chooses each chunk's bitrate from an estimate of the bandwidth, built from the throughput of its past chunks. Two rate-based players are identical except for their bandwidth estimators. Player A estimates the bandwidth as the throughput of its most recent chunk. Player B estimates the bandwidth as the average throughput of its last five chunks. Both players choose from 250 kbps, 500 kbps, 1 Mbps, 2 Mbps and 4 Mbps. Each requests the highest of these bitrates below its estimate. Neither player scales its estimate down by a conservative factor first. Each player streams over its own link, which has carried 6 Mbps for several minutes. Both links drop to 500 kbps at the moment each player requests its next chunk.\nCounting the request each player makes at the moment of the drop, player B requests more chunks above 500 kbps than player A does.",
+    "figures": [
+     {
+      "src": "img/cf14f62b439b.jpeg",
+      "caption": "Link bandwidth, bandwidth estimators and available bitrates of players A and B"
+     }
+    ],
+    "options": [
+     {
+      "key": "True",
+      "text": "True"
+     },
+     {
+      "key": "False",
+      "text": "False"
+     }
+    ],
+    "answer": "True",
+    "why": "At the drop, both estimates are 6 Mbps, so both players request 4 Mbps. That chunk measures 500 kbps, so player A then requests 250 kbps. Player B averages its last five chunks: (4 × 6 + 0.5) / 5 = 4.9 Mbps after one slow chunk. After two, three and four, the average is 19 / 5 = 3.8, 13.5 / 5 = 2.7 and 8 / 5 = 1.6 Mbps. These give requests of 4, 2, 2 and 1 Mbps, all above 500 kbps. Player B therefore requests 1 + 4 = 5 such chunks, and player A requests 1, because a longer average lags further behind a drop."
+   },
+   {
+    "id": "m11q25",
+    "n": 25,
+    "type": "MCQ",
+    "section": "Problem of Bandwidth UNDER-Estimation with Rate-Based Adaption",
+    "stem": "A Dynamic Adaptive Streaming over HTTP (DASH) client downloads video in chunks and plays it from a buffer. In steady state, the buffer is full. The client downloads a chunk and then idles while its buffer drains. It then requests the next chunk over the same TCP connection. The client estimates the available bandwidth from the throughput of each chunk download.\nWhy can the idle period make the estimate lower than the bandwidth available?",
+    "figures": [],
+    "options": [
+     {
+      "key": "A",
+      "text": "The server's send buffer may empty during the idle period, so the next chunk starts slowly."
+     },
+     {
+      "key": "B",
+      "text": "The client counts the idle period in its measurement, so the throughput is averaged over more time."
+     },
+     {
+      "key": "C",
+      "text": "TCP may shrink its congestion window during the idle period, so the next chunk starts slowly."
+     },
+     {
+      "key": "D",
+      "text": "TCP sends faster after an idle period, so the chunk ends before the client measures a stable rate."
      }
     ],
     "answer": "C",
-    "why": "A leaky bucket shaper removes bursts. The shaper buffers burst arrivals and releases them at a steady rate no greater than r. The buffer never overflows, so no packets are dropped."
+    "why": "In steady state, the client idles while its full buffer drains, and the TCP connection sits idle with it. Many TCP implementations reduce the congestion window after a connection sits idle, a behavior known as slow-start restart. The next chunk download then ramps up from a smaller window instead of resuming at its earlier rate. A short chunk can finish during this ramp-up, so its measured throughput falls below the bandwidth available."
    },
    {
-    "id": "m6q28",
+    "id": "m11q26",
+    "n": 26,
+    "type": "MCQ",
+    "section": "Problem of Bandwidth UNDER-Estimation with Rate-Based Adaption",
+    "stem": "Consider a Dynamic Adaptive Streaming over HTTP (DASH) client that uses rate-based adaptation. The client downloads video in chunks and chooses each chunk's bitrate from the throughput of its recent chunk downloads. It streams at 2 Mbps over a 6 Mbps link. Its buffer is full, so it idles between chunk downloads. Another host then starts a large file download over the same link. Each flow's fair share of the link is now 3 Mbps. The DASH client lowers its bitrate step by step, down to the lowest bitrate available.\nWhy does the DASH client keep lowering its bitrate?",
+    "figures": [],
+    "options": [
+     {
+      "key": "A",
+      "text": "TCP gives the long file download priority, so the video flow gets less than its fair share."
+     },
+     {
+      "key": "B",
+      "text": "The client estimates the other flow's demand and steps down to leave that flow more bandwidth."
+     },
+     {
+      "key": "C",
+      "text": "Each chunk download times out under the extra load, so the client retries it at a lower bitrate."
+     },
+     {
+      "key": "D",
+      "text": "Each smaller chunk ends before TCP reaches its fair share, so each estimate comes out lower."
+     }
+    ],
+    "answer": "D",
+    "why": "Each flow's fair share is 3 Mbps, above the client's 2 Mbps, so the client should carry on unaffected. After each idle period, many TCP stacks restart from a smaller congestion window, so a short chunk ends before the flow reaches its fair share. The low measurement selects a lower bitrate, and a lower bitrate makes a smaller chunk. A smaller chunk spends less time on the link and measures even lower, so the loop repeats down to the lowest bitrate."
+   },
+   {
+    "id": "m11q27",
+    "n": 27,
+    "type": "MCQ",
+    "section": "Problem of Bandwidth UNDER-Estimation with Rate-Based Adaption",
+    "stem": "Two identical rate-based Dynamic Adaptive Streaming over HTTP (DASH) players share a 6 Mbps link. Each player downloads video in chunks and chooses each chunk's bitrate from the throughput of its recent chunk downloads. Both players are in steady state. Player 1 streams at 3 Mbps. The bitrate of player 2 has fallen step by step to 300 kbps, the lowest bitrate available, although the link has spare capacity. An engineer considers four changes, each made to both players.\nWhich change removes the reason that player 2's bitrate fell?",
+    "figures": [],
+    "options": [
+     {
+      "key": "A",
+      "text": "Open a new TCP connection for each chunk, so each download starts on a fresh connection"
+     },
+     {
+      "key": "B",
+      "text": "Scale each estimate down by a conservative factor, so the player leaves a margin against stalls"
+     },
+     {
+      "key": "C",
+      "text": "Request each chunk as soon as the last one arrives, so the connection never sits idle"
+     },
+     {
+      "key": "D",
+      "text": "Request shorter chunks more often, so the estimate follows the network more closely"
+     }
+    ],
+    "answer": "C",
+    "why": "Player 2's bitrate fell because of the ON-OFF pattern: after each idle period, TCP may restart from a smaller congestion window. Each short chunk then measures less than its fair share, and each lower estimate selects a smaller chunk that measures lower still. Requesting each chunk as soon as the last one arrives keeps the connection busy. A busy connection converges to its fair share like an ordinary TCP flow. A conservative factor pulls each request even lower, so it deepens the spiral."
+   },
+   {
+    "id": "m11q28",
     "n": 28,
     "type": "MCQ",
-    "section": "Traffic Scheduling: Leaky Bucket",
-    "stem": "Consider a sender S that sends bursty traffic to router R. Every 2 seconds, a burst of 80 packets arrives within 1 millisecond.\nRouter R shapes this traffic with a leaky bucket that holds at most 50 packets and leaks 100 packets per second, one every 10 ms. The bucket is empty when the first burst arrives. Each burst is so short that no packet leaves the bucket while it arrives.\nThe operator of router R wants the bucket to drop no packets. Does this leaky bucket meet that goal?",
+    "section": "Rate-Based Adaptation Conclusion",
+    "stem": "Two rate-based Dynamic Adaptive Streaming over HTTP (DASH) players each stream video over a separate link.\nThe link of player X carries 5 Mbps for several minutes and then drops to 400 kbps. Player X has been requesting 3 Mbps chunks. Just after the drop, it requests one more 3 Mbps chunk, and its video stalls while that chunk downloads.\nThe link of player Y carries 6 Mbps throughout, and a large file download shares it the whole time. A fair share of the link would give player Y 3 Mbps. The bitrate of player Y falls step by step from 2.5 Mbps to 250 kbps, while its buffer stays full. The throughput of the file download increases as the bitrate of player Y falls.\nBoth players end up choosing the wrong bitrate.\nWhich statement explains the wrong choices of both players?",
     "figures": [
      {
-      "src": "img/4185cdbc07e3.png",
-      "caption": "Sender S and the leaky bucket at router R"
+      "src": "img/2276aa031f5c.jpeg",
+      "caption": "Bandwidth and requested bitrate of players X and Y, and the file download that shares player Y's link"
      }
     ],
     "options": [
      {
       "key": "A",
-      "text": "No. The 50-packet bucket overflows during each burst, so 30 packets of each burst are dropped."
+      "text": "Each player picks its bitrate from the throughput of its own past chunks."
      },
      {
       "key": "B",
-      "text": "Yes. The average rate of 40 packets per second is well below the leak rate of 100 packets per second."
+      "text": "Each player's estimate lags behind a sudden drop in the bandwidth of its link."
      },
      {
       "key": "C",
-      "text": "Yes. Excess packets above the leak rate wait in the bucket, so no packets are lost."
+      "text": "Each player shares its link with another flow that takes part of the bandwidth."
      },
      {
       "key": "D",
-      "text": "No. The leaky bucket releases the entire burst at once, exceeding the physical link capacity."
+      "text": "Each player averages over too few chunks, so short dips mislead its estimate."
      }
     ],
     "answer": "A",
-    "why": "The 80-packet burst arrives in 1 ms, and no packet leaves during the burst. The first 50 packets fill the bucket, and the other 30 are dropped. The bucket drains in 0.5 seconds, so every burst meets an empty bucket and loses 30 packets. An average below the leak rate prevents loss only when the bucket holds a whole burst. The bucket sends at its leak rate, so no burst leaves at once."
+    "why": "Both players choose from the throughput of their own past chunks, and in both cases that history misleads them. Player X's history reflects 5 Mbps, so after the drop to 400 kbps it overestimates and requests a 3 Mbps chunk that stalls. Player Y's link never changes, but its ON-OFF pattern makes its short chunks measure less than the 3 Mbps fair share. As Y's chunks shrink, it occupies the link for less time, and the file download gains throughput. The lagging-estimate option fits only player X, since Y's bandwidth never drops."
+   },
+   {
+    "id": "m11q29",
+    "n": 29,
+    "type": "MCQ",
+    "section": "Bitrate Adaptation Conclusion",
+    "stem": "A buffer-based streaming player downloads video in chunks and plays it from a buffer. The player streams over a link whose available bandwidth stays at 3 Mbps. The video is available at 1, 2 and 4 Mbps, in chunks of 4 seconds. The player chooses the bitrate of each chunk from the video held in its buffer:\n1. Less than 10 seconds: 1 Mbps chunks\n2. From 10 to 20 seconds: 2 Mbps chunks\n3. More than 20 seconds: 4 Mbps chunks\nThe buffer now holds 15 seconds, and the player is requesting 2 Mbps chunks.\nHow does the player behave from now on?",
+    "figures": [
+     {
+      "src": "img/1592bd576ef5.jpeg",
+      "caption": "Bitrate rule of the buffer-based player"
+     }
+    ],
+    "options": [
+     {
+      "key": "A",
+      "text": "It switches between 2 and 4 Mbps chunks, and it requests no 1 Mbps chunks."
+     },
+     {
+      "key": "B",
+      "text": "It cycles through 1, 2 and 4 Mbps, and drops to 1 Mbps whenever its buffer drains."
+     },
+     {
+      "key": "C",
+      "text": "It settles at 2 Mbps, and its buffer stays between 10 and 20 seconds."
+     },
+     {
+      "key": "D",
+      "text": "It settles at 4 Mbps, and its buffer stays above 20 seconds of video."
+     }
+    ],
+    "answer": "A",
+    "why": "At 2 Mbps, the buffer fills at 3 / 2 = 1.5 s of video per second. It drains at 1 s per second, a net gain of 1.5 minus 1 = 0.5 s per second. The buffer grows from 15 s past 20 s, so the player switches to 4 Mbps. At 4 Mbps, it fills at 3 / 4 = 0.75 s per second. That is a net loss of 1 minus 0.75 = 0.25 s per second. The buffer falls back below 20 s, and the player returns to 2 Mbps. Neither bitrate matches the 3 Mbps link, so the player oscillates, and the buffer stays far above 10 s."
+   }
+  ]
+ },
+ {
+  "n": 12,
+  "label": "12",
+  "title": "Applications (CDNs and Overlay Networks)",
+  "questions": [
+   {
+    "id": "m12q1",
+    "n": 1,
+    "type": "MCQ",
+    "section": "Content Delivery Challenges",
+    "stem": "One challenge of content delivery on the Internet is congestion in the middle mile. The middle mile is the set of peering points where networks meet.\nWhy does the middle mile stay congested?",
+    "figures": [],
+    "options": [
+     {
+      "key": "A",
+      "text": "Tier-1 ISPs throttle peering points on purpose to push content providers onto paid transit."
+     },
+     {
+      "key": "B",
+      "text": "Peering links use older physical media than access links, so they run at lower rates."
+     },
+     {
+      "key": "C",
+      "text": "Peering points earn no revenue, so networks invest in their first and last miles instead."
+     },
+     {
+      "key": "D",
+      "text": "Each network pays the other per byte at a peering point, so both keep the link small."
+     }
+    ],
+    "answer": "C",
+    "why": "Peering points earn no revenue, so networks invest in the first and last miles and peering capacity lags demand."
+   },
+   {
+    "id": "m12q2",
+    "n": 2,
+    "type": "TF",
+    "section": "Content Delivery Challenges",
+    "stem": "User A downloads a large file from a server over a path with an RTT of 80 ms. User A's access link runs at 100 Mbps, and the download runs at about 0.5 Mbps. User B downloads the same file from a Content Distribution Network (CDN) cluster over a path with an RTT of 2 ms. User B's access link runs at 10 Mbps. Both downloads use the same TCP settings, and neither path is congested. User A's access link is then upgraded to 1 Gbps. Assume that only the TCP window and the access links limit either download.\nAfter the upgrade, user A's download runs faster than user B's download.",
+    "figures": [
+     {
+      "src": "img/537aef1bbb11.jpeg",
+      "caption": "Two users downloading the same file over two paths"
+     }
+    ],
+    "options": [
+     {
+      "key": "True",
+      "text": "True"
+     },
+     {
+      "key": "False",
+      "text": "False"
+     }
+    ],
+    "answer": "False",
+    "why": "With no other limit, user A's 0.5 Mbps is set by the TCP window over 80 ms, so the upgrade leaves it there. Over 2 ms, the same window allows 20 Mbps, so user B gets 10 Mbps."
+   },
+   {
+    "id": "m12q3",
+    "n": 3,
+    "type": "MCQ",
+    "section": "CDNs and the Internet Ecosystem",
+    "stem": "The Internet's topology has become flatter as Content Distribution Networks (CDNs) have grown.\nHow has CDN deployment contributed to this flattening?",
+    "figures": [],
+    "options": [
+     {
+      "key": "A",
+      "text": "CDNs merge small access ISPs into larger ones, which removes the lower tiers of the hierarchy."
+     },
+     {
+      "key": "B",
+      "text": "CDNs route their traffic through a single tier-1 ISP, which makes the other tiers unneeded."
+     },
+     {
+      "key": "C",
+      "text": "CDNs replace BGP with their own routing protocol, which removes the tier-1 backbone."
+     },
+     {
+      "key": "D",
+      "text": "CDN servers sit at Internet exchange points and in access ISPs, so more traffic stays local."
+     }
+    ],
+    "answer": "D",
+    "why": "CDN servers at Internet exchange points and inside access ISPs keep traffic local, away from tier-1 networks."
+   },
+   {
+    "id": "m12q4",
+    "n": 4,
+    "type": "MCQ",
+    "section": "CDNs Server Placement Approaches",
+    "stem": "A new Content Distribution Network (CDN) must serve users across a country with hundreds of access ISPs. Its operations team is small, so it wants to run as few sites as possible. It accepts higher delay for its users in return. Its clusters can sit inside access ISPs or at Internet Exchange Points (IXPs).\nWhich placement approach fits these goals, and what does it give up?",
+    "figures": [],
+    "options": [
+     {
+      "key": "A",
+      "text": "Enter deep: many small clusters in access ISPs, giving up the throughput of larger clusters."
+     },
+     {
+      "key": "B",
+      "text": "Bring home: a few large clusters in access ISPs, giving up the reach of clusters at IXPs."
+     },
+     {
+      "key": "C",
+      "text": "Bring home: a few large clusters at IXPs, giving up the lower delay of clusters near users."
+     },
+     {
+      "key": "D",
+      "text": "Enter deep: a few large clusters at IXPs, giving up the simpler operation of fewer sites."
+     }
+    ],
+    "answer": "C",
+    "why": "Bring home uses a few large clusters at IXPs, which is simpler to run but farther from users. Enter deep places clusters inside access ISPs."
+   },
+   {
+    "id": "m12q5",
+    "n": 5,
+    "type": "TF",
+    "section": "CDNs Server Placement Approaches",
+    "stem": "Google's Content Distribution Network (CDN) has three tiers. It runs a small number of very large data centers. It runs a set of mid-sized clusters at Internet Exchange Points (IXPs). It also runs many hundreds of small clusters inside access ISPs.\nThis deployment uses only the \"bring home\" approach.",
+    "figures": [],
+    "options": [
+     {
+      "key": "True",
+      "text": "True"
+     },
+     {
+      "key": "False",
+      "text": "False"
+     }
+    ],
+    "answer": "False",
+    "why": "Clusters inside access ISPs are enter deep, and clusters at IXPs are bring home, so Google combines both."
+   },
+   {
+    "id": "m12q6",
+    "n": 6,
+    "type": "TF",
+    "section": "How a CDN Operates",
+    "stem": "A Content Distribution Network (CDN) delivers the content of a content provider. It steers users to edge servers with DNS.\nEach time the CDN picks a different edge server for a user, the content provider must update the links in its web pages.",
+    "figures": [],
+    "options": [
+     {
+      "key": "True",
+      "text": "True"
+     },
+     {
+      "key": "False",
+      "text": "False"
+     }
+    ],
+    "answer": "False",
+    "why": "The CDN steers users by choosing each DNS answer, so the provider's links never change."
+   },
+   {
+    "id": "m12q7",
+    "n": 7,
+    "type": "MCQ",
+    "section": "CDN Server Selection",
+    "stem": "A Content Distribution Network (CDN) chooses a server for each request in two steps:\n1. Cluster selection: it picks a cluster near the user, based on network conditions.\n2. Server selection: within that cluster, it picks a server by consistent hashing of the video.\nThe CDN switches to a one-step design. It skips cluster selection and maps each video, by consistent hashing, to one server among all of its servers worldwide.\nWhat is the main effect of the one-step design?",
+    "figures": [],
+    "options": [
+     {
+      "key": "A",
+      "text": "Each video is fetched from the origin once per cluster, and users reach a nearby cluster as before."
+     },
+     {
+      "key": "B",
+      "text": "Users reach the nearest server, and each video is fetched from the origin only once in all."
+     },
+     {
+      "key": "C",
+      "text": "Users still reach a nearby server, since consistent hashing places each video near its viewers."
+     },
+     {
+      "key": "D",
+      "text": "Each video is fetched from the origin only once, but many of its users reach a distant server."
+     }
+    ],
+    "answer": "D",
+    "why": "Hashing over all servers ignores network conditions: each video lives on one server, which may be far from many of its users. Cluster selection keeps users close, and hashing then picks the server within the cluster."
+   },
+   {
+    "id": "m12q8",
+    "n": 8,
+    "type": "MCQ",
+    "section": "CDN Server Selection",
+    "stem": "A Content Distribution Network (CDN) with two clusters, K and J, serves users in two regions, R1 and R2. Its mapping system works similarly to Akamai's. A top-level map assigns each region to a cluster, and a low-level map assigns each user to a server inside that cluster. The CDN recomputes its top-level map about once a minute.\nBefore 14:00, the top-level map assigns both regions to cluster K, which has the lowest latency to each of them. At 14:00, packet loss on the paths from R1 to K increases sharply and stays high. The paths from R2 to K are not affected by the loss. Every server in cluster K stays healthy and has spare capacity. Cluster J's paths to both regions are not affected either, and J has spare capacity.\nHow does the mapping system respond over the next few minutes?",
+    "figures": [
+     {
+      "src": "img/b45ba68a0b85.jpeg",
+      "caption": "Two user regions and two CDN clusters"
+     }
+    ],
+    "options": [
+     {
+      "key": "A",
+      "text": "The top-level map moves both R1 and R2 from cluster K to cluster J."
+     },
+     {
+      "key": "B",
+      "text": "The low-level map moves R1's users to other servers inside cluster K."
+     },
+     {
+      "key": "C",
+      "text": "The top-level map moves R1 to cluster J and keeps R2 on cluster K."
+     },
+     {
+      "key": "D",
+      "text": "The top-level map keeps R1 and R2 on cluster K until K's servers fail."
+     }
+    ],
+    "answer": "C",
+    "why": "The top-level map uses real-time loss per region, so within about a minute it moves R1 to J and leaves R2 on K."
+   },
+   {
+    "id": "m12q9",
+    "n": 9,
+    "type": "MCQ",
+    "section": "Cluster Selection Strategies",
+    "stem": "A user at Georgia Tech in Atlanta requests a video. The Content Distribution Network (CDN) that serves the video has a cluster of servers at each of three sites: Charlotte, Boston and Los Angeles. Charlotte is much closer to Atlanta than Boston is. Measurements show a lower RTT from Atlanta to Boston than from Atlanta to Charlotte. No link on either path is congested. Neither the Boston cluster nor the Charlotte cluster is heavily loaded.\nWhy is the RTT lower to the Boston cluster, even though Boston is farther from Atlanta?",
+    "figures": [],
+    "options": [
+     {
+      "key": "A",
+      "text": "The user's local DNS server is in Boston, so packets start closer to that cluster."
+     },
+     {
+      "key": "B",
+      "text": "BGP chose a network route to Charlotte that is longer than the route to Boston."
+     },
+     {
+      "key": "C",
+      "text": "The Boston cluster has more servers, so it answers each packet sooner."
+     },
+     {
+      "key": "D",
+      "text": "TCP slow start runs longer on the path to Charlotte than on the path to Boston."
+     }
+    ],
+    "answer": "B",
+    "why": "BGP picks paths by AS hops and policy, not distance, so the route to the nearer city can be longer."
+   },
+   {
+    "id": "m12q10",
+    "n": 10,
+    "type": "MCQ",
+    "section": "Cluster Selection Strategies",
+    "stem": "A Content Distribution Network (CDN) steers users through DNS. Its name server picks the cluster nearest, in network terms, to the source address of each DNS query.\nWhy can the chosen cluster be far from the user?",
+    "figures": [],
+    "options": [
+     {
+      "key": "A",
+      "text": "The query comes from a root DNS server, which is far from most users."
+     },
+     {
+      "key": "B",
+      "text": "The query comes from the user's local DNS server, not from the user's own host."
+     },
+     {
+      "key": "C",
+      "text": "The query comes from the content provider's authoritative server at the origin."
+     },
+     {
+      "key": "D",
+      "text": "The query comes from the edge server the user reached last, which forwards it."
+     }
+    ],
+    "answer": "B",
+    "why": "The CDN sees the local DNS server, not the user, so a distant resolver yields a distant cluster."
+   },
+   {
+    "id": "m12q11",
+    "n": 11,
+    "type": "MCQ",
+    "section": "Cluster Selection Strategies",
+    "stem": "Assume a Content Distribution Network (CDN) that selects clusters by active measurement. In active measurement, a system sends its own probe packets to measure a path, instead of observing existing traffic. Here, each local DNS server would ping every candidate cluster to measure the round-trip time (RTT) to it. The CDN would then pick the cluster with the lowest RTT.\nWhy do CDNs avoid this active measurement in practice?",
+    "figures": [],
+    "options": [
+     {
+      "key": "A",
+      "text": "Each ping would pass through the root DNS servers and overload them with probe traffic."
+     },
+     {
+      "key": "B",
+      "text": "RTTs to different clusters differ too little for pings to tell the clusters apart."
+     },
+     {
+      "key": "C",
+      "text": "Ping replies carry no timing data, so the local DNS server could not compute an RTT."
+     },
+     {
+      "key": "D",
+      "text": "Most local DNS servers are not built to probe clusters, and probing adds heavy traffic."
+     }
+    ],
+    "answer": "D",
+    "why": "Most local DNS servers are not built to probe, and probing every cluster adds heavy traffic."
+   },
+   {
+    "id": "m12q12",
+    "n": 12,
+    "type": "MCQ",
+    "section": "Cluster Selection Strategies",
+    "stem": "Consider a Content Distribution Network (CDN) that chooses clusters from passive measurements. In passive measurement, the CDN sends no probes. Its name server records how well the sessions it already carries perform. It keeps these measurements per subnet, because clients in one subnet usually share similar paths to a cluster.\nFor a year, the CDN has sent every client from subnet S to cluster Y, where sessions perform well. It has sent no client from subnet S to cluster X or cluster Z. Today the path from subnet S to cluster Y becomes congested. The CDN wants to move the clients of subnet S to another cluster. To do so, it needs data on how sessions from S perform on cluster X and on cluster Z.\nWhich earlier practice would have given the CDN that data?",
+    "figures": [],
+    "options": [
+     {
+      "key": "A",
+      "text": "Recording the distance from S to X and to Z, and sending S to the closer one."
+     },
+     {
+      "key": "B",
+      "text": "Recording the sessions of other subnets on X and on Z, and applying those results to S."
+     },
+     {
+      "key": "C",
+      "text": "Tracking the server load of X and of Z all year, and sending S to the less loaded one."
+     },
+     {
+      "key": "D",
+      "text": "Sending a few clients from S to X and to Z all year, although Y served them better."
+     }
+    ],
+    "answer": "D",
+    "why": "Passive measurement learns only from sessions it carries, so a CDN must send a few clients to other clusters on purpose."
+   },
+   {
+    "id": "m12q13",
+    "n": 13,
+    "type": "TF",
+    "section": "Cluster Selection Strategies",
+    "stem": "Assume a video Content Distribution Network (CDN) that chooses clusters with a split control plane. The CDN's global layer builds a model of video quality from the measurements of all clients. The CDN's per-client layer makes the decision for each client request.\nAt 20:00:00, the global layer rebuilds its model. In this model, cluster X is the best cluster for subnet S.\nAt 20:00:10, the path from subnet S to cluster X becomes congested.\nAt 20:00:40, a new client in subnet S requests a video. This client has no earlier sessions with the CDN. The CDN makes no random cluster choice for this client.\nAt 20:01:00, the global layer rebuilds its model again. This rebuild is the first to include measurements that show the congestion.\nThe per-client layer sends this client to cluster X.",
+    "figures": [
+     {
+      "src": "img/3ddb4ba67e6e.jpeg",
+      "caption": "Timeline of events for subnet S between two model rebuilds"
+     }
+    ],
+    "options": [
+     {
+      "key": "True",
+      "text": "True"
+     },
+     {
+      "key": "False",
+      "text": "False"
+     }
+    ],
+    "answer": "True",
+    "why": "The latest model, from 20:00:00, predates the congestion and still rates X best for subnet S."
+   },
+   {
+    "id": "m12q14",
+    "n": 14,
+    "type": "MCQ",
+    "section": "Policy for Server Selection",
+    "stem": "Consider one Content Distribution Network (CDN) with three clusters, an origin server that holds the original content, and a client. The clusters place content by pull: a server fetches content only when a client requests it. A request for a video reaches a server in one cluster, and that server does not store the video. That server fetches the video from the origin and serves it to the client.\nWhat does the server then do with the video?",
+    "figures": [
+     {
+      "src": "img/9f7e7d6143d5.jpeg",
+      "caption": "A client, one CDN's three clusters and an origin server"
+     }
+    ],
+    "options": [
+     {
+      "key": "A",
+      "text": "It stores a copy, so later requests that reach it need no fetch from the origin."
+     },
+     {
+      "key": "B",
+      "text": "It pushes the video to the other two clusters, so later requests there need no fetch."
+     },
+     {
+      "key": "C",
+      "text": "It copies the video to the other servers in the cluster, so each of them can serve it."
+     },
+     {
+      "key": "D",
+      "text": "It stores the copy on the least-loaded server in the cluster, so later requests go there."
+     }
+    ],
+    "answer": "A",
+    "why": "Under pull, the server caches what it fetches, so later requests to it skip the origin."
+   },
+   {
+    "id": "m12q15",
+    "n": 15,
+    "type": "TF",
+    "section": "Policy for Server Selection",
+    "stem": "A Content Distribution Network (CDN) cluster maps each video to one of its servers by consistent hashing. The cluster places content by pull: a server fetches a video from the origin server only when a client requests it. No server joins or leaves the cluster, no server is overloaded, and a cached video stays on its server for at least an hour.\nAt 09:00, client 1 requests video V, which no server in the cluster stores. The server that hashing chooses for V fetches V from the origin and serves client 1.\nAt 09:05, client 2 requests video V, and the request reaches the same cluster.\nThe cluster serves client 2 from a cached copy of V, with no fetch from the origin.",
+    "figures": [],
+    "options": [
+     {
+      "key": "True",
+      "text": "True"
+     },
+     {
+      "key": "False",
+      "text": "False"
+     }
+    ],
+    "answer": "True",
+    "why": "Hashing sends every request for V to the same server, which cached V at 09:00, so the cluster fetches V only once."
+   },
+   {
+    "id": "m12q16",
+    "n": 16,
+    "type": "TF",
+    "section": "Policy for Server Selection",
+    "stem": "A video provider streams its shows from cache locations. Each cache location is a group of servers near its viewers. A location can get a video in one of two ways:\nBy push: the provider copies the video to the location before viewers ask for it.\nBy pull: the location fetches the video from the provider's origin server the first time a viewer asks for it. Inside each location, content-based hashing maps every request for a given video to the same server.\nThe provider has 100 cache locations, and each location has 20 servers. A new episode of 2 GB is released at 20:00, the start of the provider's busiest hour. The provider forecasts that viewers near 60 of its cache locations will watch the episode.\n1. The night before the release, the provider pushes the episode to those 60 locations. In each one, the episode is stored on the server that content-based hashing chooses for it.\n2. The other 40 locations get the episode by pull.\n3. Viewers near all 100 locations request the episode between 20:00 and 20:30.\nNo server is overloaded, and no request is redirected to another server. Assume that no server deletes its copy of the episode before 21:00.\nBetween 20:00 and 21:00, the origin sends 80 GB of this episode to the cache locations.",
+    "figures": [
+     {
+      "src": "img/34ddc9dd8b3f.jpeg",
+      "caption": "An origin and 100 cache locations on release night"
+     }
+    ],
+    "options": [
+     {
+      "key": "True",
+      "text": "True"
+     },
+     {
+      "key": "False",
+      "text": "False"
+     }
+    ],
+    "answer": "True",
+    "why": "Each of the 40 pull locations fetches one 2 GB copy, 80 GB in all, and no copy is deleted before 21:00. Push locations were filled the night before."
+   },
+   {
+    "id": "m12q17",
+    "n": 17,
+    "type": "MCQ",
+    "section": "Consistent Hashing",
+    "stem": "Consider one cluster of a Content Distribution Network (CDN). The cluster has 10 servers, numbered 0 to 9. It maps each object to the server numbered hash(object) mod 10. The objects' hash values are evenly distributed. Server 7 fails. Servers 8 and 9 are renumbered 7 and 8. The cluster then maps each object to the server numbered hash(object) mod 9.\nAbout what percentage of all objects move to a different physical server?",
+    "figures": [],
+    "options": [
+     {
+      "key": "A",
+      "text": "About 10 percent, the objects that were on server 7 before it failed."
+     },
+     {
+      "key": "B",
+      "text": "About 30 percent, the objects on server 7 and on the renumbered servers 8 and 9."
+     },
+     {
+      "key": "C",
+      "text": "About 90 percent, including most objects on servers that are still running."
+     },
+     {
+      "key": "D",
+      "text": "About 100 percent, since the cluster computes a new server number for each object."
+     }
+    ],
+    "answer": "C",
+    "why": "Only hash values 0 to 6, 88 and 89 keep their physical server: 9 of every 90, so about 90 percent move."
+   },
+   {
+    "id": "m12q18",
+    "n": 18,
+    "type": "MCQ",
+    "section": "Consistent Hashing",
+    "stem": "Consider a consistent hashing ring whose IDs increase clockwise. Servers sit at positions 1, 21, 41 and 61. Objects sit at positions 3, 17, 28, 49 and 68. The server at position 21 fails and leaves the ring.\nWhich objects change servers?",
+    "figures": [
+     {
+      "src": "img/ef59296f6f93.jpeg",
+      "caption": "Servers and objects on one consistent hashing ring"
+     }
+    ],
+    "options": [
+     {
+      "key": "A",
+      "text": "Objects 3 and 17, which both move to the server at position 1."
+     },
+     {
+      "key": "B",
+      "text": "Objects 3, 17 and 28, which each shift one server clockwise."
+     },
+     {
+      "key": "C",
+      "text": "Objects 3 and 17, which both move to the server at position 41."
+     },
+     {
+      "key": "D",
+      "text": "All five objects, since there are now three servers, not four."
+     }
+    ],
+    "answer": "C",
+    "why": "Only the failed server's objects move. Objects 3 and 17 go to the next server clockwise, at 41."
+   },
+   {
+    "id": "m12q19",
+    "n": 19,
+    "type": "MCQ",
+    "section": "Consistent Hashing",
+    "stem": "Consider a Content Distribution Network (CDN) cluster that assigns content objects to servers with consistent hashing. The ring's IDs run from 0 to 99 and increase clockwise. Servers sit at positions 10, 30, 50, 70 and 90. Objects sit at positions 22, 38, 44, 57 and 95. First, the server at position 50 fails and leaves the ring. Then a new server joins the ring at position 40.\nAfter both changes, which servers serve objects 38 and 44?",
+    "figures": [
+     {
+      "src": "img/ce9af76cac36.jpeg",
+      "caption": "Consistent hashing ring with server and object positions"
+     }
+    ],
+    "options": [
+     {
+      "key": "A",
+      "text": "Object 38 is on the server at 40, and object 44 is on the server at 40."
+     },
+     {
+      "key": "B",
+      "text": "Object 38 is on the server at 40, and object 44 is on the server at 70."
+     },
+     {
+      "key": "C",
+      "text": "Object 38 is on the server at 70, and object 44 is on the server at 70."
+     },
+     {
+      "key": "D",
+      "text": "Object 38 is on the server at 30, and object 44 is on the server at 40."
+     }
+    ],
+    "answer": "B",
+    "why": "After 50 leaves, both objects go to 70. The new server at 40 then takes object 38, and object 44 stays on 70."
+   },
+   {
+    "id": "m12q20",
+    "n": 20,
+    "type": "MCQ",
+    "section": "Server Selection Strategies: The DNS Protocol",
+    "stem": "Consider a host, its local DNS server dns.poly.edu, a root server, a .edu TLD server and the authoritative server dns.umass.edu. Hosts send recursive queries to dns.poly.edu, and dns.poly.edu sends iterative queries to the other servers. At the start, every DNS cache is empty.\n1. The host asks dns.poly.edu for the address of gaia.cs.umass.edu.\n2. A minute later, another host on the same campus asks dns.poly.edu for the address of www.gatech.edu. No cached record has expired.\nWhich server does dns.poly.edu query first for www.gatech.edu?",
+    "figures": [
+     {
+      "src": "img/6bb12ffa03dc.jpeg",
+      "caption": "DNS servers taking part in the lookup of gaia.cs.umass.edu"
+     }
+    ],
+    "options": [
+     {
+      "key": "A",
+      "text": "A root server, since each lookup for a new domain starts again at the root."
+     },
+     {
+      "key": "B",
+      "text": "The .edu TLD server, whose address it cached during the first lookup."
+     },
+     {
+      "key": "C",
+      "text": "The server dns.umass.edu, the last authoritative server it asked for a .edu name."
+     },
+     {
+      "key": "D",
+      "text": "The authoritative server for gatech.edu, which it can reach without a referral."
+     }
+    ],
+    "answer": "B",
+    "why": "The first lookup cached the .edu TLD server's address, so the next .edu lookup skips the root."
+   },
+   {
+    "id": "m12q21",
+    "n": 21,
+    "type": "MCQ",
+    "section": "More on DNS: Making Responses Faster with Caching",
+    "stem": "A content provider, ExampleMovies, pays a Content Distribution Network (CDN), ExampleCDN, to distribute its videos. Consider a local DNS server, a root server, a .com TLD server, the examplemovies.com authoritative server and the ExampleCDN name server.\nAt 10:00:00, the local DNS server resolves video.examplemovies.com for a user, starting with an empty cache. It caches every record it receives. The records have these TTLs:\n1. NS and A records that locate the .com TLD server, the examplemovies.com authoritative server and the ExampleCDN name server: 2 days each.\n2. CNAME record mapping video.examplemovies.com to a1130.examplecdn.com: 5 minutes.\n3. A record mapping a1130.examplecdn.com to an edge server: 20 seconds.\nAt 10:10:00, a second user of the same local DNS server asks for video.examplemovies.com.\nWhich servers does the local DNS server query for the second user?",
+    "figures": [
+     {
+      "src": "img/f8f63afdd8cd.jpeg",
+      "caption": "A local DNS server's cache after one lookup through a CDN"
+     }
+    ],
+    "options": [
+     {
+      "key": "A",
+      "text": "The ExampleCDN name server alone, for the address of a1130.examplecdn.com."
+     },
+     {
+      "key": "B",
+      "text": "The examplemovies.com authoritative server alone, for the CNAME record."
+     },
+     {
+      "key": "C",
+      "text": "No server, since its cache contains the CNAME and A records it received at 10:00:00."
+     },
+     {
+      "key": "D",
+      "text": "The examplemovies.com authoritative server, then the ExampleCDN name server."
+     }
+    ],
+    "answer": "D",
+    "why": "The NS records are still cached, so the root and TLD are skipped. The CNAME expired at 10:05 and the A record at 10:00:20, so both remaining servers are asked again."
+   },
+   {
+    "id": "m12q22",
+    "n": 22,
+    "type": "TF",
+    "section": "More on DNS: Making Responses Faster with Caching",
+    "stem": "A Content Distribution Network (CDN) steers users through DNS. Its edge servers sit in two clusters, A and B. Its A records that name edge servers carry a TTL of 20 seconds. Cluster A fails, and the CDN's name server starts naming servers in cluster B instead. The users' local DNS servers respect TTLs.\nWithin about 20 seconds, the local DNS servers stop handing out addresses in cluster A.",
+    "figures": [],
+    "options": [
+     {
+      "key": "True",
+      "text": "True"
+     },
+     {
+      "key": "False",
+      "text": "False"
+     }
+    ],
+    "answer": "True",
+    "why": "Cached A records expire within 20 seconds, after which the local DNS servers fetch a cluster B address."
+   },
+   {
+    "id": "m12q23",
+    "n": 23,
+    "type": "MCQ",
+    "section": "More on DNS: Resource Records and Messages",
+    "stem": "A content provider, ExampleMovies, pays a Content Distribution Network (CDN), ExampleCDN, to deliver its videos. DNS hands each viewer's request to the CDN in three steps:\n1. The viewer's local DNS server asks the examplemovies.com authoritative server for video.examplemovies.com.\n2. That server answers with a CNAME record naming a1130.examplecdn.com, a host in ExampleCDN's domain.\n3. The local DNS server then asks ExampleCDN's name server, which answers with an A record naming one of its edge servers.\nA local DNS server caches each record it receives until the record's TTL runs out. The TTLs are:\nCNAME record for video.examplemovies.com: 1 hour\nNS record for examplecdn.com: 2 days\nA records naming ExampleCDN's edge servers: 20 seconds\nAt 12:00, ExampleMovies moves to a second CDN. It changes its CNAME record to name a host in the second CDN's domain. From 12:00 on, users of local DNS server L1 reach the second CDN's servers. Users of local DNS server L2 keep reaching ExampleCDN's servers until 12:40.\nWhy do users of L2 keep reaching ExampleCDN's servers until 12:40?",
+    "figures": [
+     {
+      "src": "img/cc6e59a9b635.jpeg",
+      "caption": "Two local DNS servers and a CDN switch at 12:00"
+     }
+    ],
+    "options": [
+     {
+      "key": "A",
+      "text": "L2 cached the old CNAME record at 11:40 and answers from that copy until it expires."
+     },
+     {
+      "key": "B",
+      "text": "L2 cached an ExampleCDN edge server address at 11:40 and uses it until 12:40."
+     },
+     {
+      "key": "C",
+      "text": "L2 cached the NS record for examplecdn.com and keeps asking ExampleCDN until it expires."
+     },
+     {
+      "key": "D",
+      "text": "The examplemovies.com server withholds the new CNAME record from L2 until the old TTL ends."
+     }
+    ],
+    "answer": "A",
+    "why": "L2 answers from its cached CNAME until the 1-hour TTL ends at 12:40."
+   },
+   {
+    "id": "m12q24",
+    "n": 24,
+    "type": "MCQ",
+    "section": "Server Selection Strategies: IP Anycast",
+    "stem": "Two Content Distribution Network (CDN) clusters, C1 and C2, share one anycast IP address. Each cluster advertises that address in BGP.\nA client sits in AS1. AS1 reaches C1 over a direct link, a path of one AS hop. AS1 reaches C2 through transit network T2, a path of two AS hops. AS1 has no other path to C1.\nThe link between AS1 and C1 then fails.\nAfter the BGP routers have updated their routes, where do the client's packets to the anycast address go?",
+    "figures": [
+     {
+      "src": "img/c1d62416a7c4.jpeg",
+      "caption": "IP anycast: one address advertised by two clusters"
+     }
+    ],
+    "options": [
+     {
+      "key": "A",
+      "text": "To C2 through T2, since that path is now the shortest route to the address."
+     },
+     {
+      "key": "B",
+      "text": "Nowhere, since the client stays tied to C1, the cluster its packets reached first."
+     },
+     {
+      "key": "C",
+      "text": "Nowhere, since the address belongs to C1 and AS1 has lost its link to C1."
+     },
+     {
+      "key": "D",
+      "text": "To C2, but only after the CDN's name server sends the client C2's own address."
+     }
+    ],
+    "answer": "A",
+    "why": "Both clusters advertise the address, so after the failure BGP's shortest path is via T2 to C2."
+   },
+   {
+    "id": "m12q25",
+    "n": 25,
+    "type": "MCQ",
+    "section": "Server Selection Strategies: IP Anycast",
+    "stem": "A Content Distribution Network (CDN) steers users with IP anycast. Clusters C1 and C2 share one anycast address. A client's packets to that address reach cluster C1. The path from the client to C1 becomes congested. Cluster C2 has spare capacity on an uncongested path.\nWhy does the client keep reaching C1?",
+    "figures": [],
+    "options": [
+     {
+      "key": "A",
+      "text": "Routers choose the path with the highest link capacity, and that path leads to C1."
+     },
+     {
+      "key": "B",
+      "text": "BGP chooses paths based on AS hop count and policy and has no view of congestion or load."
+     },
+     {
+      "key": "C",
+      "text": "The client's local DNS server has cached C1's address until the TTL expires."
+     },
+     {
+      "key": "D",
+      "text": "Routers pick one advertised path at random for each client and keep it fixed."
+     }
+    ],
+    "answer": "B",
+    "why": "BGP chooses by AS hops and policy, with no view of congestion or load."
+   },
+   {
+    "id": "m12q26",
+    "n": 26,
+    "type": "TF",
+    "section": "Server Selection Strategies: IP Anycast",
+    "stem": "A Content Distribution Network (CDN) serves video downloads over TCP and steers clients to its clusters with IP anycast. A client starts a 20-minute download from cluster C1.\nTen minutes into the download, BGP routes change, and the client's later packets to the anycast address reach cluster C2.\nThe download continues on cluster C2 without a break.",
+    "figures": [],
+    "options": [
+     {
+      "key": "True",
+      "text": "True"
+     },
+     {
+      "key": "False",
+      "text": "False"
+     }
+    ],
+    "answer": "False",
+    "why": "C2 has no state for the client's TCP connection, so the route change breaks the download."
+   },
+   {
+    "id": "m12q27",
+    "n": 27,
+    "type": "TF",
+    "section": "Server Selection Strategies: IP Anycast",
+    "stem": "A DNS provider runs its name servers at several sites, which share one IP anycast address. Every site maintains the same DNS records. Each query is a single UDP request and reply. Between two queries from the same local DNS server, BGP routes change, and the second query reaches a different site.\nBoth queries receive complete answers, even though they reach different sites.",
+    "figures": [],
+    "options": [
+     {
+      "key": "True",
+      "text": "True"
+     },
+     {
+      "key": "False",
+      "text": "False"
+     }
+    ],
+    "answer": "True",
+    "why": "Each query is a complete, stateless exchange, and every site maintains the same records."
+   },
+   {
+    "id": "m12q28",
+    "n": 28,
+    "type": "MCQ",
+    "section": "Server Selection Strategies: HTTP Redirection",
+    "stem": "A Content Distribution Network (CDN) server that receives a GET request can send the client to another server with an HTTP 302 response.\nWhat is the main cost of HTTP redirection compared with DNS-based selection?",
+    "figures": [],
+    "options": [
+     {
+      "key": "A",
+      "text": "The server asks a central controller for a target, which adds load on the controller."
+     },
+     {
+      "key": "B",
+      "text": "The first server hands its TCP connection to the second, which stalls the transfer."
+     },
+     {
+      "key": "C",
+      "text": "The client sends at least one extra HTTP request, costing a round trip or more."
+     },
+     {
+      "key": "D",
+      "text": "The first server sends the whole object before the client can move to the second."
+     }
+    ],
+    "answer": "C",
+    "why": "A redirect costs at least one more HTTP request, worth a round trip or more."
+   },
+   {
+    "id": "m12q29",
+    "n": 29,
+    "type": "TF",
+    "section": "Server Selection Strategies: HTTP Redirection",
+    "stem": "A Content Distribution Network (CDN) steers users through DNS and sets very short TTLs on its answers. With HTTP redirection, by contrast, a server that receives a client's request can send the client to another server. With these short TTLs, DNS steering reacts to the load on a server as quickly as HTTP redirection does.",
+    "figures": [],
+    "options": [
+     {
+      "key": "True",
+      "text": "True"
+     },
+     {
+      "key": "False",
+      "text": "False"
+     }
+    ],
+    "answer": "False",
+    "why": "DNS decides before the client connects. HTTP redirection decides at the server, with its current load."
+   },
+   {
+    "id": "m12q30",
+    "n": 30,
+    "type": "MCQ",
+    "section": "Server Selection Strategies: HTTP Redirection",
+    "stem": "Assume a video Content Distribution Network (CDN) that maps requests to servers by consistent hashing inside each cache location. It relieves hot-spots as YouTube does.\nA video suddenly becomes popular in one region, and every request for it reaches server S1 in the local cache location:\nS1 receives 1,000 requests per second for the video and serves 400 of them itself.\nThe other servers in S1's cache location have spare capacity for 250 requests per second in total.\nA bigger, more central cache location has spare capacity for all of S1's excess requests.\nS1 decides separately where to redirect each request it cannot serve. A server accepts a redirected request whenever it has spare capacity.\nHow many requests per second does S1 redirect to the central cache location?",
+    "figures": [
+     {
+      "src": "img/1a996d856329.jpeg",
+      "caption": "Server S1, its cache location and a central cache location"
+     }
+    ],
+    "options": [
+     {
+      "key": "A",
+      "text": "600, the whole excess, since hot-spots are sent to the central cache location."
+     },
+     {
+      "key": "B",
+      "text": "350, the part of the excess that the other local servers cannot take."
+     },
+     {
+      "key": "C",
+      "text": "750, the requests beyond the 250 that the local servers can take."
+     },
+     {
+      "key": "D",
+      "text": "0, since S1 redirects its excess within its own cache location."
+     }
+    ],
+    "answer": "B",
+    "why": "S1 redirects within its own location first. The other local servers take 250 of the 600 excess, leaving 350 for the central location."
+   },
+   {
+    "id": "m12q31",
+    "n": 31,
+    "type": "MCQ",
+    "section": "Server Selection Strategies: HTTP Redirection",
+    "stem": "A Content Distribution Network (CDN) cluster uses consistent hashing to decide which of its servers serves each video. Each video has its own hostname, such as v123.cdn.example.\nBefore: a client's request can reach any server. A server that is not the one consistent hashing chooses sends the client an HTTP 302 response that names the chosen server.\nAfter: the CDN's name server answers each lookup for a video's hostname with the address of the server that consistent hashing chooses.\nWhich statement describes the policy and the protocol, before and after the change?",
+    "figures": [],
+    "options": [
+     {
+      "key": "A",
+      "text": "Consistent hashing remains the policy; the protocol becomes DNS, and each video still maps to the same server."
+     },
+     {
+      "key": "B",
+      "text": "HTTP redirection was the policy, and DNS becomes the new one; consistent hashing is the protocol throughout."
+     },
+     {
+      "key": "C",
+      "text": "Consistent hashing remains the policy; the protocol becomes DNS, and each server now decides using its own load."
+     },
+     {
+      "key": "D",
+      "text": "Consistent hashing becomes a protocol, since DNS now carries its answer; the CDN has no separate policy."
+     }
+    ],
+    "answer": "A",
+    "why": "Consistent hashing decides which server serves each video, so it is the policy and does not change. DNS and HTTP redirection only carry that decision to the client."
    }
   ]
  }

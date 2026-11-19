@@ -13,14 +13,16 @@ import pymupdf
 
 ROOT = Path(__file__).resolve().parent.parent
 IMG_DIR = ROOT / "img"
-RIGHT_EDGE = 470  # a line ending left of this x ends a paragraph
+TYPES = {"MCQ": "MCQ", "TF": "TF", "Multiple Answers": "MULTI"}
+RIGHT_EDGE = 552  # right margin of the text column
+CHAR_W = 5.0  # rough width of one 11pt character
 
 
 def line_text(line):
     return "".join(s["text"] for s in line["spans"])
 
 
-def parse(pdf_path, module_no):
+def parse(pdf_path, module_no, label):
     doc = pymupdf.open(pdf_path)
     lesson, section, questions = "", "", []
     q, field = None, None
@@ -31,7 +33,10 @@ def parse(pdf_path, module_no):
         text = text.strip()
         if not text:
             return
-        if q[target] and prev_x1 is not None and prev_x1 < RIGHT_EDGE:
+        # A line ends a paragraph when the next line's first word would have fit on it.
+        first = text.split()[0]
+        fits = prev_x1 is not None and prev_x1 + CHAR_W * (len(first) + 1) < RIGHT_EDGE
+        if q[target] and (fits or (target == "stem" and re.match(r"\d+\.\s", text))):
             q[target] += "\n" + text
         elif q[target]:
             q[target] += ("" if q[target].endswith("-") else " ") + text
@@ -57,21 +62,21 @@ def parse(pdf_path, module_no):
                 font, size = spans[0]["font"], round(spans[0]["size"])
                 x1 = line["bbox"][2]
 
-                if font == "Calibri" and size == 26:
+                if font in ("Calibri", "Carlito-Regular") and size == 26:
                     continue
-                if font == "Cambria-Italic" and size == 11:
+                if font in ("Cambria-Italic", "Caladea-Italic") and size == 11:
                     if text.startswith("Lesson"):
                         lesson = text
                     continue
-                if font == "Calibri-Bold" and size == 14:
+                if font in ("Calibri-Bold", "Carlito-Bold") and size == 14:
                     section = text
                     continue
-                m = re.match(r"Q(\d+)\.\s*\[(\w+)\]", text)
-                if font == "Cambria-Bold" and size == 12 and m:
+                m = re.match(r"Q(\d+)\.\s*\[([^\]]+)\]", text)
+                if font in ("Cambria-Bold", "Caladea-Bold") and size == 12 and m:
                     q = {
                         "id": f"m{module_no}q{m.group(1)}",
                         "n": int(m.group(1)),
-                        "type": m.group(2),
+                        "type": TYPES[m.group(2)],
                         "section": section,
                         "stem": "",
                         "figures": [],
@@ -84,13 +89,17 @@ def parse(pdf_path, module_no):
                     continue
                 if q is None:
                     continue
-                if font == "SymbolMT":
+                if font in ("SymbolMT", "OpenSymbol"):
                     field = "option"
-                    rest = text.lstrip("•").strip()
+                    rest = text.lstrip("•\uf0b7").strip()
                     if rest:  # TF options ride on the bullet line
                         q["options"].append({"key": rest, "text": rest})
                     else:
                         q["options"].append({"key": "", "text": ""})
+                    continue
+                if text.startswith("Correct answers:"):
+                    q["answer"] = [k.strip() for k in text.split(":", 1)[1].split(",")]
+                    field = None
                     continue
                 if text.startswith("Correct answer:"):
                     q["answer"] = text.split(":", 1)[1].strip()
@@ -105,7 +114,7 @@ def parse(pdf_path, module_no):
 
                 if field == "option":
                     opt = q["options"][-1]
-                    om = re.match(r"([A-D])\.\s+(.*)", text)
+                    om = re.match(r"([A-J])\.\s+(.*)", text)
                     if not opt["key"] and om:
                         opt["key"], opt["text"] = om.group(1), om.group(2).strip()
                     elif not opt["key"]:
@@ -118,10 +127,13 @@ def parse(pdf_path, module_no):
     for q in questions:
         for o in q["options"]:
             o["text"] = o["text"].strip()
-        assert q["answer"] in [o["key"] for o in q["options"]], (pdf_path, q["id"], q["answer"], q["options"])
+        keys = [o["key"] for o in q["options"]]
+        answers = q["answer"] if q["type"] == "MULTI" else [q["answer"]]
+        assert answers and all(a in keys for a in answers), (pdf_path, q["id"], q["answer"], q["options"])
+        assert len(keys) == (2 if q["type"] == "TF" else 4 if q["type"] == "MCQ" else len(keys)), q["id"]
         assert q["why"], q["id"]
     title = lesson.split(":", 1)[1].strip() if ":" in lesson else lesson
-    return {"n": module_no, "title": title, "questions": questions}
+    return {"n": module_no, "label": label, "title": title, "questions": questions}
 
 
 def main():
@@ -129,7 +141,8 @@ def main():
     IMG_DIR.mkdir(exist_ok=True)
     for f in IMG_DIR.iterdir():
         f.unlink()
-    modules = [parse(src / f"Module {i} Question Pool.pdf", i) for i in range(1, 7)]
+    pools = [("Module 7 and 8", 7, "7–8"), ("Module 9", 9, "9"), ("Module 10", 10, "10"), ("Module 11", 11, "11"), ("Module 12", 12, "12")]
+    modules = [parse(src / f"{name} Question Pool.pdf", n, label) for name, n, label in pools]
     js = "window.MODULES = " + json.dumps(modules, ensure_ascii=False, indent=1) + ";\n"
     (ROOT / "data.js").write_text(js)
     for m in modules:

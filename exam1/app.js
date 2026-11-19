@@ -1,6 +1,6 @@
 (() => {
   const MODULES = window.MODULES;
-  const ALL = MODULES.flatMap(m => m.questions.map(q => ({ ...q, module: m.n, label: m.label ?? String(m.n) })));
+  const ALL = MODULES.flatMap(m => m.questions.map(q => ({ ...q, module: m.n })));
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => {
     const e = document.createElement(tag);
@@ -24,10 +24,10 @@
   }
   const richEl = (tag, cls, text) => { const e = el(tag, cls); e.append(rich(text)); return e; };
 
-  const KEY = "cn6250-exam2";
+  const KEY = "cn6250-exam1";
   const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
   const state = {
-    module: saved.module ?? MODULES[0].n,
+    module: saved.module ?? 1,
     mode: saved.mode ?? "quiz",
     shuffle: saved.shuffle ?? false,
     missed: false,
@@ -43,9 +43,7 @@
 
   const pool = () => (state.module ? ALL.filter(q => q.module === state.module) : ALL);
 
-  const LETTERS = "ABCDEFGHIJ";
-  const MULTI = q => q.type === "MULTI";
-  const isRight = (q, key) => MULTI(q) ? q.answer.includes(key) : key === q.answer;
+  const LETTERS = "ABCD";
   function shuffled(arr) {
     const a = arr.slice();
     for (let i = a.length - 1; i > 0; i--) {
@@ -56,9 +54,6 @@
   }
   // Options keep their original key (used for grading); the shown letter is their position.
   const shownLetter = (q, key) => q.type === "TF" ? key : LETTERS[q.options.findIndex(o => o.key === key)];
-  const shownAnswer = q => MULTI(q)
-    ? q.options.filter(o => q.answer.includes(o.key)).map(o => shownLetter(q, o.key)).join(", ")
-    : shownLetter(q, q.answer);
 
   function buildDeck() {
     deck = pool();
@@ -102,7 +97,7 @@
 
   function metaNode(q) {
     const m = el("div", "meta");
-    m.append(el("span", "tag", `M${q.label} · Q${q.n}`), el("span", null, q.section));
+    m.append(el("span", "tag", `M${q.module} · Q${q.n}`), el("span", null, q.section));
     return m;
   }
 
@@ -110,7 +105,7 @@
     const w = el("div", "why");
     const label =
       outcome === true ? "Correct" :
-      `Answer · ${shownAnswer(q)}`;
+      `Answer · ${shownLetter(q, q.answer)}`;
     w.append(el("span", "lbl " + (outcome === false ? "no" : "ok"), label), rich(q.why));
     return w;
   }
@@ -131,13 +126,11 @@
   }
 
   function markOptions(buttons, q, picked) {
-    const pickedKeys = [].concat(picked ?? []);
     buttons.forEach(b => {
       b.disabled = true;
-      b.classList.remove("picked");
       const k = b.dataset.key;
-      if (isRight(q, k)) b.classList.add("right");
-      else if (pickedKeys.includes(k)) b.classList.add("wrong", "shake");
+      if (k === q.answer) b.classList.add("right");
+      else if (k === picked) b.classList.add("wrong", "shake");
       else b.classList.add("dim");
     });
   }
@@ -160,32 +153,13 @@
 
     const q = deck[idx];
     card.append(metaNode(q), stemNode(q), ...figureNodes(q));
-    const picks = new Set();
-    const { ul, buttons } = optionNodes(q, key => MULTI(q) ? toggle(key) : answer(key));
+    const { ul, buttons } = optionNodes(q, key => answer(key));
     card.append(ul);
-    const actions = el("div", "actions");
-    let check = null;
-    if (MULTI(q)) {
-      check = el("button", "reveal check", "Check answer");
-      check.disabled = true;
-      check.addEventListener("click", () => answer([...picks]));
-      actions.append(check);
-    }
     const reveal = el("button", "reveal", "Show answer");
     reveal.addEventListener("click", () => answer(null));
-    actions.append(reveal);
-    card.append(actions);
-    current = { q, buttons, answered: false, reveal: actions, picks, check };
+    card.append(reveal);
+    current = { q, buttons, answered: false, reveal };
     updateChrome();
-  }
-
-  // Multiple-answer questions: options toggle, and "Check answer" grades the set.
-  function toggle(key) {
-    if (!current || current.answered) return;
-    const { picks, buttons, check } = current;
-    picks.has(key) ? picks.delete(key) : picks.add(key);
-    buttons.forEach(b => b.classList.toggle("picked", picks.has(b.dataset.key)));
-    check.disabled = picks.size === 0;
   }
 
   function answer(key) {
@@ -194,9 +168,7 @@
     current.answered = true;
     reveal.remove();
     markOptions(buttons, q, key);
-    const outcome = key == null ? null : MULTI(q)
-      ? key.length === q.answer.length && key.every(k => q.answer.includes(k))
-      : key === q.answer;
+    const outcome = key == null ? null : key === q.answer;
     if (outcome !== null) {
       state.results[q.id] = outcome;
       save();
@@ -272,7 +244,7 @@
   // ---- wiring ------------------------------------------------------------
 
   const nav = $("modules");
-  [...MODULES.map(m => ({ n: m.n, label: `M${m.label ?? m.n}`, title: m.title })), { n: 0, label: "All", title: "All modules" }]
+  [...MODULES.map(m => ({ n: m.n, label: `M${m.n}`, title: m.title })), { n: 0, label: "All", title: "All modules" }]
     .forEach(({ n, label, title }) => {
       const b = el("button", null, label);
       b.dataset.m = n;
@@ -303,12 +275,6 @@
     if (!current || current.answered) return;
     const { q } = current;
     let key = null;
-    if (MULTI(q)) {
-      const i = LETTERS.slice(0, q.options.length).toLowerCase().indexOf(k);
-      if (k.length === 1 && i >= 0) toggle(q.options[i].key);
-      else if (k === " " || k === "enter") { e.preventDefault(); answer(current.picks.size ? [...current.picks] : null); }
-      return;
-    }
     if (q.type === "TF") key = k === "t" || k === "1" ? "True" : k === "f" || k === "2" ? "False" : null;
     else if ("abcd".includes(k) && k.length === 1) key = q.options[LETTERS.indexOf(k.toUpperCase())]?.key;
     else if ("1234".includes(k) && k.length === 1) key = q.options[+k - 1]?.key;
